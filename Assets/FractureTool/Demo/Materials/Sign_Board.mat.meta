@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: a25358f714701ad49b760311c24c4db6
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 410372
+  packageName: Fracture Tool Free
+  packageVersion: 1.0.1
+  assetPath: Assets/FractureTool/Demo/Materials/Sign_Board.mat
+  uploadId: 1057908

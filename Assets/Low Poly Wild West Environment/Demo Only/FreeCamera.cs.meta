@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 19274c0f51fb6054a83fcaa893bc97b7
+timeCreated: 1501121696
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Demo Only/FreeCamera.cs
+  uploadId: 192161

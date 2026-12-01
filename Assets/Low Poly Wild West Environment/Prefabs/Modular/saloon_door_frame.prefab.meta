@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: ac00c7504624e7c4780a9fa9915ed64e
+timeCreated: 1501101605
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Modular/saloon_door_frame.prefab
+  uploadId: 192161

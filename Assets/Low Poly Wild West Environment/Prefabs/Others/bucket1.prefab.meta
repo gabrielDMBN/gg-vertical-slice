@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 7d46381bb84c5494e8f34006ab322fcf
+timeCreated: 1501101587
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Others/bucket1.prefab
+  uploadId: 192161

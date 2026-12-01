@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 435d74b01e852114ca79334c3960c9ea
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 384346
+  packageName: Advanced Outline Shader
+  packageVersion: 1.1.1
+  assetPath: Assets/AdvancedOutline/AdvancedOutlineSample.unity
+  uploadId: 1046694

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 259d9267b8d4c5848a482f8bb1dc1a3c
+timeCreated: 1501101556
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Modular/balcony_fence1_half.prefab
+  uploadId: 192161

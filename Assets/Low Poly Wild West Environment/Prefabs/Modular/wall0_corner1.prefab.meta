@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 33cdb66d60284f54ca5d5ceaaf27b44e
+timeCreated: 1501101856
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Modular/wall0_corner1.prefab
+  uploadId: 192161

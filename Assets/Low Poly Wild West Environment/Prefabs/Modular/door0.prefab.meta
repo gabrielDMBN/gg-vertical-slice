@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 946aa636ad7e6a14ea7a0b6c2be92a04
+timeCreated: 1501101604
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Modular/door0.prefab
+  uploadId: 192161

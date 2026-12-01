@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 345ffde0761b13a48a03f85a14b5f630
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 410372
+  packageName: Fracture Tool Free
+  packageVersion: 1.0.1
+  assetPath: Assets/FractureTool/ExternalLibraries/EzySlice/EzySlice/Framework/Plane.cs
+  uploadId: 1057908

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 0c6446d27e6ab4246b3c4628f96f7dbc
+timeCreated: 1501101404
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Buildings/Hotel.prefab
+  uploadId: 192161

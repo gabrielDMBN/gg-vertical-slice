@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 75a6511e9a3962d40b54648064a70771
+timeCreated: 1501101845
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Nature/tree0.prefab
+  uploadId: 192161

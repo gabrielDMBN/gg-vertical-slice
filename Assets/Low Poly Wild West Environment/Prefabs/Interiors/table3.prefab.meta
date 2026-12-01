@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 0ce62df0279725e4c95b7b484f74e6a4
+timeCreated: 1501101833
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Interiors/table3.prefab
+  uploadId: 192161

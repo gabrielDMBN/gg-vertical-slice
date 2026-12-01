@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 899eb4a007da0b44fa36df06c58598f8
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 410372
+  packageName: Fracture Tool Free
+  packageVersion: 1.0.1
+  assetPath: Assets/FractureTool/Scripts/Fracture/SimpleFracture.cs
+  uploadId: 1057908

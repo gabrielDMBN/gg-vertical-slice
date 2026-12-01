@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: df22a35530ad4d747a06cc09e1d3cc80
+timeCreated: 1501114366
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Interiors/chest_box.prefab
+  uploadId: 192161

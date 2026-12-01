@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 24f7f640d79bcb447827aa9ad9d5a27d
+timeCreated: 1501098748
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Materials/terrain_mat.mat
+  uploadId: 192161

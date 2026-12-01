@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 279c4950759ac404284db30066658451
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 410372
+  packageName: Fracture Tool Free
+  packageVersion: 1.0.1
+  assetPath: Assets/FractureTool/Demo/Materials/Projectile_Glow.mat
+  uploadId: 1057908

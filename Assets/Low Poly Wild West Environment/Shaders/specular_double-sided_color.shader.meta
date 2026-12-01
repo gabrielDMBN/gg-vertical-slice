@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: bfa71019735ff8144871b7353c4007a2
+timeCreated: 1501119997
+licenseType: Store
+ShaderImporter:
+  defaultTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Shaders/specular_double-sided_color.shader
+  uploadId: 192161

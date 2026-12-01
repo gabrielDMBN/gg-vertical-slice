@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 452b14670a60ab3418a5f9824f014c9f
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 410372
+  packageName: Fracture Tool Free
+  packageVersion: 1.0.1
+  assetPath: Assets/FractureTool/Demo/Materials/Marble_Interior.mat
+  uploadId: 1057908

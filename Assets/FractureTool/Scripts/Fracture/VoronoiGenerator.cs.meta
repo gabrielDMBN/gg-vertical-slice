@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: fa4f75d4e6d4cc449b676662c244111e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 410372
+  packageName: Fracture Tool Free
+  packageVersion: 1.0.1
+  assetPath: Assets/FractureTool/Scripts/Fracture/VoronoiGenerator.cs
+  uploadId: 1057908

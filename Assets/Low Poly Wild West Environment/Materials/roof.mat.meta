@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 241d44a14129ff242bd79576f6641bb0
+timeCreated: 1501098168
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Materials/roof.mat
+  uploadId: 192161

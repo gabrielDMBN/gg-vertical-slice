@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: ea280a91cdb772647b517b969886c5ef
+timeCreated: 1501101631
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Others/info_sign1.prefab
+  uploadId: 192161

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 4f65d5274ecf2ce479c85d97df3bda87
+timeCreated: 1501101788
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Nature/rock3_2.prefab
+  uploadId: 192161

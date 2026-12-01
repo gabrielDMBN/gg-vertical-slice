@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: cc0d24a3fc024d14fbf7639a0c55d5e5
+timeCreated: 1501101597
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Modular/column0.prefab
+  uploadId: 192161

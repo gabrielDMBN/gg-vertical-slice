@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: edb7886e393b85445a99499aa37b22f1
+timeCreated: 1501101552
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Others/axe.prefab
+  uploadId: 192161

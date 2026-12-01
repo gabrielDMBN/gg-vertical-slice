@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4f2390c5d8fb2924c8027f74b483505e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 410372
+  packageName: Fracture Tool Free
+  packageVersion: 1.0.1
+  assetPath: Assets/FractureTool/Demo/Materials/Glass_Interior.mat
+  uploadId: 1057908

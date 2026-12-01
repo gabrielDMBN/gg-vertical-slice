@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 4d4b57858879aa741b40e2dcd7487dc7
+timeCreated: 1501101638
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Others/lamp0.prefab
+  uploadId: 192161

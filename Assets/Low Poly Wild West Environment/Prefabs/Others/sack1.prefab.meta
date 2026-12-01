@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 987852ef967bbca43bea2ac7c25f0a30
+timeCreated: 1501101818
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 96506
+  packageName: Low Poly Wild West Environment
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Wild West Environment/Prefabs/Others/sack1.prefab
+  uploadId: 192161

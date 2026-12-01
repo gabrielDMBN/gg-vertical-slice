@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a843c1ab951b80745861b3e0992262ac
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 410372
+  packageName: Fracture Tool Free
+  packageVersion: 1.0.1
+  assetPath: Assets/FractureTool/ExternalLibraries/EzySlice/LICENSE
+  uploadId: 1057908
