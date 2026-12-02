@@ -1,0 +1,5 @@
+{
+  "name": "West.SpriteBaker.Runtime",
+  "rootNamespace": "SpriteBaker",
+  "defineConstraints": ["UNITY_EDITOR"]
+}

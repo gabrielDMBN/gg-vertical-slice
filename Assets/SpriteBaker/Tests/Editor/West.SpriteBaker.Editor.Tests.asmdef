@@ -1,0 +1,7 @@
+{
+  "name": "West.SpriteBaker.Editor.Tests",
+  "rootNamespace": "SpriteBaker.Tests",
+  "includePlatforms": ["Editor"],
+  "references": ["West.SpriteBaker.Editor", "West.SpriteBaker.TestFixtures", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}
