@@ -35,7 +35,8 @@ public sealed class MissionHudController : MonoBehaviour
 
     public bool TryOpen(Mission data, PlayerMovement target)
     {
-        if (!isActiveAndEnabled || BlocksWorldInteraction || view == null || data == null || target == null)
+        if (!isActiveAndEnabled || BlocksWorldInteraction || view == null || data == null
+            || target == null || target.IsInspectingItem)
             return false;
 
         mission = data;

@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46a551fea4283944d963c140dc583c44, type: 3}
+  m_Name: Coldre Billy the Kid
+  m_EditorClassIdentifier: 
+  displayName: Coldre Billy the Kid
+  model: {fileID: 4007566183167715194, guid: a2bbdd3843443604ab6d9a7aa017233f, type: 3}

@@ -11,9 +11,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
   m_Name: NpcTestNormal
-  m_EditorClassIdentifier:
-  text: 'Olá, viajante. Fique aqui um instante enquanto conversamos.'
+  m_EditorClassIdentifier: 
+  text: "Ol\xE1, viajante. Fique aqui um instante enquanto conversamos."
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 5
+  duration: 3
+  revealSpeed: 0
   mode: 0

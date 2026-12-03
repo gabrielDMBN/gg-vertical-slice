@@ -61,7 +61,8 @@ public sealed class DialogueManager : MonoBehaviour
 
     public bool TryPlay(IReadOnlyList<DialogueStep> steps, PlayerMovement target)
     {
-        if (!isActiveAndEnabled || IsPlaying || view == null || target == null || steps == null || steps.Count == 0)
+        if (!isActiveAndEnabled || IsPlaying || view == null || target == null || target.IsInspectingItem
+            || steps == null || steps.Count == 0)
             return false;
 
         var pending = new DialogueStep[steps.Count];

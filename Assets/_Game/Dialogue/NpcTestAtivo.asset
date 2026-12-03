@@ -11,9 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
   m_Name: NpcTestAtivo
-  m_EditorClassIdentifier:
-  text: 'Agora experimente andar com WASD ou com o analógico esquerdo enquanto esta dica está na tela.'
+  m_EditorClassIdentifier: 
+  text: "Agora experimente andar com WASD ou com o anal\xF3gico esquerdo enquanto
+    esta dica est\xE1 na tela."
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 8
+  duration: 3
+  revealSpeed: 0
   mode: 1

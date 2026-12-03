@@ -15,6 +15,13 @@ public class PlayerMovement : MonoBehaviour
     private float verticalSpeed;
     private bool dialogueMovementBlocked;
     private bool missionMovementBlocked;
+    public bool IsInspectingItem { get; private set; }
+
+    public void SetItemInspectionBlocked(bool blocked)
+    {
+        IsInspectingItem = blocked;
+        ResetHorizontalMovementIfBlocked(blocked);
+    }
 
     public void SetDialogueMovementBlocked(bool blocked)
     {
@@ -61,7 +68,7 @@ public class PlayerMovement : MonoBehaviour
         if (deltaTime <= 0f)
             return;
 
-        Vector2 input = dialogueMovementBlocked || missionMovementBlocked
+        Vector2 input = dialogueMovementBlocked || missionMovementBlocked || IsInspectingItem
             ? Vector2.zero : Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);
         if (input.sqrMagnitude > 0f)
         {

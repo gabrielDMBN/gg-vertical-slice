@@ -1,0 +1,239 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
+
+public sealed class ItemInspection : MonoBehaviour
+{
+    [SerializeField] private GameObject panel;
+    [SerializeField] private RawImage preview;
+    [SerializeField] private TMP_Text itemName;
+    [SerializeField] private Button closeButton;
+    [SerializeField] private MissionHudController missionHud;
+    [SerializeField] private float rotationSpeed = 30f;
+    [SerializeField, Min(0), Tooltip("Duração em segundos. Use 0 para fechar apenas pelo botão.")]
+    private float displayDuration;
+
+    private static readonly Vector3 StageOrigin = new(0f, -10000f, 0f);
+    private PlayerMovement player;
+    private GameObject stage;
+    private Transform pivot;
+    private Camera previewCamera;
+    private RenderTexture target;
+    private InputAction cancelAction;
+    private float timeLeft;
+    private int openedFrame;
+
+    public bool IsShowing => stage != null;
+
+    private void Awake()
+    {
+        cancelAction = InputSystem.actions?.FindAction("UI/Cancel");
+        if (closeButton != null)
+            closeButton.onClick.AddListener(Close);
+        if (panel != null)
+            panel.SetActive(false);
+    }
+
+    public void ShowItem(ItemPreview item)
+    {
+        TryShow(item, FindFirstObjectByType<PlayerMovement>(), displayDuration);
+    }
+
+    public bool TryShow(ItemPreview item, PlayerMovement targetPlayer, float duration = 0f)
+    {
+        if (!isActiveAndEnabled || IsShowing || item == null || item.Model == null
+            || targetPlayer == null || targetPlayer.IsInspectingItem
+            || (missionHud != null && missionHud.BlocksWorldInteraction))
+            return false;
+
+        if (panel == null || preview == null || itemName == null || closeButton == null)
+        {
+            Debug.LogError("Configure o painel, a imagem, o nome e o botão Fechar no Item Inspection.", this);
+            return false;
+        }
+
+        int layer = LayerMask.NameToLayer("ItemPreview");
+        if (layer < 0)
+        {
+            Debug.LogError("A camada ItemPreview é necessária para renderizar o item.", this);
+            return false;
+        }
+
+        stage = new GameObject("Item Inspection Stage");
+        pivot = CreateChild("Item Pivot", stage.transform, layer).transform;
+        GameObject prefab = item.Model;
+        Transform model = CopyVisuals(prefab.transform, pivot, layer);
+        model.localPosition = Vector3.zero;
+        var renderers = model.GetComponentsInChildren<MeshRenderer>();
+        if (renderers.Length == 0)
+        {
+            Close();
+            Debug.LogWarning($"O item {prefab.name} precisa de um MeshRenderer com malha para ser inspecionado.", prefab);
+            return false;
+        }
+
+        Bounds bounds = renderers[0].bounds;
+        foreach (MeshRenderer renderer in renderers)
+            bounds.Encapsulate(renderer.bounds);
+
+        // Normalize the turning radius, including models whose origin lies outside the mesh.
+        float scale = 1f / Mathf.Max(bounds.extents.magnitude, 0.0001f);
+        model.localScale *= scale;
+        model.localPosition = -bounds.center * scale;
+        stage.transform.position = StageOrigin;
+
+        target = new RenderTexture(768, 768, 24, RenderTextureFormat.ARGB32) { name = "Item Inspection Preview" };
+        if (!target.Create())
+        {
+            Close();
+            return false;
+        }
+
+        SetUpCamera(layer);
+        AddLight(new Vector3(-2f, 3f, -3f), 12f, layer);
+        AddLight(new Vector3(3f, 1f, 2f), 7f, layer);
+
+        player = targetPlayer;
+        timeLeft = duration;
+        openedFrame = Time.frameCount;
+        player.SetItemInspectionBlocked(true);
+        preview.texture = target;
+        itemName.text = item.DisplayName;
+        panel.SetActive(true);
+        closeButton.Select();
+        return true;
+    }
+
+    private void Update()
+    {
+        if (!IsShowing)
+            return;
+
+        if (player == null || !panel.activeInHierarchy)
+        {
+            Close();
+            return;
+        }
+
+        float deltaTime = Time.unscaledDeltaTime;
+        pivot.Rotate(Vector3.up, rotationSpeed * deltaTime, Space.Self);
+        if (Time.frameCount != openedFrame && cancelAction?.WasPressedThisFrame() == true)
+        {
+            Close();
+            return;
+        }
+
+        if (timeLeft > 0f)
+        {
+            timeLeft -= deltaTime;
+            if (timeLeft <= 0f)
+                Close();
+        }
+    }
+
+    public void Close()
+    {
+        if (player != null)
+            player.SetItemInspectionBlocked(false);
+        player = null;
+        if (panel != null)
+        {
+            EventSystem events = EventSystem.current;
+            GameObject selected = events != null ? events.currentSelectedGameObject : null;
+            if (selected != null && selected.transform.IsChildOf(panel.transform))
+                events.SetSelectedGameObject(null);
+            panel.SetActive(false);
+        }
+        if (preview != null)
+            preview.texture = null;
+        if (itemName != null)
+            itemName.text = "";
+
+        if (previewCamera != null)
+        {
+            previewCamera.enabled = false;
+            previewCamera.targetTexture = null;
+        }
+        previewCamera = null;
+        if (target != null)
+        {
+            target.Release();
+            Destroy(target);
+            target = null;
+        }
+        if (stage != null)
+        {
+            stage.SetActive(false);
+            Destroy(stage);
+            stage = null;
+        }
+    }
+
+    private void OnDisable() => Close();
+
+    private void SetUpCamera(int layer)
+    {
+        GameObject cameraObject = CreateChild("Item Camera", stage.transform, layer);
+        cameraObject.transform.localPosition = new Vector3(0f, 1.4f, -5f);
+        cameraObject.transform.LookAt(pivot);
+        previewCamera = cameraObject.AddComponent<Camera>();
+        previewCamera.orthographic = true;
+        previewCamera.orthographicSize = 1.16f;
+        previewCamera.nearClipPlane = 0.1f;
+        previewCamera.farClipPlane = 12f;
+        previewCamera.clearFlags = CameraClearFlags.SolidColor;
+        previewCamera.backgroundColor = Color.clear;
+        previewCamera.allowHDR = false;
+        previewCamera.cullingMask = 1 << layer;
+        previewCamera.targetTexture = target;
+        // The Canvas composites this camera by alpha, independently of the game camera.
+        previewCamera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
+    }
+
+    private void AddLight(Vector3 position, float intensity, int layer)
+    {
+        GameObject lightObject = CreateChild("Item Light", stage.transform, layer);
+        lightObject.transform.localPosition = position;
+        Light light = lightObject.AddComponent<Light>();
+        light.type = LightType.Point;
+        light.range = 9f;
+        light.intensity = intensity;
+        light.cullingMask = 1 << layer;
+    }
+
+    private static Transform CopyVisuals(Transform source, Transform parent, int layer)
+    {
+        GameObject copy = CreateChild(source.name, parent, layer);
+        Transform transform = copy.transform;
+        transform.localPosition = source.localPosition;
+        transform.localRotation = source.localRotation;
+        transform.localScale = source.localScale;
+        if (source.TryGetComponent(out MeshFilter filter) && filter.sharedMesh != null
+            && source.TryGetComponent(out MeshRenderer renderer) && renderer.enabled)
+        {
+            copy.AddComponent<MeshFilter>().sharedMesh = filter.sharedMesh;
+            MeshRenderer visibleMesh = copy.AddComponent<MeshRenderer>();
+            visibleMesh.sharedMaterials = renderer.sharedMaterials;
+            visibleMesh.shadowCastingMode = ShadowCastingMode.Off;
+            visibleMesh.receiveShadows = false;
+        }
+
+        foreach (Transform child in source)
+        {
+            if (child.gameObject.activeSelf)
+                CopyVisuals(child, transform, layer);
+        }
+        return transform;
+    }
+
+    private static GameObject CreateChild(string name, Transform parent, int layer)
+    {
+        var child = new GameObject(name) { layer = layer };
+        child.transform.SetParent(parent, false);
+        return child;
+    }
+}
