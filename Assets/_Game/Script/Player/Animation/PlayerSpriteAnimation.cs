@@ -1,0 +1,148 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+[DefaultExecutionOrder(200)]
+[RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
+public sealed class PlayerSpriteAnimation : MonoBehaviour
+{
+    private enum Facing { North, South, Left, Right, NorthLeft, NorthRight, SouthLeft, SouthRight }
+
+    private const float MinimumSpeed = 0.05f;
+    private const float DiagonalSlope = 0.41421356f; // tan(22.5°)
+    private const float DiagonalTolerance = 0.02f;
+    private static readonly string[] Suffixes = { "N", "S", "L", "R", "NL", "NR", "SL", "SR" };
+
+    [SerializeField] private Transform movementRoot;
+
+    private readonly int?[] idleStates = new int?[Suffixes.Length];
+    private readonly int?[] walkingStates = new int?[Suffixes.Length];
+    private Animator animator;
+    private Vector3 previousPosition;
+    private Facing facing = Facing.South;
+    private Facing cardinalFacing = Facing.South;
+    private int? activeState;
+    private bool checkedStates;
+    private bool canAnimate;
+
+    private void Awake()
+    {
+        animator = GetComponent<Animator>();
+        if (movementRoot == null)
+            movementRoot = transform.parent != null ? transform.parent : transform;
+    }
+
+    private void OnEnable()
+    {
+        previousPosition = movementRoot.position;
+        checkedStates = false;
+        activeState = null;
+    }
+
+    private void Update()
+    {
+        Vector3 position = movementRoot.position;
+        Vector3 displacement = position - previousPosition;
+        previousPosition = position;
+        displacement.y = 0f;
+
+        float deltaTime = Time.deltaTime;
+        bool walking = deltaTime > 0f &&
+            displacement.sqrMagnitude > MinimumSpeed * MinimumSpeed * deltaTime * deltaTime;
+        if (walking)
+            facing = ResolveFacing(displacement, Camera.main);
+
+        if (!checkedStates)
+        {
+            canAnimate = FindStates();
+            checkedStates = true;
+        }
+
+        if (!canAnimate)
+            return;
+
+        int?[] states = walking ? walkingStates : idleStates;
+        int? state = states[(int)facing] ?? states[(int)cardinalFacing];
+        if (!state.HasValue || activeState == state)
+            return;
+
+        animator.Play(state.Value, 0, 0f);
+        activeState = state;
+    }
+
+    private Facing ResolveFacing(Vector3 displacement, Camera camera)
+    {
+        Vector3 forward = Vector3.forward;
+        if (camera != null)
+        {
+            forward = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up);
+            if (forward.sqrMagnitude < 0.0001f)
+                forward = Vector3.ProjectOnPlane(camera.transform.up, Vector3.up);
+            forward.Normalize();
+        }
+
+        Vector3 right = Vector3.Cross(Vector3.up, forward);
+        float horizontal = Vector3.Dot(displacement, right);
+        float vertical = Vector3.Dot(displacement, forward);
+        Facing verticalFacing = vertical >= 0f ? Facing.North : Facing.South;
+        Facing horizontalFacing = horizontal >= 0f ? Facing.Right : Facing.Left;
+        float horizontalMagnitude = Mathf.Abs(horizontal);
+        float verticalMagnitude = Mathf.Abs(vertical);
+        float difference = horizontalMagnitude - verticalMagnitude;
+        bool tied = Mathf.Abs(difference) <= displacement.magnitude * DiagonalTolerance;
+        if (!tied || (cardinalFacing != horizontalFacing && cardinalFacing != verticalFacing))
+            cardinalFacing = !tied && difference > 0f ? horizontalFacing : verticalFacing;
+
+        if (Mathf.Min(horizontalMagnitude, verticalMagnitude) < Mathf.Max(horizontalMagnitude, verticalMagnitude) * DiagonalSlope)
+            return cardinalFacing;
+
+        return (verticalFacing, horizontalFacing) switch
+        {
+            (Facing.North, Facing.Left) => Facing.NorthLeft,
+            (Facing.North, Facing.Right) => Facing.NorthRight,
+            (Facing.South, Facing.Left) => Facing.SouthLeft,
+            _ => Facing.SouthRight
+        };
+    }
+
+    private bool FindStates()
+    {
+        if (animator.runtimeAnimatorController == null || animator.layerCount == 0)
+        {
+            Debug.LogError("PlayerSpriteAnimation precisa de um Animator Controller com os estados direcionais.", this);
+            return false;
+        }
+
+        string layer = animator.GetLayerName(0);
+        var missing = new List<string>();
+        for (int i = 0; i < Suffixes.Length; i++)
+        {
+            bool required = i < (int)Facing.NorthLeft;
+            idleStates[i] = FindState(layer, "idle_" + Suffixes[i], required, missing);
+            walkingStates[i] = FindState(layer, "walking_" + Suffixes[i], required, missing);
+        }
+
+        if (missing.Count == 0)
+            return true;
+
+        Debug.LogError("Estados ausentes no Animator do Player: " + string.Join(", ", missing), this);
+        return false;
+    }
+
+    private int? FindState(string layer, string state, bool required, List<string> missing)
+    {
+        int hash = Animator.StringToHash(layer + "." + state);
+        if (animator.HasState(0, hash))
+            return hash;
+
+        if (required)
+            missing.Add(state);
+        return null;
+    }
+
+    private void LateUpdate()
+    {
+        Camera camera = Camera.main;
+        if (camera != null)
+            transform.rotation = camera.transform.rotation;
+    }
+}
