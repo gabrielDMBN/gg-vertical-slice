@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class NpcDialogue : MonoBehaviour
 {
-    [SerializeField] private NpcProximity proximity;
     [SerializeField] private GameObject talkIndicator;
     [SerializeField] private DialogueManager dialogueManager;
     [SerializeField] private DialogueStep[] dialogue = System.Array.Empty<DialogueStep>();
@@ -17,16 +16,9 @@ public class NpcDialogue : MonoBehaviour
         movement = GetComponent<NpcFleeMovement>();
     }
 
-    private void LateUpdate()
-    {
-        bool available = CanInteract && proximity != null
-            && proximity.FindClosestPlayer(transform.position) != null;
-        SetIndicatorVisible(available);
-    }
-
     private void OnDisable() => SetIndicatorVisible(false);
 
-    private void SetIndicatorVisible(bool visible)
+    internal void SetIndicatorVisible(bool visible)
     {
         if (talkIndicator != null && talkIndicator.activeSelf != visible)
             talkIndicator.SetActive(visible);

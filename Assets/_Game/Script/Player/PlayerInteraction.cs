@@ -5,7 +5,9 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerInteraction : MonoBehaviour
 {
-    private readonly HashSet<NpcProximity> nearby = new();
+    [SerializeField] private MissionHudController missionHud;
+    private readonly HashSet<InteractionProximity> nearby = new();
+    private InteractionProximity selected;
     private InputAction interactAction;
     private PlayerMovement movement;
 
@@ -23,36 +25,62 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    public void AddNearby(NpcProximity area) => nearby.Add(area);
-    public void RemoveNearby(NpcProximity area) => nearby.Remove(area);
-
-    private void OnDisable() => nearby.Clear();
-
-    private void Update()
+    public void AddNearby(InteractionProximity area) => nearby.Add(area);
+    public void RemoveNearby(InteractionProximity area)
     {
-        if (!interactAction.WasPressedThisFrame())
-            return;
+        nearby.Remove(area);
+        if (selected == area)
+            Select(null);
+    }
 
-        NpcDialogue closest = null;
-        float bestDistance = float.PositiveInfinity;
-        foreach (NpcProximity area in nearby)
+    private void OnDisable()
+    {
+        Select(null);
+        nearby.Clear();
+    }
+
+    private void LateUpdate()
+    {
+        if (missionHud != null && missionHud.BlocksWorldInteraction)
         {
-            if (area == null || !area.Contains(this))
+            Select(null);
+            return;
+        }
+
+        InteractionProximity closest = null;
+        float bestDistance = float.PositiveInfinity;
+        foreach (InteractionProximity area in nearby)
+        {
+            if (area == null || !area.CanInteract || !area.Contains(this))
                 continue;
 
-            NpcDialogue dialogue = area.Dialogue;
-            if (dialogue == null || !dialogue.CanInteract)
-                continue;
-
-            float distance = (dialogue.transform.position - transform.position).sqrMagnitude;
-            if (distance < bestDistance)
+            Vector3 offset = area.transform.position - transform.position;
+            offset.y = 0f;
+            float distance = offset.sqrMagnitude;
+            if (distance < bestDistance || (distance == bestDistance && area == selected))
             {
-                closest = dialogue;
+                closest = area;
                 bestDistance = distance;
             }
         }
 
-        if (closest != null)
+        Select(closest);
+        if (closest != null && interactAction.WasPressedThisFrame())
+        {
             closest.Interact(movement);
+            if (!closest.CanInteract)
+                Select(null);
+        }
+    }
+
+    private void Select(InteractionProximity target)
+    {
+        if (selected == target)
+            return;
+        if (selected != null)
+            selected.SetSelected(false);
+        selected = target;
+        if (selected != null)
+            selected.SetSelected(true);
     }
 }

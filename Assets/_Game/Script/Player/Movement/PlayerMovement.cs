@@ -14,10 +14,22 @@ public class PlayerMovement : MonoBehaviour
     private float currentSpeed;
     private float verticalSpeed;
     private bool dialogueMovementBlocked;
+    private bool missionMovementBlocked;
 
     public void SetDialogueMovementBlocked(bool blocked)
     {
         dialogueMovementBlocked = blocked;
+        ResetHorizontalMovementIfBlocked(blocked);
+    }
+
+    public void SetMissionMovementBlocked(bool blocked)
+    {
+        missionMovementBlocked = blocked;
+        ResetHorizontalMovementIfBlocked(blocked);
+    }
+
+    private void ResetHorizontalMovementIfBlocked(bool blocked)
+    {
         if (blocked)
         {
             currentSpeed = 0f;
@@ -49,7 +61,8 @@ public class PlayerMovement : MonoBehaviour
         if (deltaTime <= 0f)
             return;
 
-        Vector2 input = dialogueMovementBlocked ? Vector2.zero : Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);
+        Vector2 input = dialogueMovementBlocked || missionMovementBlocked
+            ? Vector2.zero : Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);
         if (input.sqrMagnitude > 0f)
         {
             Vector3 forward = Vector3.forward;

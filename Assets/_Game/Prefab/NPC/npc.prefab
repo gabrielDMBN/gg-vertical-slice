@@ -49,7 +49,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7651754010867699715
 Transform:
   m_ObjectHideFlags: 0
@@ -400,7 +400,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3852ce5ac624752a4ea29f3edc94c84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  proximity: {fileID: 700002}
   talkIndicator: {fileID: 120109069305104952}
   dialogueManager: {fileID: 0}
   dialogue:
