@@ -38,12 +38,15 @@ public sealed class DialogueStep
 public sealed class DialogueManager : MonoBehaviour
 {
     [SerializeField] private DialogueView view;
+    [SerializeField, Min(1), Tooltip("Velocidade padrão de revelação do texto das falas.")]
+    private float charactersPerSecond = 40f;
     private AudioSource voice;
 
     private DialogueStep[] sequence;
     private PlayerMovement player;
     private int stepIndex;
-    private float remaining;
+    private float elapsed;
+    private float duration;
 
     public bool IsPlaying => sequence != null;
 
@@ -89,9 +92,12 @@ public sealed class DialogueManager : MonoBehaviour
             return;
         }
 
-        remaining -= Time.deltaTime;
-        if (remaining > 0f)
+        elapsed += Time.deltaTime;
+        if (elapsed < duration)
+        {
+            view.Reveal(elapsed);
             return;
+        }
 
         DialogueStep completed = sequence[stepIndex++];
         if (stepIndex == sequence.Length)
@@ -106,8 +112,10 @@ public sealed class DialogueManager : MonoBehaviour
     {
         DialogueStep step = sequence[stepIndex];
         player.SetDialogueMovementBlocked(step.BlocksMovement);
-        remaining = step.Line.Duration;
-        view.Show(step.Line);
+        elapsed = 0f;
+        duration = step.Line.Duration;
+        float speed = step.Line.RevealSpeed > 0f ? step.Line.RevealSpeed : Mathf.Max(1f, charactersPerSecond);
+        view.Show(step.Line, speed);
 
         if (voice != null)
         {

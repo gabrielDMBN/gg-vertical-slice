@@ -8,14 +8,32 @@ public sealed class DialogueView : MonoBehaviour
     [SerializeField] private TMP_Text speakerName;
     [SerializeField] private Image speakerPortrait;
 
-    public void Show(DialogueLine line)
+    private const float MaxRevealFraction = 0.8f;
+    private int characterCount;
+    private float revealDuration;
+
+    public void Show(DialogueLine line, float charactersPerSecond)
     {
         DialogueSpeaker speaker = line.Speaker;
+        lineText.maxVisibleCharacters = 0;
         lineText.text = line.Text;
         speakerName.text = speaker != null ? speaker.DisplayName : "";
         speakerPortrait.sprite = speaker != null ? speaker.Portrait : null;
         speakerPortrait.enabled = speakerPortrait.sprite != null;
         gameObject.SetActive(true);
+        lineText.ForceMeshUpdate();
+        characterCount = lineText.textInfo.characterCount;
+        revealDuration = Mathf.Min(characterCount / charactersPerSecond, line.Duration * MaxRevealFraction);
+    }
+
+    public void Reveal(float elapsed)
+    {
+        if (lineText.maxVisibleCharacters >= characterCount)
+            return;
+
+        lineText.maxVisibleCharacters = elapsed >= revealDuration
+            ? characterCount
+            : Mathf.FloorToInt(characterCount * (elapsed / revealDuration));
     }
 
     public void Hide() => gameObject.SetActive(false);

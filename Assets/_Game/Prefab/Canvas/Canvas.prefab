@@ -104,6 +104,20 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &8400210102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8347502976292494736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848c8338cc6d4b189b3e792890ea5f27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  view: {fileID: 1738865267270628120}
+  charactersPerSecond: 40
 --- !u!1001 &1738865263704488877
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -205,12 +219,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7d1887f8965fbf64b87bf51a77542b28, type: 3}
---- !u!224 &3842961706414568554 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 3275596808249397191, guid: 7d1887f8965fbf64b87bf51a77542b28, type: 3}
-  m_PrefabInstance: {fileID: 1738865263704488877}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8400210103 stripped
+--- !u!114 &1738865267270628120 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8400210101, guid: 7d1887f8965fbf64b87bf51a77542b28, type: 3}
   m_PrefabInstance: {fileID: 1738865263704488877}
@@ -219,21 +228,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c006e980f37a4c3ca8f6589aa85e8471, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
---- !u!114 &8400210102
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!224 &3842961706414568554 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3275596808249397191, guid: 7d1887f8965fbf64b87bf51a77542b28, type: 3}
+  m_PrefabInstance: {fileID: 1738865263704488877}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8347502976292494736}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 848c8338cc6d4b189b3e792890ea5f27, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
-  view: {fileID: 8400210103}
 --- !u!1001 &5311519352050442771
 PrefabInstance:
   m_ObjectHideFlags: 0
