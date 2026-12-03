@@ -123,7 +123,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: idle_S_0000
+      name: idle_N_0000
       rect:
         serializedVersion: 2
         x: 0
@@ -138,14 +138,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8f06b3f6f31d28049bec718414d5afe4
-      internalID: 1348320795
+      spriteID: 70a567067c2c78043ad16d9b18ec3d9d
+      internalID: 1671426946
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0001
+      name: idle_N_0001
       rect:
         serializedVersion: 2
         x: 512
@@ -160,14 +160,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c6851111111d5ad46aef402c073535a8
-      internalID: -151539949
+      spriteID: 175083590fa4bc8489af04571e90b75d
+      internalID: -25818660
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0002
+      name: idle_N_0002
       rect:
         serializedVersion: 2
         x: 1024
@@ -182,14 +182,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a400da8fe8f6b804c8f67f2a5b28a0ea
-      internalID: 1429769125
+      spriteID: cce0c5f1b72192d44a2fe57eaf90d896
+      internalID: 1973610025
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0003
+      name: idle_N_0003
       rect:
         serializedVersion: 2
         x: 1536
@@ -204,14 +204,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5aab1d4adecd91648abd154779e0efe2
-      internalID: 1314577971
+      spriteID: e1f1b0216135e3045b22e2229c0a9bc7
+      internalID: -261000472
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0004
+      name: idle_N_0004
       rect:
         serializedVersion: 2
         x: 0
@@ -226,14 +226,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b628c9f6fbf9ba345a769f88abd40403
-      internalID: -2068964853
+      spriteID: 29947ef951cbd7b479139b873964b4ff
+      internalID: -1668926585
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0005
+      name: idle_N_0005
       rect:
         serializedVersion: 2
         x: 512
@@ -248,14 +248,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f69ec70d6747c7468ab1f47c9dc2b24
-      internalID: 342346516
+      spriteID: 5aac763d369784a4e9b9fd3ecd771d4d
+      internalID: 1013813224
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0006
+      name: idle_N_0006
       rect:
         serializedVersion: 2
         x: 1024
@@ -270,14 +270,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4e3d372ef5f6fe04c919481af6aa8a3c
-      internalID: 516288216
+      spriteID: e670843c1c6708147a9b7aa9095ac4f6
+      internalID: 752987212
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0007
+      name: idle_N_0007
       rect:
         serializedVersion: 2
         x: 1536
@@ -292,14 +292,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a8bdbbd2001dcc5489163fa618390e9d
-      internalID: 531502107
+      spriteID: 27b55388fc5391c45aabdbbdc21cb37b
+      internalID: 72844088
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0008
+      name: idle_N_0008
       rect:
         serializedVersion: 2
         x: 0
@@ -314,14 +314,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f3d8a820f990e3d4fb5063599b83ce85
-      internalID: 82237854
+      spriteID: 6aa7c5a6e01e7c14c92d548c4cef0b39
+      internalID: -134200696
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0009
+      name: idle_N_0009
       rect:
         serializedVersion: 2
         x: 512
@@ -336,14 +336,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a1091177dd3c2fc4e848e3bf1841df1e
-      internalID: 1728838632
+      spriteID: be84838236e38584d80c08c0e65b53bb
+      internalID: 1580583731
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0010
+      name: idle_N_0010
       rect:
         serializedVersion: 2
         x: 1024
@@ -358,14 +358,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f911a1a2b73fef649afac0bf3b14c44e
-      internalID: -1572413474
+      spriteID: aef49f68c91748c41a805e27b6a61bbe
+      internalID: -17152528
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0011
+      name: idle_N_0011
       rect:
         serializedVersion: 2
         x: 1536
@@ -380,14 +380,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6a2df565bd175df49ab82a013d082885
-      internalID: 52450027
+      spriteID: b2eba1b5056ebd0459e032a9af3e5390
+      internalID: 1742799956
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0012
+      name: idle_N_0012
       rect:
         serializedVersion: 2
         x: 0
@@ -402,14 +402,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b455d3ea5ea55ad42b252a214263e5ed
-      internalID: 1614870260
+      spriteID: 01a0ad23f92f85e44aaed1b4ab93c560
+      internalID: -1878950463
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0013
+      name: idle_N_0013
       rect:
         serializedVersion: 2
         x: 512
@@ -424,14 +424,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 140944116cbb6c247bef5070e0b23770
-      internalID: 782406742
+      spriteID: a35197153c5ebf34da2a7e36236b9e6e
+      internalID: 415174178
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0014
+      name: idle_N_0014
       rect:
         serializedVersion: 2
         x: 1024
@@ -446,14 +446,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c054f32b027f8e43a65fccdec0db219
-      internalID: 649500441
+      spriteID: 495f7d564128bf74b895e99bc9e1eacb
+      internalID: -1923769597
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0015
+      name: idle_N_0015
       rect:
         serializedVersion: 2
         x: 1536
@@ -468,14 +468,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9f53d91c73e5ecc4ab6158b8868e4d18
-      internalID: 1130655352
+      spriteID: 9081d8931a750a540b117e555fbf748b
+      internalID: 1104390289
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0016
+      name: idle_N_0016
       rect:
         serializedVersion: 2
         x: 0
@@ -490,14 +490,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9e28695fd34a0ad4586e9efa71e7ef69
-      internalID: 1285886462
+      spriteID: cbf3f3e390abe894c8dd5e9826bc688f
+      internalID: -756833397
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0017
+      name: idle_N_0017
       rect:
         serializedVersion: 2
         x: 512
@@ -512,14 +512,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ffeed7571f6d1f344a91994c56b911e7
-      internalID: 579883587
+      spriteID: c878eaf37ea24fb4482bc1b1da92fb84
+      internalID: -245420206
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0018
+      name: idle_N_0018
       rect:
         serializedVersion: 2
         x: 1024
@@ -534,14 +534,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c4b2eb90711d5bd46a547728005a033d
-      internalID: -582902315
+      spriteID: 0dcee645e14d3c64492ee4c519b2ef5b
+      internalID: 505711787
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0019
+      name: idle_N_0019
       rect:
         serializedVersion: 2
         x: 1536
@@ -556,14 +556,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14c4e58d898e7914287cd71a20a0fb93
-      internalID: -1278290251
+      spriteID: b6b87ef22caf65e428c32368017d1f76
+      internalID: -127264673
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0020
+      name: idle_N_0020
       rect:
         serializedVersion: 2
         x: 0
@@ -578,14 +578,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a76807f40da9a944a9cc2dc30ed27e96
-      internalID: 1611385728
+      spriteID: a07cf35ac39d63c4f95321c1e020f9bb
+      internalID: 936706667
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0021
+      name: idle_N_0021
       rect:
         serializedVersion: 2
         x: 512
@@ -600,14 +600,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 00f8e77bee79a15409cd507d2715b3c9
-      internalID: 645395900
+      spriteID: e88b8af66fe6e4844ae2ff73b08a0614
+      internalID: -1133116385
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0022
+      name: idle_N_0022
       rect:
         serializedVersion: 2
         x: 1024
@@ -622,14 +622,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 812d49840a3a338438887bc1b1d11cc2
-      internalID: -1975852188
+      spriteID: c9f3c3cd57541024eb9a6716ca3ad53b
+      internalID: -999522413
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: idle_S_0023
+      name: idle_N_0023
       rect:
         serializedVersion: 2
         x: 1536
@@ -644,8 +644,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1da5c29c3945d204fa38938c97992e9f
-      internalID: 1053050684
+      spriteID: 3d4b2f0d465a3c245a93c239699aefc2
+      internalID: 587183996
       vertices: []
       indices: 
       edges: []
@@ -664,30 +664,30 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      idle_S_0000: 1348320795
-      idle_S_0001: -151539949
-      idle_S_0002: 1429769125
-      idle_S_0003: 1314577971
-      idle_S_0004: -2068964853
-      idle_S_0005: 342346516
-      idle_S_0006: 516288216
-      idle_S_0007: 531502107
-      idle_S_0008: 82237854
-      idle_S_0009: 1728838632
-      idle_S_0010: -1572413474
-      idle_S_0011: 52450027
-      idle_S_0012: 1614870260
-      idle_S_0013: 782406742
-      idle_S_0014: 649500441
-      idle_S_0015: 1130655352
-      idle_S_0016: 1285886462
-      idle_S_0017: 579883587
-      idle_S_0018: -582902315
-      idle_S_0019: -1278290251
-      idle_S_0020: 1611385728
-      idle_S_0021: 645395900
-      idle_S_0022: -1975852188
-      idle_S_0023: 1053050684
+      idle_N_0000: 1671426946
+      idle_N_0001: -25818660
+      idle_N_0002: 1973610025
+      idle_N_0003: -261000472
+      idle_N_0004: -1668926585
+      idle_N_0005: 1013813224
+      idle_N_0006: 752987212
+      idle_N_0007: 72844088
+      idle_N_0008: -134200696
+      idle_N_0009: 1580583731
+      idle_N_0010: -17152528
+      idle_N_0011: 1742799956
+      idle_N_0012: -1878950463
+      idle_N_0013: 415174178
+      idle_N_0014: -1923769597
+      idle_N_0015: 1104390289
+      idle_N_0016: -756833397
+      idle_N_0017: -245420206
+      idle_N_0018: 505711787
+      idle_N_0019: -127264673
+      idle_N_0020: 936706667
+      idle_N_0021: -1133116385
+      idle_N_0022: -999522413
+      idle_N_0023: 587183996
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

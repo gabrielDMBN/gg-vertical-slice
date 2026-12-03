@@ -75,8 +75,16 @@ public class NpcFleeMovement : MonoBehaviour
         }
 
         SetHorizontalVelocity(direction * fleeSpeed);
+        UpdateLegacyVisual(direction);
+    }
+
+    private void UpdateLegacyVisual(Vector3 direction)
+    {
+        if (animator == null || !animator.isActiveAndEnabled)
+            return;
+
         animator.SetBool(IsRolling, direction != Vector3.zero);
-        if (direction != Vector3.zero)
+        if (visualPivot != null && direction != Vector3.zero)
         {
             // The clip rolls toward the mesh's local negative Z.
             visualPivot.rotation = Quaternion.LookRotation(-direction, Vector3.up);
@@ -171,7 +179,6 @@ public class NpcFleeMovement : MonoBehaviour
         pursuer = null;
         if (body != null)
             SetHorizontalVelocity(Vector3.zero);
-        if (animator != null)
-            animator.SetBool(IsRolling, false);
+        UpdateLegacyVisual(Vector3.zero);
     }
 }

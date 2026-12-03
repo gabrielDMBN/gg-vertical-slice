@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: West.SpriteBaker.Editor:SpriteBaker:SpriteBakerPresets
   items:
-  - name: Humanoid
+  - name: Horse
     camera: 
     anchor: 
     anchorPath: 
@@ -30,7 +30,7 @@ MonoBehaviour:
         positionOffset: {x: 0, y: 0, z: 0}
         pan: {x: 0, y: 0}
         distance: 8
-        size: 1.1654963
+        size: 2.6199284
         fov: 35
         near: 0.03
         far: 100
@@ -56,8 +56,8 @@ MonoBehaviour:
       clips2D: 1
       unpremultiply: 0
       layer: 31
-      width: 256
-      height: 256
+      width: 512
+      height: 512
       count: 12
       columns: 4
       padding: 0
@@ -72,7 +72,7 @@ MonoBehaviour:
       playback: 0
       sampling: 0
       anchor: 1
-      alpha: 0
+      alpha: 1
       views: 3
       front: 0
       pivot: {x: 0.5, y: 0.15}
