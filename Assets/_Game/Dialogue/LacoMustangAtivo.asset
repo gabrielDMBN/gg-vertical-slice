@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
+  m_Name: LacoMustangAtivo
+  m_EditorClassIdentifier:
+  text: 'Os cavalos da cidade fugiram depois da baderna dos bandidos. Capture os cavalos com o laço para devolvê-los  a cidades. Segure o R2/M2 para aumentar a precisão do laço, e solte o botão para atirar. Só é possível capturar cavalos que estão calmos, então fique atento para quando seu humor mudar.'
+  speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
+  audioClip: {fileID: 0}
+  duration: 20
+  mode: 1

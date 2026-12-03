@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
+  m_Name: ColdreBillyTheKidAtivo
+  m_EditorClassIdentifier:
+  text: 'Aperte os botões indicados pouco tempo depois do inimigo fazer sua escolha de direção, acertando o botão será possível desviar do disparo. Quando acabar as munições do inimigo é hora de sacar!'
+  speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
+  audioClip: {fileID: 0}
+  duration: 16
+  mode: 1

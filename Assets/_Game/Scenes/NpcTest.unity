@@ -1456,6 +1456,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
+--- !u!114 &8400210104 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8400210102, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
+  m_PrefabInstance: {fileID: 5019717518173511305}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 848c8338cc6d4b189b3e792890ea5f27, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1001 &8305870635987880566
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1507,6 +1518,30 @@ PrefabInstance:
     - target: {fileID: 7965118072228576214, guid: 031f7bf10f8e1374eaa41ffcfec18f54, type: 3}
       propertyPath: m_Name
       value: npc
+      objectReference: {fileID: 0}
+    - target: {fileID: 700003, guid: 031f7bf10f8e1374eaa41ffcfec18f54, type: 3}
+      propertyPath: dialogueManager
+      value:
+      objectReference: {fileID: 8400210104}
+    - target: {fileID: 700003, guid: 031f7bf10f8e1374eaa41ffcfec18f54, type: 3}
+      propertyPath: dialogue.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 700003, guid: 031f7bf10f8e1374eaa41ffcfec18f54, type: 3}
+      propertyPath: dialogue.Array.data[0].line
+      value:
+      objectReference: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70003, type: 2}
+    - target: {fileID: 700003, guid: 031f7bf10f8e1374eaa41ffcfec18f54, type: 3}
+      propertyPath: dialogue.Array.data[0].mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 700003, guid: 031f7bf10f8e1374eaa41ffcfec18f54, type: 3}
+      propertyPath: dialogue.Array.data[1].line
+      value:
+      objectReference: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70004, type: 2}
+    - target: {fileID: 700003, guid: 031f7bf10f8e1374eaa41ffcfec18f54, type: 3}
+      propertyPath: dialogue.Array.data[1].mode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

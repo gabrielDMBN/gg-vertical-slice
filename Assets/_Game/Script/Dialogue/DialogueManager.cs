@@ -1,0 +1,138 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+
+public enum DialogueModeOverride
+{
+    UseLineMode,
+    Normal,
+    ActiveTutorial
+}
+
+[Serializable]
+public sealed class DialogueStep
+{
+    [SerializeField] private DialogueLine line;
+    [SerializeField] private DialogueModeOverride mode;
+    [SerializeField] private UnityEvent onCompleted = new();
+
+    public DialogueLine Line => line;
+    public bool BlocksMovement => mode switch
+    {
+        DialogueModeOverride.Normal => true,
+        DialogueModeOverride.ActiveTutorial => false,
+        _ => line.Mode == DialogueMode.Normal
+    };
+
+    public DialogueStep(DialogueLine line, DialogueModeOverride mode = DialogueModeOverride.UseLineMode)
+    {
+        this.line = line;
+        this.mode = mode;
+    }
+
+    public void AddCompletionListener(UnityAction listener) => onCompleted.AddListener(listener);
+    internal void Complete() => onCompleted?.Invoke();
+}
+
+public sealed class DialogueManager : MonoBehaviour
+{
+    [SerializeField] private DialogueView view;
+    private AudioSource voice;
+
+    private DialogueStep[] sequence;
+    private PlayerMovement player;
+    private int stepIndex;
+    private float remaining;
+
+    public bool IsPlaying => sequence != null;
+
+    private void Awake()
+    {
+        voice = gameObject.AddComponent<AudioSource>();
+        voice.playOnAwake = false;
+        voice.spatialBlend = 0f;
+        if (view != null)
+            view.Hide();
+    }
+
+    public bool TryPlay(IReadOnlyList<DialogueStep> steps, PlayerMovement target)
+    {
+        if (!isActiveAndEnabled || IsPlaying || view == null || target == null || steps == null || steps.Count == 0)
+            return false;
+
+        var pending = new DialogueStep[steps.Count];
+        for (int index = 0; index < pending.Length; index++)
+        {
+            DialogueStep step = steps[index];
+            if (step == null || step.Line == null)
+                return false;
+
+            pending[index] = step;
+        }
+
+        sequence = pending;
+        player = target;
+        stepIndex = 0;
+        ShowCurrentStep();
+        return true;
+    }
+
+    private void Update()
+    {
+        if (!IsPlaying)
+            return;
+
+        if (player == null || view == null)
+        {
+            Cancel();
+            return;
+        }
+
+        remaining -= Time.deltaTime;
+        if (remaining > 0f)
+            return;
+
+        DialogueStep completed = sequence[stepIndex++];
+        if (stepIndex == sequence.Length)
+            Cancel();
+        else
+            ShowCurrentStep();
+
+        completed.Complete();
+    }
+
+    private void ShowCurrentStep()
+    {
+        DialogueStep step = sequence[stepIndex];
+        player.SetDialogueMovementBlocked(step.BlocksMovement);
+        remaining = step.Line.Duration;
+        view.Show(step.Line);
+
+        if (voice != null)
+        {
+            voice.Stop();
+            voice.clip = step.Line.AudioClip;
+            if (voice.clip != null)
+                voice.Play();
+        }
+    }
+
+    public void Cancel()
+    {
+        sequence = null;
+        if (player != null)
+            player.SetDialogueMovementBlocked(false);
+        player = null;
+
+        if (voice != null)
+        {
+            voice.Stop();
+            voice.clip = null;
+        }
+        if (view != null)
+            view.Hide();
+    }
+
+    private void OnDisable() => Cancel();
+}

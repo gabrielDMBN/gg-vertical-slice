@@ -7,12 +7,14 @@ public class PlayerInteraction : MonoBehaviour
 {
     private readonly HashSet<NpcProximity> nearby = new();
     private InputAction interactAction;
+    private PlayerMovement movement;
 
     public CharacterController Body { get; private set; }
 
     private void Awake()
     {
         Body = GetComponent<CharacterController>();
+        movement = GetComponent<PlayerMovement>();
         interactAction = InputSystem.actions?.FindAction("Player/Interact");
         if (interactAction == null)
         {
@@ -51,6 +53,6 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         if (closest != null)
-            closest.Interact();
+            closest.Interact(movement);
     }
 }

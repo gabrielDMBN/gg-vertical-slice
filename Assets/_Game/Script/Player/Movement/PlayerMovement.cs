@@ -13,6 +13,17 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 moveDirection;
     private float currentSpeed;
     private float verticalSpeed;
+    private bool dialogueMovementBlocked;
+
+    public void SetDialogueMovementBlocked(bool blocked)
+    {
+        dialogueMovementBlocked = blocked;
+        if (blocked)
+        {
+            currentSpeed = 0f;
+            moveDirection = Vector3.zero;
+        }
+    }
 
     private void Awake()
     {
@@ -38,7 +49,7 @@ public class PlayerMovement : MonoBehaviour
         if (deltaTime <= 0f)
             return;
 
-        Vector2 input = Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);
+        Vector2 input = dialogueMovementBlocked ? Vector2.zero : Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);
         if (input.sqrMagnitude > 0f)
         {
             Vector3 forward = Vector3.forward;

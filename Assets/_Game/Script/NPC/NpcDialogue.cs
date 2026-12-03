@@ -4,10 +4,13 @@ public class NpcDialogue : MonoBehaviour
 {
     [SerializeField] private NpcProximity proximity;
     [SerializeField] private GameObject talkIndicator;
+    [SerializeField] private DialogueManager dialogueManager;
+    [SerializeField] private DialogueStep[] dialogue = System.Array.Empty<DialogueStep>();
 
     private NpcFleeMovement movement;
 
-    public bool CanInteract => isActiveAndEnabled && (movement == null || !movement.IsFleeing);
+    public bool CanInteract => isActiveAndEnabled && (movement == null || !movement.IsFleeing)
+        && (dialogueManager == null || !dialogueManager.IsPlaying);
 
     private void Awake()
     {
@@ -29,11 +32,14 @@ public class NpcDialogue : MonoBehaviour
             talkIndicator.SetActive(visible);
     }
 
-    public void Interact()
+    public void Interact(PlayerMovement player)
     {
         if (!CanInteract)
             return;
 
-        Debug.Log($"Interação com {gameObject.name}.", this);
+        if (dialogueManager != null)
+            dialogueManager.TryPlay(dialogue, player);
+        else
+            Debug.Log($"Interação com {gameObject.name}.", this);
     }
 }
