@@ -290,8 +290,17 @@ namespace SpriteBaker.Tests
             using var bake = new EditModeCaptureSession(s, new BakePlan(s));
             var frames = Run(bake);
             Assert.That(frames.Count, Is.EqualTo(8));
+            var suffixes = new[] { "S", "SL", "L", "NL", "N", "NR", "R", "SR" };
+            Assert.That(frames.Select(f => f.Sequence),
+                Is.EqualTo(suffixes.Select(suffix => BakePlan.SafeName(clip.name) + "_" + suffix)));
             Assert.That(frames.Select(f => f.Pivot).Distinct().Count(), Is.EqualTo(1));
             foreach (var result in frames) AssertFrame(result);
+            try
+            {
+                Assert.IsTrue(bake.Commit(_ => false));
+                foreach (var seq in bake.Plan.Sequences) VerifyClip(seq, 1);
+            }
+            finally { AssetDatabase.DeleteAsset(o.output); }
         }
 
         [UnityTest]

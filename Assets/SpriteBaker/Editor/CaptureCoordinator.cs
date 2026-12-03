@@ -15,6 +15,7 @@ namespace SpriteBaker
         const string ResultImage = "Library/SpriteBaker/PlayPreview.png";
         static CaptureSession session;
         static bool enterAutomatically, finishing, asPreview;
+        static string playModelId;
         internal static CapturedFrame LastFrame { get; private set; }
         internal static string Status { get; private set; }
         internal static MessageType StatusType { get; private set; } = MessageType.Info;
@@ -74,7 +75,12 @@ namespace SpriteBaker
                 play.Dispatch = Execute;
             }
             else session = new EditModeCaptureSession(selection, plan, sequence, frame);
-            session.Frame += result => { LastFrame = result; Changed?.Invoke(); };
+            session.Frame += result =>
+            {
+                result.Model = selection.model;
+                LastFrame = result;
+                Changed?.Invoke();
+            };
             SetStatus(null);
         }
 
@@ -167,7 +173,8 @@ namespace SpriteBaker
         {
             if (!enterAutomatically) return;
             enterAutomatically = false;
-            var result = new PlayResult { status = Status, severity = StatusType };
+            var result = new PlayResult { status = Status, severity = StatusType, model = playModelId };
+            playModelId = null;
             if (keepPreview && LastFrame is { } frame)
             {
                 try
@@ -208,6 +215,8 @@ namespace SpriteBaker
                         throw new IOException("O PNG do preview não pôde ser lido.");
                     LastFrame = new CapturedFrame
                     {
+                        Model = GlobalObjectId.TryParse(result.model ?? "", out var modelId)
+                            ? GlobalObjectId.GlobalObjectIdentifierToObjectSlow(modelId) as GameObject : null,
                         Width = image.width, Height = image.height, Pixels = image.GetPixels32(),
                         Pivot = result.pivot, Index = result.index, Sequence = result.sequence, Warning = result.warning
                     };
@@ -258,6 +267,7 @@ namespace SpriteBaker
             {
                 var pending = JsonUtility.FromJson<PendingSelection>(json);
                 var selection = pending.Resolve();
+                playModelId = pending.model;
                 Open(selection, new BakePlan(selection, pending.sequence >= 0), pending.sequence, pending.frame);
             }
             catch (Exception e) { Fail(e); }
@@ -266,7 +276,7 @@ namespace SpriteBaker
         [Serializable]
         sealed class PlayResult
         {
-            public string status, sequence, warning;
+            public string status, sequence, warning, model;
             public MessageType severity;
             public bool hasImage;
             public int index;

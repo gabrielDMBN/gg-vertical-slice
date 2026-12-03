@@ -52,13 +52,15 @@ namespace SpriteBaker
     internal static class DirectionHandler
     {
         static readonly string[] Names = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
+        static readonly string[] PlayerNames = { "S", "SL", "L", "NL", "N", "NR", "R", "SR" };
         internal static IReadOnlyList<Direction> Resolve(BakerOptions o)
         {
             IEnumerable<Direction> result = o.views switch
             {
                 Views.One => new[] { o.single },
                 Views.Custom => o.custom,
-                _ => Enumerable.Range(0, 8).Where(i => o.views == Views.Eight ||
+                Views.Eight => PlayerNames.Select((name, index) => new Direction(name, index * 45)),
+                _ => Enumerable.Range(0, 8).Where(i =>
                     (o.views == Views.Four && i % 2 == 0) || (o.views == Views.Five && i <= 4))
                     .Select(i => new Direction(Names[i], i * 45))
             };

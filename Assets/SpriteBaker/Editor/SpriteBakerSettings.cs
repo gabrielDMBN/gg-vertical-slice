@@ -79,7 +79,7 @@ namespace SpriteBaker
         [Serializable]
         internal sealed class Preset
         {
-            public string model, name, camera, anchor;
+            public string name, camera, anchor, anchorPath;
             public BakerOptions options;
         }
 

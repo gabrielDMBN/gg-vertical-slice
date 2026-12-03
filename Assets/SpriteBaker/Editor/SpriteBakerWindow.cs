@@ -13,8 +13,9 @@ namespace SpriteBaker
         [SerializeField] BakeSelection selection = new();
         [SerializeField] int clipIndex, directionIndex, frameIndex, background;
         [SerializeField] bool autoPreview = true, playback, showCamera = true, showOutput = true;
-        [SerializeField] string presetName = "Padrão";
+        [SerializeField] string presetName = "";
         [SerializeField] Vector2 scroll;
+        SpriteBakerPresets.Preset selectedPreset;
         Texture2D previewTexture;
         CapturedFrame previewFrame;
         double previewAt = double.PositiveInfinity, advanceAt;
@@ -35,15 +36,32 @@ namespace SpriteBaker
         {
             CaptureCoordinator.Changed -= SessionChanged;
             EditorApplication.update -= UpdatePreview;
-            if (previewTexture) DestroyImmediate(previewTexture);
+            ClearPreview();
         }
 
         void SessionChanged() => Repaint();
 
-        void OnGUI()
+        void ClearPreview()
         {
+            if (previewTexture) DestroyImmediate(previewTexture);
+            previewTexture = null;
+            previewFrame = null;
+        }
+
+        void SyncPreview()
+        {
+            if (!selection.model)
+            {
+                playback = false;
+                previewAt = double.PositiveInfinity;
+                ClearPreview();
+                return;
+            }
+            if (previewFrame != null && previewFrame.Model != selection.model)
+                ClearPreview();
+
             var last = CaptureCoordinator.LastFrame;
-            if (last != null && last != previewFrame)
+            if (last != null && last.Model == selection.model && last != previewFrame)
             {
                 if (previewTexture && (previewTexture.width != last.Width || previewTexture.height != last.Height))
                     DestroyImmediate(previewTexture);
@@ -55,7 +73,10 @@ namespace SpriteBaker
                 previewTexture.Apply(false);
                 previewFrame = last;
             }
+        }
 
+        void OnGUI()
+        {
             EditorGUILayout.Space(5);
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -80,6 +101,7 @@ namespace SpriteBaker
 
                 using (new EditorGUILayout.VerticalScope())
                 {
+                    SyncPreview();
                     PreviewPanel();
                     Actions();
                 }
@@ -90,6 +112,7 @@ namespace SpriteBaker
         {
             Heading("Modelo e sessão");
             EditorGUILayout.BeginHorizontal();
+            var previousModel = selection.model;
             selection.model = ObjectField("Modelo", selection.model);
             if (GUILayout.Button("Seleção", GUILayout.Width(68)) && Selection.activeGameObject)
             {
@@ -99,6 +122,13 @@ namespace SpriteBaker
                 GUI.changed = true;
             }
             EditorGUILayout.EndHorizontal();
+            if (selection.model != previousModel)
+            {
+                playback = false;
+                selectedPreset = null;
+                selection.animationRoot = null;
+                selection.anchor = null;
+            }
             selection.animationRoot = ObjectField("Raiz da animação", selection.animationRoot, "Animator, Animation ou raiz com os bindings do clip. Vazio procura Animator ou Animation.");
             O.playMode = EditorGUILayout.Popup("Modo", O.playMode ? 1 : 0, new[] { "Edit Mode", "Play Mode" }) == 1;
             O.stage = EnumField("Cena", O.stage, "Isolated usa uma cena de preparação temporária. CurrentScene usa o contexto da cena aberta.");
@@ -303,42 +333,58 @@ namespace SpriteBaker
         void PresetPanel()
         {
             if (!selection.model) return;
-            Heading("Presets do modelo");
-            var model = PrefabUtility.GetCorrespondingObjectFromSource(selection.model);
-            if (!model) model = selection.model;
-            var id = GlobalObjectId.GetGlobalObjectIdSlow(model);
-            if (id.identifierType == 0)
-            {
-                EditorGUILayout.HelpBox("Salve a cena ou o prefab para associar presets ao modelo.", MessageType.Info);
-                return;
-            }
-            var key = id.ToString();
+            Heading("Presets do projeto");
             var store = SpriteBakerPresets.instance;
-            var entries = store.items.Where(p => p.model == key).ToArray();
-            if (entries.Length > 0)
+            var entries = store.items;
+            var root = selection.model.transform;
+            var selectedIndex = entries.IndexOf(selectedPreset) + 1;
+            var index = EditorGUILayout.Popup("Carregar preset", selectedIndex,
+                new[] { "Selecione…" }.Concat(entries.Select(p => p.name)).ToArray());
+            if (index != selectedIndex)
             {
-                var index = EditorGUILayout.Popup("Carregar preset", 0, new[] { "Selecione…" }.Concat(entries.Select(p => p.name)).ToArray());
-                if (index > 0)
+                selectedPreset = index > 0 ? entries[index - 1] : null;
+                if (selectedPreset != null)
                 {
-                    var entry = entries[index - 1];
+                    var entry = selectedPreset;
                     selection.options = entry.options.Copy();
                     selection.camera = Resolve<Camera>(entry.camera);
-                    selection.anchor = Resolve<Transform>(entry.anchor);
+                    var legacyAnchor = Resolve<Transform>(entry.anchor);
+                    selection.anchor = entry.anchorPath switch
+                    {
+                        "." => root,
+                        null or "" => legacyAnchor && legacyAnchor.IsChildOf(root) ? legacyAnchor : null,
+                        _ => root.Find(entry.anchorPath)
+                    };
                     presetName = entry.name;
                     RequestPreview();
                 }
             }
+            using (new EditorGUI.DisabledScope(index == 0))
+            {
+                if (GUILayout.Button("Excluir preset"))
+                {
+                    entries.RemoveAt(index - 1);
+                    if (presetName == selectedPreset.name) presetName = "";
+                    selectedPreset = null;
+                    store.Persist();
+                }
+            }
             presetName = EditorGUILayout.TextField("Nome do preset", presetName);
             if (!GUILayout.Button("Salvar / atualizar preset") || string.IsNullOrWhiteSpace(presetName)) return;
+            presetName = presetName.Trim();
             var preset = entries.FirstOrDefault(p => p.name == presetName);
             if (preset == null)
             {
-                preset = new SpriteBakerPresets.Preset { model = key, name = presetName };
+                preset = new SpriteBakerPresets.Preset { name = presetName };
                 store.items.Add(preset);
             }
             preset.camera = selection.camera ? GlobalObjectId.GetGlobalObjectIdSlow(selection.camera).ToString() : "";
-            preset.anchor = selection.anchor ? GlobalObjectId.GetGlobalObjectIdSlow(selection.anchor).ToString() : "";
+            preset.anchor = "";
+            preset.anchorPath = selection.anchor && selection.anchor.IsChildOf(root)
+                ? selection.anchor == root ? "." : AnimationUtility.CalculateTransformPath(selection.anchor, root)
+                : "";
             preset.options = O.Copy();
+            selectedPreset = preset;
             store.Persist();
         }
 
@@ -369,8 +415,9 @@ namespace SpriteBaker
                     autoPreview = GUILayout.Toggle(autoPreview, "Atualizar", "Button");
                     using (new EditorGUI.DisabledScope(count < 2 || !CanPreviewHere()))
                         playback = GUILayout.Toggle(playback, "Reproduzir", "Button");
-                    if (GUILayout.Button(O.playMode && !EditorApplication.isPlaying ? "Preview em Play" : "Renderizar"))
-                        RenderPreview();
+                    using (new EditorGUI.DisabledScope(!selection.model))
+                        if (GUILayout.Button(O.playMode && !EditorApplication.isPlaying ? "Preview em Play" : "Renderizar"))
+                            RenderPreview();
                 }
             }
             background = EditorGUILayout.Popup(background, new[] { "Quadriculado", "Fundo claro", "Fundo escuro", "Canal alpha" });
@@ -410,7 +457,7 @@ namespace SpriteBaker
         void PreviewInput(Rect area)
         {
             var e = Event.current;
-            if (O.camera.exact || !area.Contains(e.mousePosition) ||
+            if (!selection.model || O.camera.exact || !area.Contains(e.mousePosition) ||
                 (CaptureCoordinator.Busy && !CaptureCoordinator.Previewing)) return;
             if (e.type == EventType.MouseDrag)
             {

@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 53
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: 
+  m_EditorClassIdentifier: West.SpriteBaker.Editor:SpriteBaker:SpriteBakerPresets
+  items:
+  - name: Humanoid
+    camera: 
+    anchor: 
+    anchorPath: 
+    options:
+      camera:
+        exact: 0
+        orbitCamera: 0
+        perspective: 0
+        automatic: 0
+        overrideAA: 0
+        customAspect: 0
+        angles: {x: 20, y: 0, z: 0}
+        focus: {x: 0, y: 0.85, z: 0}
+        positionOffset: {x: 0, y: 0, z: 0}
+        pan: {x: 0, y: 0}
+        distance: 8
+        size: 1.1654963
+        fov: 35
+        near: 0.03
+        far: 100
+        aspect: 1
+        margin: 0.12
+        antialiasing: 0
+        msaa: 1
+      playMode: 0
+      useLiveModel: 0
+      useLiveCamera: 1
+      useSceneLight: 1
+      isolateLayer: 0
+      includeParticles: 1
+      includeShadows: 1
+      lockRoot: 1
+      loopOverride: 0
+      loop: 0
+      final: 1
+      useClipEnd: 1
+      controlledStep: 0
+      frames: 0
+      sheets: 1
+      clips2D: 1
+      unpremultiply: 0
+      layer: 31
+      width: 256
+      height: 256
+      count: 12
+      columns: 4
+      padding: 0
+      maxTexture: 4096
+      warmup: 2
+      fps: 12
+      start: 0
+      end: 1
+      ppu: 100
+      frontOffset: 0
+      stage: 0
+      playback: 0
+      sampling: 0
+      anchor: 1
+      alpha: 0
+      views: 3
+      front: 0
+      pivot: {x: 0.5, y: 0.15}
+      localAnchor: {x: 0, y: 0, z: 0}
+      single:
+        name: N
+        yaw: 0
+      custom:
+      - name: Custom
+        yaw: 0
+      output: Assets/Sprites
+      filter: 1
+      compression: 0

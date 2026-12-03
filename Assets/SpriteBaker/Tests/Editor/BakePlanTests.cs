@@ -52,7 +52,11 @@ namespace SpriteBaker.Tests
         {
             var o = new BakerOptions { views = Views.Eight, front = FrontAxis.NegativeX, frontOffset = 15 };
             Assert.That(DirectionHandler.FrontCorrection(o), Is.EqualTo(105));
-            Assert.That(DirectionHandler.Resolve(o).Select(d => d.yaw), Is.EqualTo(Enumerable.Range(0, 8).Select(i => i * 45f)));
+            Assert.That(DirectionHandler.Resolve(o).Select(d => (d.name, d.yaw)), Is.EqualTo(new[]
+            {
+                ("S", 0f), ("SL", 45f), ("L", 90f), ("NL", 135f),
+                ("N", 180f), ("NR", 225f), ("R", 270f), ("SR", 315f)
+            }));
             o.views = Views.Four;
             Assert.That(DirectionHandler.Resolve(o).Select(d => d.name), Is.EqualTo(new[] { "N", "E", "S", "W" }));
             o.views = Views.Five;

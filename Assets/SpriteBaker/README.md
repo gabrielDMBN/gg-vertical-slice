@@ -27,8 +27,9 @@ Na câmera manual, **Frente**, **Costas**, **Lateral**, **3/4** e **Topo** preen
 
 - **Ortográfica** usa Orthographic Size. A câmera mantém uma escala comum para todos os frames e direções. **Perspectiva** usa Field of View. Profundidade e rotação podem produzir variações naturais de escala aparente.
 - **Enquadramento automático** percorre os instantes de todos os clips e direções selecionados antes de capturar, incluindo a geometria avaliada de SkinnedMeshRenderers. Ele fixa um enquadramento comum, com margem para acessórios e outline. Posicione a câmera manualmente para enquadrar só parte do personagem ou reproduzir um enquadramento exato. Efeitos de tela e partículas emitidas depois da pré-análise podem exigir margem adicional.
-- Pivôs **Center**, **Ground**, **Transform** e **LocalPoint** projetam uma âncora fixa do mundo. **Normalized** define a posição diretamente no retângulo 2D, entre 0 e 1. A âncora mantém o mesmo pivô nas sequências da sessão. Salve um preset por modelo para reutilizar a resolução, enquadramento, escala, pivô, direção e configurações de exportação. Para repetir exatamente a escala entre seleções diferentes de clips, salve valores manuais, pois o ajuste automático usa os bounds do conjunto escolhido.
+- Pivôs **Center**, **Ground**, **Transform** e **LocalPoint** projetam uma âncora fixa do mundo. **Normalized** define a posição diretamente no retângulo 2D, entre 0 e 1. A âncora mantém o mesmo pivô nas sequências da sessão. Use **Presets do projeto** para reutilizar resolução, enquadramento, escala, pivô, direções e configurações de exportação em outros modelos. Pivôs do tipo **Transform** são resolvidos pelo caminho dentro do modelo selecionado. Para repetir exatamente a escala entre seleções diferentes de clips, salve valores manuais, pois o ajuste automático usa os bounds do conjunto escolhido.
 - Os presets de direção usam incrementos de 45°. O ângulo zero parte da vista ajustada na câmera. Em yaw zero, a câmera manual está do lado −Z. O eixo frontal selecionado compensa a orientação do asset a partir dessa referência. Use **Offset frontal** para corrigir a pose inicial ou ajustar a convenção do seu jogo.
+- Em **Eight**, os arquivos usam os sufixos do `PlayerSpriteAnimation` na ordem `S`, `SL`, `L`, `NL`, `N`, `NR`, `R` e `SR`. Ajuste a câmera e o eixo frontal para que `S` mostre o modelo de frente.
 - **One** aceita nome e ângulo livres. **Four** captura N, E, S e W. **Five** captura N, NE, E, SE e S. Para os lados espelhados, reutilize NE, E e SE com `SpriteRenderer.flipX` e verifique itens assimétricos ou pivôs fora do centro. **Eight** captura os oito ângulos. **Custom** aceita qualquer coleção de rótulos e ângulos.
 - **Rotacionar modelo** mantém a câmera fixa e gira o modelo ao redor da âncora de enquadramento durante o render. **Orbitar câmera** mantém a orientação do modelo e move a câmera ao redor da âncora. As opções podem produzir iluminação diferente.
 
@@ -82,7 +83,7 @@ Quando o último sprite amostrado fica no endpoint ou sobra um intervalo parcial
 
 | Responsabilidade | Componente |
 | --- | --- |
-| Janela, opções por modelo e referências na transição | `SpriteBakerWindow`, `SpriteBakerPresets`, `CaptureCoordinator` |
+| Janela, presets do projeto e referências na transição | `SpriteBakerWindow`, `SpriteBakerPresets`, `CaptureCoordinator` |
 | Agendamento, validação de rig e avaliação | `BakePlan`, `SampleTimes`, `AnimationSampler` |
 | Estágio, direções, enquadramento e pivô | `CaptureEnvironment`, `CaptureCameraController`, `DirectionHandler` |
 | Fluxos separados e ordem do player loop | `EditModeCaptureSession`, `PlayModeCaptureSession`, `RuntimeCaptureDriver`, `RuntimeCaptureEnd` |

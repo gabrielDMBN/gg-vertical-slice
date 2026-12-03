@@ -6,6 +6,7 @@ namespace SpriteBaker
 {
     internal sealed class CapturedFrame
     {
+        internal GameObject Model;
         internal Color32[] Pixels;
         internal Vector2 Pivot;
         internal int Width, Height, Index;
