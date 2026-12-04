@@ -219,6 +219,7 @@ MonoBehaviour:
   movementRoot: {fileID: 4896904670727881646}
   idleStatePrefix: idle
   movingStatePrefix: walking
+  minimumWalkPlaybackSpeed: 0.15
 --- !u!1 &7237529078163430972
 GameObject:
   m_ObjectHideFlags: 0

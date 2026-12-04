@@ -1,0 +1,146 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public enum TargetHitSource { Shot, Explosion }
+
+public struct TargetHitResult
+{
+    public int BanditsHit { get; internal set; }
+    public int BanditPoints { get; internal set; }
+    public bool HostageHit { get; internal set; }
+}
+
+[DisallowMultipleComponent]
+[RequireComponent(typeof(TargetVisuals))]
+public abstract class Target : MonoBehaviour
+{
+    [Tooltip("Seconds on screen. Zero keeps the target active until hit.")]
+    [SerializeField, Min(0)] private float lifetime = 30f;
+    [SerializeField, Min(0)] private float moveSpeed = 1.2f;
+
+    private TargetVisuals visuals;
+    private float appearedAt;
+    private bool resolved;
+
+    public float MoveSpeed => moveSpeed;
+    internal bool CanReceiveHit => !resolved && isActiveAndEnabled && !HasTimedOut;
+    protected float ElapsedFraction => lifetime > 0f ? Mathf.Clamp01((Time.time - appearedAt) / lifetime) : 0f;
+
+    private void Awake() => visuals = GetComponent<TargetVisuals>();
+    private void OnEnable() => appearedAt = Time.time;
+
+    private void Update()
+    {
+        if (HasTimedOut)
+            Expire();
+    }
+
+    private bool HasTimedOut => lifetime > 0f && Time.time - appearedAt >= lifetime;
+
+    public async Awaitable<TargetHitResult> HitAsync(TargetHitSource source)
+    {
+        if (resolved || !isActiveAndEnabled)
+            return default;
+
+        var hit = new HitResolution();
+        hit.Enqueue(this, source);
+        return await hit.ResolveAsync();
+    }
+
+    public void Expire()
+    {
+        if (resolved || !isActiveAndEnabled)
+            return;
+
+        resolved = true;
+        OnExpired();
+        Remove();
+    }
+
+    protected virtual void OnExpired() { }
+    protected abstract void OnHit(TargetHitSource source, HitResolution hit);
+
+    private void ResolveHit(TargetHitSource source, HitResolution hit)
+    {
+        if (resolved || !isActiveAndEnabled)
+            return;
+        if (HasTimedOut)
+        {
+            Expire();
+            return;
+        }
+
+        resolved = true;
+        string cause = source == TargetHitSource.Shot ? "tiro" : "explos\u00e3o";
+        Debug.Log($"Alvo acertado por {cause}: {name}", this);
+        OnHit(source, hit);
+        visuals.PlayHit();
+        Remove();
+    }
+
+    private void Remove()
+    {
+        gameObject.SetActive(false);
+        Destroy(gameObject);
+    }
+
+    protected internal sealed class HitResolution
+    {
+        private readonly SortedDictionary<double, Queue<(Target target, TargetHitSource source)>> pending = new();
+        internal TargetHitResult Result;
+        internal event System.Action HostageHit;
+
+        internal void RegisterHostageHit()
+        {
+            if (Result.HostageHit)
+                return;
+
+            Result.HostageHit = true;
+            HostageHit?.Invoke();
+        }
+
+        internal void Enqueue(Target target, TargetHitSource source, float delaySeconds = 0f)
+        {
+            if (target == null || !target.CanReceiveHit)
+                return;
+
+            double dueAt = Time.timeAsDouble + delaySeconds;
+            if (!pending.TryGetValue(dueAt, out var batch))
+            {
+                batch = new Queue<(Target target, TargetHitSource source)>();
+                pending.Add(dueAt, batch);
+            }
+
+            batch.Enqueue((target, source));
+        }
+
+        internal async Awaitable<TargetHitResult> ResolveAsync()
+        {
+            while (pending.Count > 0)
+            {
+                double dueAt;
+                Queue<(Target target, TargetHitSource source)> batch;
+                using (var entries = pending.GetEnumerator())
+                {
+                    entries.MoveNext();
+                    (dueAt, batch) = (entries.Current.Key, entries.Current.Value);
+                }
+
+                if (dueAt > Time.timeAsDouble)
+                {
+                    await Awaitable.WaitForSecondsAsync((float)(dueAt - Time.timeAsDouble));
+                    continue;
+                }
+
+                pending.Remove(dueAt);
+                while (batch.TryDequeue(out var hit))
+                {
+                    if (hit.target != null)
+                        hit.target.ResolveHit(hit.source, this);
+                }
+            }
+
+            return Result;
+        }
+    }
+}

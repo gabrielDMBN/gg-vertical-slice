@@ -1,0 +1,209 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public sealed class PlayerFPSController : MonoBehaviour
+{
+    private const float MinSensitivity = 1f;
+    private const float MaxSensitivity = 100f;
+    private const float DefaultSensitivity = 50f;
+    private const float DefaultMouseDegreesPerPixel = 0.15f;
+    private const float DefaultGamepadDegreesPerSecond = 180f;
+
+    [SerializeField] private Transform aimPivot;
+    [SerializeField, Range(MinSensitivity, MaxSensitivity)] private float mouseSensitivity = DefaultSensitivity;
+    [SerializeField, Range(MinSensitivity, MaxSensitivity)] private float gamepadSensitivity = DefaultSensitivity;
+    [SerializeField, Min(0)] private int initialAmmo = 6;
+    [SerializeField, Min(0)] private int initialLives = 3;
+    [SerializeField, Min(0)] private float shotCooldown = 0.3f;
+    [SerializeField, Min(0.01f)] private float range = 100f;
+    [SerializeField] private LayerMask hitMask = Physics.DefaultRaycastLayers & ~(1 << 3);
+
+    private bool discardNextMouseDelta;
+    private float yaw;
+    private float pitch;
+    private float nextShotTime;
+    private FPSCameraShake cameraShake;
+    private FPSImpactMarks impactMarks;
+    private InputAction mouseLook;
+    private InputAction gamepadLook;
+    private InputAction mouseFire;
+    private InputAction gamepadFire;
+    private InputAction releaseCursor;
+
+    public int AmmoRemaining { get; private set; }
+    public int LivesRemaining { get; private set; }
+    public float MouseSensitivity
+    {
+        get => Mathf.Clamp(mouseSensitivity, MinSensitivity, MaxSensitivity);
+        set => mouseSensitivity = Mathf.Clamp(value, MinSensitivity, MaxSensitivity);
+    }
+
+    public float GamepadSensitivity
+    {
+        get => Mathf.Clamp(gamepadSensitivity, MinSensitivity, MaxSensitivity);
+        set => gamepadSensitivity = Mathf.Clamp(value, MinSensitivity, MaxSensitivity);
+    }
+
+    public event Action ShotFired;
+    public event Action<TargetHitResult> ShotResolved;
+    public event Action MissionFailed;
+    public event Action<int> LivesChanged;
+
+    private void Awake()
+    {
+        cameraShake = aimPivot.GetComponent<FPSCameraShake>();
+        impactMarks = GetComponent<FPSImpactMarks>();
+        AmmoRemaining = initialAmmo;
+        LivesRemaining = initialLives;
+
+        InputActionMap map = InputSystem.actions?.FindActionMap("FPSMinigame");
+        mouseLook = map?.FindAction("MouseLook");
+        gamepadLook = map?.FindAction("GamepadLook");
+        mouseFire = map?.FindAction("MouseFire");
+        gamepadFire = map?.FindAction("GamepadFire");
+        releaseCursor = map?.FindAction("ReleaseCursor");
+        if (mouseLook == null || gamepadLook == null || mouseFire == null ||
+            gamepadFire == null || releaseCursor == null)
+        {
+            Debug.LogError("PlayerFPSController requires the project-wide FPSMinigame input actions.", this);
+            enabled = false;
+        }
+    }
+
+    private void OnEnable()
+    {
+        yaw = 0f;
+        pitch = 0f;
+        ApplyAimRotation();
+        LockCursorForLook();
+    }
+    private void OnDisable() => SetCursorLocked(false);
+
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused && isActiveAndEnabled)
+            SetCursorLocked(false);
+    }
+
+    private void Update()
+    {
+        if (!Application.isFocused)
+            return;
+
+        bool releasedCursor = releaseCursor.WasPressedThisFrame();
+        if (releasedCursor)
+            SetCursorLocked(false);
+
+        bool mouseLocked = !releasedCursor && Cursor.lockState == CursorLockMode.Locked;
+        bool clicked = mouseFire.WasPressedThisFrame();
+        if (clicked && !mouseLocked && !releasedCursor)
+            LockCursorForLook();
+
+        float gamepadSpeed = DefaultGamepadDegreesPerSecond * (GamepadSensitivity / DefaultSensitivity);
+        Vector2 look = gamepadLook.ReadValue<Vector2>() * (gamepadSpeed * Time.deltaTime);
+        if (mouseLocked)
+        {
+            // Cursor capture can generate a mouse delta as the pointer moves to the center.
+            if (!discardNextMouseDelta)
+                look += mouseLook.ReadValue<Vector2>() * (DefaultMouseDegreesPerPixel * (MouseSensitivity / DefaultSensitivity));
+            discardNextMouseDelta = false;
+        }
+        yaw = Mathf.Repeat(yaw + look.x, 360f);
+        pitch = Mathf.Clamp(pitch - look.y, -85f, 85f);
+        ApplyAimRotation();
+
+        if (gamepadFire.WasPressedThisFrame() || (mouseLocked && clicked))
+            TryFire();
+    }
+
+    public bool TryFire()
+    {
+        if (!isActiveAndEnabled || AmmoRemaining == 0 || Time.time < nextShotTime)
+            return false;
+
+        AmmoRemaining--;
+        nextShotTime = Time.time + shotCooldown;
+
+        Quaternion recoil = cameraShake != null ? cameraShake.ShotRotation : Quaternion.identity;
+        Vector3 direction = aimPivot.rotation * recoil * Vector3.forward;
+        RaycastHit[] impacts = Physics.RaycastAll(aimPivot.position, direction,
+            range, hitMask & Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        Array.Sort(impacts, (first, second) => first.distance.CompareTo(second.distance));
+
+        var resolution = new Target.HitResolution();
+        resolution.HostageHit += NotifyMissionFailed;
+        var markedTargets = new System.Collections.Generic.HashSet<Target>();
+        foreach (RaycastHit impact in impacts)
+        {
+            Target target = impact.collider.GetComponentInParent<Target>();
+            if (target == null)
+            {
+                if (impactMarks != null)
+                    impactMarks.Place(impact);
+                break;
+            }
+            if (!target.CanReceiveHit)
+                continue;
+
+            if (impactMarks != null && markedTargets.Add(target))
+                impactMarks.Place(impact);
+            resolution.Enqueue(target, TargetHitSource.Shot);
+            if (target is not BanditTarget)
+                break;
+        }
+
+        Debug.Log($"Muni\u00e7\u00e3o restante: {AmmoRemaining}", this);
+        ShotFired?.Invoke();
+        ResolveShot(resolution);
+        return true;
+    }
+
+    private async void ResolveShot(Target.HitResolution resolution)
+    {
+        try
+        {
+            TargetHitResult result = await resolution.ResolveAsync();
+            if (this == null)
+                return;
+
+            ShotResolved?.Invoke(result);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogException(exception, this);
+        }
+    }
+
+    private void NotifyMissionFailed()
+    {
+        if (this != null)
+            MissionFailed?.Invoke();
+    }
+
+    public void LoseLife()
+    {
+        if (LivesRemaining == 0)
+            return;
+
+        LivesRemaining--;
+        LivesChanged?.Invoke(LivesRemaining);
+    }
+
+    private void ApplyAimRotation()
+    {
+        aimPivot.rotation = transform.rotation * Quaternion.Euler(pitch, yaw, 0f);
+    }
+
+    private void LockCursorForLook()
+    {
+        discardNextMouseDelta = true;
+        SetCursorLocked(true);
+    }
+
+    private static void SetCursorLocked(bool locked)
+    {
+        Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !locked;
+    }
+}
