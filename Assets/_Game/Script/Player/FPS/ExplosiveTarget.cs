@@ -12,6 +12,7 @@ public sealed class ExplosiveTarget : Target
     protected override void OnHit(TargetHitSource source, HitResolution hit)
     {
         FPSCameraShake.EmitExplosion(transform.position, shakeDegrees, shakeDuration, shakeRange);
+        Physics.SyncTransforms();
         Collider[] overlaps = Physics.OverlapSphere(transform.position, radius,
             targetMask & Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
         float delaySeconds = damageDelayMs / 1000f;

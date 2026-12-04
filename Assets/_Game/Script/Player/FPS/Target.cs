@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public enum TargetHitSource { Shot, Explosion }
+public enum TargetMovementMode { PingPong, StopAtEnd }
 
 public struct TargetHitResult
 {
@@ -21,8 +22,13 @@ public abstract class Target : MonoBehaviour
     private TargetVisuals visuals;
     private float appearedAt;
     private bool resolved;
+    private Vector3 routeStart;
+    private Vector3 routeEnd;
+    private float routeLength;
+    private TargetMovementMode movementMode;
 
     public float MoveSpeed => moveSpeed;
+    internal event System.Action Removed;
     internal bool CanReceiveHit => !resolved && isActiveAndEnabled && !HasTimedOut;
     protected float ElapsedFraction => lifetime > 0f ? Mathf.Clamp01((Time.time - appearedAt) / lifetime) : 0f;
 
@@ -32,7 +38,30 @@ public abstract class Target : MonoBehaviour
     private void Update()
     {
         if (HasTimedOut)
+        {
             Expire();
+            return;
+        }
+
+        if (routeLength > 0f && moveSpeed > 0f)
+        {
+            float distance = (Time.time - appearedAt) * moveSpeed;
+            float traveled = movementMode == TargetMovementMode.PingPong
+                ? Mathf.PingPong(distance, routeLength)
+                : Mathf.Min(distance, routeLength);
+            transform.position = Vector3.Lerp(routeStart, routeEnd, traveled / routeLength);
+        }
+    }
+
+    internal void ConfigureSpawn(Vector3 start, Vector3 end, TargetMovementMode mode, float speed, float duration)
+    {
+        routeStart = start;
+        routeEnd = end;
+        routeLength = Vector3.Distance(start, end);
+        movementMode = mode;
+        moveSpeed = Mathf.Max(0f, speed);
+        lifetime = Mathf.Max(0f, duration);
+        appearedAt = Time.time;
     }
 
     private bool HasTimedOut => lifetime > 0f && Time.time - appearedAt >= lifetime;
@@ -71,8 +100,6 @@ public abstract class Target : MonoBehaviour
         }
 
         resolved = true;
-        string cause = source == TargetHitSource.Shot ? "tiro" : "explos\u00e3o";
-        Debug.Log($"Alvo acertado por {cause}: {name}", this);
         OnHit(source, hit);
         visuals.PlayHit();
         Remove();
@@ -82,6 +109,7 @@ public abstract class Target : MonoBehaviour
     {
         gameObject.SetActive(false);
         Destroy(gameObject);
+        Removed?.Invoke();
     }
 
     protected internal sealed class HitResolution

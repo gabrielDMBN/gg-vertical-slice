@@ -1319,6 +1319,10 @@ PrefabInstance:
       propertyPath: hud
       value: 
       objectReference: {fileID: 8500100007}
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: mission
+      value: 
+      objectReference: {fileID: 11400000, guid: 2b45e7330582496c973dd8659d0fc069, type: 2}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.72

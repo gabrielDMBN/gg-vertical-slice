@@ -275,8 +275,6 @@ MonoBehaviour:
   lifetime: 30
   moveSpeed: 1.2
   player: {fileID: 0}
-  maxPoints: 100
-  minPoints: 10
 --- !u!114 &11400002
 MonoBehaviour:
   m_ObjectHideFlags: 0

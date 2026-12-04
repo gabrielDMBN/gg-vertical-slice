@@ -3,15 +3,18 @@ using UnityEngine;
 public sealed class BanditTarget : Target
 {
     [SerializeField] private PlayerFPSController player;
-    [SerializeField, Min(0)] private int maxPoints = 100;
-    [SerializeField, Min(0)] private int minPoints = 10;
+    private FPSScoringRules scoringRules;
+
+    internal void ConfigureMission(PlayerFPSController owner, FPSScoringRules rules)
+    {
+        player = owner;
+        scoringRules = rules;
+    }
 
     protected override void OnHit(TargetHitSource source, HitResolution hit)
     {
-        int points = source == TargetHitSource.Explosion
-            ? maxPoints
-            : Mathf.RoundToInt(Mathf.Lerp(maxPoints, Mathf.Min(minPoints, maxPoints), ElapsedFraction));
-        hit.Result.BanditPoints += points;
+        if (scoringRules != null)
+            hit.Result.BanditPoints += scoringRules.BanditPoints(source, ElapsedFraction);
         hit.Result.BanditsHit++;
     }
 

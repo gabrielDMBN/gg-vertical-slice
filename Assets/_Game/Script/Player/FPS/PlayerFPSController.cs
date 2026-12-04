@@ -33,6 +33,8 @@ public sealed class PlayerFPSController : MonoBehaviour
 
     public int AmmoRemaining { get; private set; }
     public int LivesRemaining { get; private set; }
+    public int PendingShots { get; private set; }
+    private bool roundOpen = true;
     public float MouseSensitivity
     {
         get => Mathf.Clamp(mouseSensitivity, MinSensitivity, MaxSensitivity);
@@ -88,7 +90,7 @@ public sealed class PlayerFPSController : MonoBehaviour
 
     private void Update()
     {
-        if (!Application.isFocused)
+        if (!Application.isFocused || !roundOpen)
             return;
 
         bool releasedCursor = releaseCursor.WasPressedThisFrame();
@@ -119,7 +121,7 @@ public sealed class PlayerFPSController : MonoBehaviour
 
     public bool TryFire()
     {
-        if (!isActiveAndEnabled || AmmoRemaining == 0 || Time.time < nextShotTime)
+        if (!roundOpen || !isActiveAndEnabled || AmmoRemaining == 0 || Time.time < nextShotTime)
             return false;
 
         AmmoRemaining--;
@@ -127,6 +129,7 @@ public sealed class PlayerFPSController : MonoBehaviour
 
         Quaternion recoil = cameraShake != null ? cameraShake.ShotRotation : Quaternion.identity;
         Vector3 direction = aimPivot.rotation * recoil * Vector3.forward;
+        Physics.SyncTransforms();
         RaycastHit[] impacts = Physics.RaycastAll(aimPivot.position, direction,
             range, hitMask & Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
         Array.Sort(impacts, (first, second) => first.distance.CompareTo(second.distance));
@@ -153,8 +156,7 @@ public sealed class PlayerFPSController : MonoBehaviour
                 break;
         }
 
-        Debug.Log($"Muni\u00e7\u00e3o restante: {AmmoRemaining}", this);
-        ShotFired?.Invoke();
+        PendingShots++;
         ResolveShot(resolution);
         return true;
     }
@@ -163,6 +165,7 @@ public sealed class PlayerFPSController : MonoBehaviour
     {
         try
         {
+            ShotFired?.Invoke();
             TargetHitResult result = await resolution.ResolveAsync();
             if (this == null)
                 return;
@@ -172,6 +175,10 @@ public sealed class PlayerFPSController : MonoBehaviour
         catch (Exception exception)
         {
             Debug.LogException(exception, this);
+        }
+        finally
+        {
+            PendingShots--;
         }
     }
 
@@ -183,11 +190,17 @@ public sealed class PlayerFPSController : MonoBehaviour
 
     public void LoseLife()
     {
-        if (LivesRemaining == 0)
+        if (!roundOpen || LivesRemaining == 0)
             return;
 
         LivesRemaining--;
         LivesChanged?.Invoke(LivesRemaining);
+    }
+
+    public void StopRound()
+    {
+        roundOpen = false;
+        SetCursorLocked(false);
     }
 
     private void ApplyAimRotation()
