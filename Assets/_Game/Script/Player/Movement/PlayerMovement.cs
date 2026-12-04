@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     private float verticalSpeed;
     private bool dialogueMovementBlocked;
     private bool missionMovementBlocked;
+    public float MaxMoveSpeed => moveSpeed;
     public bool IsInspectingItem { get; private set; }
 
     public void SetItemInspectionBlocked(bool blocked)

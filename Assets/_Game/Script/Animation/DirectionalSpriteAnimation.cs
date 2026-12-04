@@ -26,14 +26,16 @@ public class DirectionalSpriteAnimation : MonoBehaviour
     private bool checkedStates;
     private bool canAnimate;
 
-    protected void Awake()
+    protected Transform MovementRoot => movementRoot;
+
+    protected virtual void Awake()
     {
         animator = GetComponent<Animator>();
         if (movementRoot == null)
             movementRoot = transform.parent != null ? transform.parent : transform;
     }
 
-    protected void OnEnable()
+    protected virtual void OnEnable()
     {
         previousPosition = movementRoot.position;
         checkedStates = false;
@@ -48,8 +50,8 @@ public class DirectionalSpriteAnimation : MonoBehaviour
         displacement.y = 0f;
 
         float deltaTime = Time.deltaTime;
-        bool moving = deltaTime > 0f &&
-            displacement.sqrMagnitude > MinimumSpeed * MinimumSpeed * deltaTime * deltaTime;
+        float horizontalSpeed = deltaTime > 0f ? displacement.magnitude / deltaTime : 0f;
+        bool moving = horizontalSpeed > MinimumSpeed;
         if (moving)
             facing = ResolveFacing(displacement, Camera.main);
 
@@ -62,6 +64,7 @@ public class DirectionalSpriteAnimation : MonoBehaviour
         if (!canAnimate)
             return;
 
+        UpdatePlaybackSpeed(animator, moving ? horizontalSpeed : 0f);
         int?[] states = moving ? movingStates : idleStates;
         int? state = states[(int)facing] ?? states[(int)cardinalFacing];
         if (!state.HasValue || activeState == state)
@@ -70,6 +73,8 @@ public class DirectionalSpriteAnimation : MonoBehaviour
         animator.Play(state.Value, 0, 0f);
         activeState = state;
     }
+
+    protected virtual void UpdatePlaybackSpeed(Animator target, float movementSpeed) { }
 
     private Facing ResolveFacing(Vector3 displacement, Camera camera)
     {
