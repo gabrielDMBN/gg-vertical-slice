@@ -171,6 +171,8 @@ MonoBehaviour:
   shakeDegrees: 4
   shakeDuration: 0.35
   shakeRange: 25
+  explosionEffect: {fileID: 33712326124897182, guid: 2a14fdd7f7d5955438fda3659ccbbe79, type: 3}
+  effectLifetime: 5
 --- !u!114 &11400002
 MonoBehaviour:
   m_ObjectHideFlags: 0

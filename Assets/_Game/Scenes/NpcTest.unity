@@ -1475,6 +1475,10 @@ PrefabInstance:
       propertyPath: dialogue.Array.data[1].onCompleted.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8500100008}
+    - target: {fileID: 700003, guid: 031f7bf10f8e1374eaa41ffcfec18f54, type: 3}
+      propertyPath: dialogue.Array.data[1].onCompleted.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: 29d697a5ce1e4a75969f70938823511e, type: 2}
     - target: {fileID: 6459557653514727502, guid: 031f7bf10f8e1374eaa41ffcfec18f54, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.14

@@ -6,6 +6,12 @@ public sealed class FPSWeaponVisuals : MonoBehaviour
     [SerializeField] private Transform aim;
     [SerializeField, Min(0)] private float followSpeed = 16f;
 
+    [Header("Muzzle Effects")]
+    [SerializeField] private Transform muzzlePoint;
+    [SerializeField] private GameObject muzzleExplosion;
+    [SerializeField] private GameObject muzzleSmoke;
+    [SerializeField, Min(0.1f)] private float muzzleEffectLifetime = 4f;
+
     [Header("Recoil")]
     [SerializeField, Min(0)] private float recoilIntensity = 1f;
     [SerializeField, Min(0)] private float recoilLift = 0.12f;
@@ -50,6 +56,23 @@ public sealed class FPSWeaponVisuals : MonoBehaviour
     {
         startingRecoil = RecoilAmount();
         lastShotTime = Time.time;
+        SpawnMuzzleEffect(muzzleExplosion);
+        SpawnMuzzleEffect(muzzleSmoke);
+    }
+
+    private void SpawnMuzzleEffect(GameObject prefab)
+    {
+        if (muzzlePoint == null || prefab == null)
+            return;
+
+        GameObject effect = Instantiate(prefab, muzzlePoint.position, muzzlePoint.rotation, muzzlePoint);
+        foreach (ParticleSystem particles in effect.GetComponentsInChildren<ParticleSystem>())
+        {
+            var main = particles.main;
+            main.loop = false;
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+        }
+        Destroy(effect, muzzleEffectLifetime);
     }
 
     private float RecoilAmount()

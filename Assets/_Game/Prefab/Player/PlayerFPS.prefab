@@ -385,6 +385,10 @@ MonoBehaviour:
   player: {fileID: 11400001}
   aim: {fileID: 5974750370891393236}
   followSpeed: 16
+  muzzlePoint: {fileID: 4461537459372911750}
+  muzzleExplosion: {fileID: 5437256046499182052, guid: 7437591a3e4e8554d8846643c90f2f52, type: 3}
+  muzzleSmoke: {fileID: 5365570580547750630, guid: 39d0b332838ebf742807317cf5ddb74b, type: 3}
+  muzzleEffectLifetime: 4
   recoilIntensity: 1
   recoilLift: 0.12
   recoilBack: 0.09
@@ -627,18 +631,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 6801434756843953920}
     m_Modifications:
     - target: {fileID: 515746265516396242, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1.3624
-      objectReference: {fileID: 0}
-    - target: {fileID: 515746265516396242, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 1.3624
-      objectReference: {fileID: 0}
-    - target: {fileID: 515746265516396242, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1.3624
-      objectReference: {fileID: 0}
-    - target: {fileID: 515746265516396242, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.00023207
       objectReference: {fileID: 0}
@@ -690,5 +682,10 @@ PrefabInstance:
 --- !u!4 &94460705887077227 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 515746265516396242, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
+  m_PrefabInstance: {fileID: 461579362307083705}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4461537459372911750 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4291168837123072319, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
   m_PrefabInstance: {fileID: 461579362307083705}
   m_PrefabAsset: {fileID: 0}
