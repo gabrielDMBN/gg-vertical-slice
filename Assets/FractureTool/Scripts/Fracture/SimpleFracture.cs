@@ -12,32 +12,46 @@ namespace FractureTool
         public float destroyAfterSeconds = 10f;
         public FractureController fractureController;
 
-        public void Fracture(GameObject target)
+        public void Fracture(GameObject target) => TryFracture(target);
+
+        public bool TryFracture(GameObject target)
         {
-            // Horizontal cut through the center of the object
-            Collider col = target.GetComponent<Collider>();
-            Vector3 planePosition = col != null ? col.bounds.center : target.transform.position;
-            Vector3 planeNormal = Vector3.up;
+            if (!target.TryGetComponent(out MeshFilter filter) || filter.sharedMesh == null ||
+                !filter.sharedMesh.isReadable)
+                return false;
 
+            Vector3 center = target.transform.TransformPoint(filter.sharedMesh.bounds.center);
             Material interior = FractureUtility.ResolveInteriorMaterial(interiorMaterial, target);
-            SlicedHull slicedHull = target.Slice(planePosition, planeNormal, interior);
-
-            if (slicedHull == null)
-            {
-                Debug.LogWarning("Simple fracture could not cut " + target.name, target);
-                return;
-            }
-
-            GameObject upperHull = slicedHull.CreateUpperHull(target, interior);
-            GameObject lowerHull = slicedHull.CreateLowerHull(target, interior);
-
-            ConfigureFragment(upperHull, "Upper");
-            ConfigureFragment(lowerHull, "Lower");
+            if (!TryCut(target, center, Vector3.up, interior) &&
+                !TryCut(target, center, target.transform.right, interior) &&
+                !TryCut(target, center, target.transform.forward, interior))
+                return false;
 
             if (destroyOriginal)
                 Object.Destroy(target);
             else
                 FractureUtility.SetSourceVisible(target, false);
+            return true;
+        }
+
+        private bool TryCut(GameObject target, Vector3 center, Vector3 normal, Material interior)
+        {
+            SlicedHull hull = target.Slice(center, normal, interior);
+            if (hull == null)
+                return false;
+
+            GameObject upper = hull.CreateUpperHull(target, interior);
+            GameObject lower = hull.CreateLowerHull(target, interior);
+            if (!FractureUtility.HasGeometry(upper, 0.01f, 3) || !FractureUtility.HasGeometry(lower, 0.01f, 3))
+            {
+                FractureUtility.DestroyFragment(upper);
+                FractureUtility.DestroyFragment(lower);
+                return false;
+            }
+
+            ConfigureFragment(upper, "Upper");
+            ConfigureFragment(lower, "Lower");
+            return true;
         }
 
         void ConfigureFragment(GameObject fragment, string suffix)

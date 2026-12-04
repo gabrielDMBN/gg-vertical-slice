@@ -153,17 +153,18 @@ namespace FractureTool
         }
 
         /// <summary>Breaks the object using the current mode. Only works in Play Mode.</summary>
-        public void Fracture()
+        public void Fracture() => TryFracture();
+
+        public bool TryFracture()
         {
-            if (hasFractured) return;
+            if (hasFractured) return false;
 
             if (!Application.isPlaying)
             {
                 Debug.LogWarning("Fracturing is only available in Play Mode. Use Preview to inspect the cuts in the editor.", this);
-                return;
+                return false;
             }
 
-            hasFractured = true;
             IFractureStrategy strategy = null;
 
             // Fall back to the object's own material if no fragment material is assigned
@@ -193,10 +194,8 @@ namespace FractureTool
                     }
             }
 
-            if (strategy != null)
-            {
-                strategy.Fracture(gameObject);
-            }
+            hasFractured = strategy != null && strategy.TryFracture(gameObject);
+            return hasFractured;
         }
 
         Material GetOriginalMaterial()

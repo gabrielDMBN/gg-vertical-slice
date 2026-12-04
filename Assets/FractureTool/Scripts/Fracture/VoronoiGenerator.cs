@@ -32,77 +32,55 @@ namespace FractureTool
         readonly List<Vector3> voronoiSeeds = new List<Vector3>();
         readonly Dictionary<Vector3, List<Vector3>> voronoiCells = new Dictionary<Vector3, List<Vector3>>();
 
-        public void Fracture(GameObject target)
+        public void Fracture(GameObject target) => TryFracture(target);
+
+        public bool TryFracture(GameObject target)
         {
-            GenerateVoronoiSeeds();
+            GenerateVoronoiSeeds(target);
+            if (voronoiSeeds.Count < 2)
+                return false;
+
             CalculateVoronoiCells();
-
-            if (voronoiSeeds.Count == 0) return;
-
-            FractureUtility.SetSourceVisible(target, false);
-
-            int built = BuildFragments(target);
-            if (built == 0)
-            {
-                FractureUtility.SetSourceVisible(target, true);
-                return;
-            }
+            if (!BuildFragments(target))
+                return false;
 
             if (destroyOriginal)
                 Destroy(target);
+            else
+                FractureUtility.SetSourceVisible(target, false);
+            return true;
         }
 
         public void PreviewVoronoi(GameObject target)
         {
-            GenerateVoronoiSeeds();
+            GenerateVoronoiSeeds(target);
             CalculateVoronoiCells();
             // Data is visualized in OnDrawGizmos()
         }
 
-        void GenerateVoronoiSeeds()
+        void GenerateVoronoiSeeds(GameObject target)
         {
             voronoiSeeds.Clear();
-
-            Collider collider = GetComponent<Collider>();
-            if (collider == null)
-            {
-                Debug.LogError("VoronoiGenerator needs a Collider on the object.", this);
+            if (!target.TryGetComponent(out MeshFilter filter) || filter.sharedMesh == null)
                 return;
-            }
 
+            Bounds bounds = filter.sharedMesh.bounds;
+            Vector3 extent = bounds.extents * 0.8f;
+            float minDistance = Mathf.Max(0.00001f, bounds.size.magnitude * 0.035f);
+            float minDistanceSquared = minDistance * minDistance;
             int targetCount = Mathf.Clamp(Mathf.RoundToInt(pointCount * pointMultiplier), 3, MaxPoints);
 
-            Bounds objectBounds = collider.bounds;
-            Vector3 boundsCenter = objectBounds.center;
-            Vector3 boundsSize = objectBounds.size;
-            float minDistance = Mathf.Min(boundsSize.x, boundsSize.y, boundsSize.z) * 0.15f;
-
-            // ClosestPoint is only reliable on primitive and convex mesh colliders
-            MeshCollider meshCollider = collider as MeshCollider;
-            bool canTestInside = meshCollider == null || meshCollider.convex;
-
-            int maxAttempts = targetCount * 15;
-            int attempts = 0;
-
-            while (voronoiSeeds.Count < targetCount && attempts < maxAttempts)
+            for (int attempt = 0; attempt < targetCount * 15 && voronoiSeeds.Count < targetCount; attempt++)
             {
-                attempts++;
-
-                Vector3 randomPoint = boundsCenter + new Vector3(
-                    Random.Range(-boundsSize.x * 0.4f, boundsSize.x * 0.4f),
-                    Random.Range(-boundsSize.y * 0.4f, boundsSize.y * 0.4f),
-                    Random.Range(-boundsSize.z * 0.4f, boundsSize.z * 0.4f)
-                );
-
-                // Check that the point is inside the object
-                if (canTestInside && (collider.ClosestPoint(randomPoint) - randomPoint).sqrMagnitude > 0.0001f)
-                    continue;
-
-                // Keep seeds apart so cells don't end up too thin
+                Vector3 localSeed = bounds.center + new Vector3(
+                    Random.Range(-extent.x, extent.x),
+                    Random.Range(-extent.y, extent.y),
+                    Random.Range(-extent.z, extent.z));
+                Vector3 seed = target.transform.TransformPoint(localSeed);
                 bool tooClose = false;
-                foreach (Vector3 existingSeed in voronoiSeeds)
+                foreach (Vector3 existing in voronoiSeeds)
                 {
-                    if (Vector3.Distance(randomPoint, existingSeed) < minDistance)
+                    if ((target.transform.InverseTransformPoint(existing) - localSeed).sqrMagnitude < minDistanceSquared)
                     {
                         tooClose = true;
                         break;
@@ -110,7 +88,7 @@ namespace FractureTool
                 }
 
                 if (!tooClose)
-                    voronoiSeeds.Add(randomPoint);
+                    voronoiSeeds.Add(seed);
             }
         }
 
@@ -137,13 +115,13 @@ namespace FractureTool
             return neighbors;
         }
 
-        int BuildFragments(GameObject target)
+        bool BuildFragments(GameObject target)
         {
             MeshFilter originalMF = target.GetComponent<MeshFilter>();
-            if (originalMF == null || originalMF.sharedMesh == null) return 0;
+            if (originalMF == null || originalMF.sharedMesh == null || !originalMF.sharedMesh.isReadable) return false;
 
             Material interior = FractureUtility.ResolveInteriorMaterial(interiorMaterial, target);
-            int built = 0;
+            var fragments = new List<(GameObject piece, Vector3 seed)>();
 
             for (int s = 0; s < voronoiSeeds.Count; s++)
             {
@@ -173,11 +151,24 @@ namespace FractureTool
                 if (cell == target) continue;
 
                 cell.name = $"Fragment_Voronoi_{s}";
-                ConfigureFragment(cell, seed);
-                built++;
+                float minimumSize = fractureController != null ? 0.01f : 0.05f;
+                int minimumVertices = fractureController != null ? 3 : 4;
+                if (FractureUtility.HasGeometry(cell, minimumSize, minimumVertices))
+                    fragments.Add((cell, seed));
+                else
+                    FractureUtility.DestroyFragment(cell);
             }
 
-            return built;
+            if (fragments.Count < 2)
+            {
+                foreach (var fragment in fragments)
+                    FractureUtility.DestroyFragment(fragment.piece);
+                return false;
+            }
+
+            foreach (var fragment in fragments)
+                ConfigureFragment(fragment.piece, fragment.seed);
+            return true;
         }
 
         void ConfigureFragment(GameObject fragment, Vector3 seedPosition)
@@ -244,10 +235,8 @@ namespace FractureTool
         {
             if (voronoiSeeds.Count == 0) return;
 
-            Collider collider = GetComponent<Collider>();
-            if (collider == null) return;
-
-            Bounds objectBounds = collider.bounds;
+            if (!TryGetComponent(out MeshRenderer renderer)) return;
+            Bounds objectBounds = renderer.bounds;
 
             Gizmos.color = Color.red;
             foreach (Vector3 seed in voronoiSeeds)
