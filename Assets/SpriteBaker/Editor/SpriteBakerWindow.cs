@@ -335,6 +335,7 @@ namespace SpriteBaker
             if (!selection.model) return;
             Heading("Presets do projeto");
             var store = SpriteBakerPresets.instance;
+            if (store.Error != null) EditorGUILayout.HelpBox(store.Error, MessageType.Error);
             var entries = store.items;
             var root = selection.model.transform;
             var selectedIndex = entries.IndexOf(selectedPreset) + 1;
@@ -363,29 +364,30 @@ namespace SpriteBaker
             {
                 if (GUILayout.Button("Excluir preset"))
                 {
-                    entries.RemoveAt(index - 1);
-                    if (presetName == selectedPreset.name) presetName = "";
-                    selectedPreset = null;
-                    store.Persist();
+                    var updated = new List<SpriteBakerPresets.Preset>(entries);
+                    updated.RemoveAt(index - 1);
+                    if (store.Persist(updated))
+                    {
+                        if (presetName == selectedPreset.name) presetName = "";
+                        selectedPreset = null;
+                    }
                 }
             }
             presetName = EditorGUILayout.TextField("Nome do preset", presetName);
             if (!GUILayout.Button("Salvar / atualizar preset") || string.IsNullOrWhiteSpace(presetName)) return;
             presetName = presetName.Trim();
-            var preset = entries.FirstOrDefault(p => p.name == presetName);
-            if (preset == null)
-            {
-                preset = new SpriteBakerPresets.Preset { name = presetName };
-                store.items.Add(preset);
-            }
+            var preset = new SpriteBakerPresets.Preset { name = presetName };
             preset.camera = selection.camera ? GlobalObjectId.GetGlobalObjectIdSlow(selection.camera).ToString() : "";
             preset.anchor = "";
             preset.anchorPath = selection.anchor && selection.anchor.IsChildOf(root)
                 ? selection.anchor == root ? "." : AnimationUtility.CalculateTransformPath(selection.anchor, root)
                 : "";
             preset.options = O.Copy();
-            selectedPreset = preset;
-            store.Persist();
+            var saved = new List<SpriteBakerPresets.Preset>(store.items);
+            var existing = saved.FindIndex(p => p.name == presetName);
+            if (existing < 0) saved.Add(preset);
+            else saved[existing] = preset;
+            if (store.Persist(saved)) selectedPreset = preset;
         }
 
         static T Resolve<T>(string id) where T : UnityEngine.Object =>

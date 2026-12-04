@@ -75,6 +75,12 @@ namespace SpriteBaker
                     throw new InvalidOperationException("Feche o preview da janela Animation antes de iniciar o Sprite Baker.");
                 AnimationMode.StartAnimationMode(driver);
                 ownsAnimationMode = true;
+                if (!clip.legacy && root.TryGetComponent(out Animator editAnimator) && editAnimator.isActiveAndEnabled)
+                {
+                    animator = editAnimator;
+                    CreateGraph(clip, false);
+                    graph.Play();
+                }
                 return;
             }
             if (clip.legacy || !root.TryGetComponent(out animator))
@@ -94,6 +100,14 @@ namespace SpriteBaker
                 return;
             }
 
+            CreateGraph(clip, gameTime);
+            playable.SetTime(initialTime);
+            graph.Play();
+            graph.Evaluate(0);
+        }
+
+        void CreateGraph(AnimationClip clip, bool gameTime)
+        {
             culling = animator.cullingMode;
             rootMotion = animator.applyRootMotion;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
@@ -102,11 +116,8 @@ namespace SpriteBaker
             graph.SetTimeUpdateMode(gameTime ? DirectorUpdateMode.GameTime : DirectorUpdateMode.Manual);
             playable = AnimationClipPlayable.Create(graph, clip);
             playable.SetApplyFootIK(false);
-            playable.SetTime(initialTime);
             var output = AnimationPlayableOutput.Create(graph, "Pose", animator);
             output.SetSourcePlayable(playable);
-            graph.Play();
-            graph.Evaluate(0);
         }
 
         internal double PlaybackTime => playable.IsValid() ? playable.GetTime() : legacyState?.time ?? 0;
@@ -122,7 +133,13 @@ namespace SpriteBaker
             if (!runtime)
             {
                 AnimationMode.BeginSampling();
-                try { AnimationMode.SampleAnimationClip(root, clip, time); }
+                try
+                {
+                    if (graph.IsValid())
+                        AnimationMode.SamplePlayableGraph(graph, 0, time);
+                    else
+                        AnimationMode.SampleAnimationClip(root, clip, time);
+                }
                 finally { AnimationMode.EndSampling(); }
             }
             else if (graph.IsValid())

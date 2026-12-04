@@ -75,11 +75,13 @@ namespace SpriteBaker
         readonly CaptureEnvironment env;
         readonly CaptureCameraController controller;
         readonly BakerOptions options;
+        readonly EditSkinnedMeshes poseMeshes;
         RenderTexture rt, resolved;
         Texture2D readback;
         internal string AlphaWarning { get; private set; }
 
-        internal SpriteCaptureRenderer(CaptureEnvironment env, CaptureCameraController controller, BakerOptions options)
+        internal SpriteCaptureRenderer(CaptureEnvironment env, CaptureCameraController controller, BakerOptions options,
+            bool bakeSkin = false)
         {
             this.env = env;
             this.controller = controller;
@@ -106,26 +108,31 @@ namespace SpriteBaker
                 }
                 readback = new Texture2D(options.width, options.height, TextureFormat.RGBA32, false)
                     { hideFlags = HideFlags.HideAndDontSave };
+                if (bakeSkin) poseMeshes = new EditSkinnedMeshes(env.Model);
             }
             catch { Dispose(); throw; }
         }
 
-        internal Color32[] Capture(Direction direction, bool read = true)
+        internal Color32[] Capture(Direction direction, bool read = true, bool prime = false)
         {
             using var filter = env.FilterRenderers();
-            using var scope = controller.Apply(direction);
-            AlphaWarning = read && options.alpha == AlphaMethod.Native ? OutlineAlphaWarning() : null;
             var camera = env.Camera;
-            camera.clearFlags = CameraClearFlags.SolidColor;
             var hasData = camera.TryGetComponent<UniversalAdditionalCameraData>(out var data);
             var oldAA = hasData ? data.antialiasing : AntialiasingMode.None;
             var overlays = new System.Collections.Generic.List<(Camera camera, int mask)>();
             try
             {
+                // Capture deformation in the sampled rig's space, then rotate that snapshot as a whole.
+                poseMeshes?.Apply();
+                using var scope = controller.Apply(direction);
+                camera.clearFlags = CameraClearFlags.SolidColor;
                 if (hasData && options.camera.overrideAA) data.antialiasing = options.camera.antialiasing;
                 if (hasData && env.UsesLayer && data.cameraStack is { } stack)
                     foreach (var overlay in stack)
                         if (overlay) { overlays.Add((overlay, overlay.cullingMask)); overlay.cullingMask &= 1 << options.layer; }
+                AlphaWarning = read && options.alpha == AlphaMethod.Native ? OutlineAlphaWarning() : null;
+                // Let URP prepare the temporary renderers before reading their first image.
+                if (prime) Pass(options.alpha == AlphaMethod.Native ? Color.clear : Color.black, false);
                 if (options.alpha == AlphaMethod.Native)
                 {
                     var pixels = Pass(Color.clear, read);
@@ -139,6 +146,7 @@ namespace SpriteBaker
             }
             finally
             {
+                poseMeshes?.Restore();
                 if (hasData && data) data.antialiasing = oldAA;
                 foreach (var (overlay, mask) in overlays) if (overlay) overlay.cullingMask = mask;
             }
@@ -182,6 +190,7 @@ namespace SpriteBaker
 
         public void Dispose()
         {
+            poseMeshes?.Dispose();
             if (readback) Object.DestroyImmediate(readback);
             if (resolved) { resolved.Release(); Object.DestroyImmediate(resolved); }
             if (rt) { rt.Release(); Object.DestroyImmediate(rt); }

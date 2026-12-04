@@ -63,7 +63,7 @@ namespace SpriteBaker
                     Warning ??= warning;
                 }
                 camera = new CaptureCameraController(Environment, o);
-                renderer = new SpriteCaptureRenderer(Environment, camera, o);
+                renderer = new SpriteCaptureRenderer(Environment, camera, o, bakeSkin: !playing);
                 if (o.camera.automatic) mesh = new Mesh { hideFlags = HideFlags.HideAndDontSave };
                 if (!preview) export = new SpriteSheetBuilder(o);
                 Phase = o.camera.automatic ? "Calculando enquadramento" : "Preparando captura";
@@ -117,6 +117,8 @@ namespace SpriteBaker
                 if (preview && !GameTime) frameIndex = previewFrame;
                 Sampler.Begin(sequenceToRender.Clip, GameTime, sequenceToRender.Samples.Time[frameIndex]);
                 if (GameTime) Sampler.PausePlayback(true);
+                if (!playing)
+                    Sampler.Sample(sequenceToRender.Clip, sequenceToRender.Samples.Time[frameIndex]);
                 warmup = playing ? Mathf.Max(0, Plan.Options.warmup) : 0;
                 sequenceStarted = true;
                 if (playing && Plan.Options.controlledStep) ApplyDelta();
@@ -156,7 +158,8 @@ namespace SpriteBaker
             var emit = !preview || frameIndex == previewFrame;
             if (emit)
             {
-                var pixels = renderer.Capture(sequence.Direction);
+                var pixels = renderer.Capture(sequence.Direction,
+                    prime: !playing && sequence.Clip && (preview || frameIndex == 0));
                 var warning = renderer.AlphaWarning;
                 if (warning != null && !preview) throw new InvalidOperationException(warning);
                 warning ??= AlphaCapture.Inspect(pixels, Plan.Options.width, Plan.Options.height, !preview);

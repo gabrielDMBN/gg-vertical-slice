@@ -18,6 +18,8 @@ namespace SpriteBaker.Tests
         const string Horse = "Assets/LPHorse_Version_2_9/Version_2_9/Mesh/LP_Horse_Mesh_2_9.fbx";
         const string HorseIdle = "Assets/LPHorse_Version_2_9/Version_2_9/Animations/Transitions/Rig_Walk_Transition_FromIdleCenter.anim";
         const string Cowboy = "Assets/Cowboy/Cowboy/Prefabs/Cowboy.prefab";
+        const string Horse1 = "Assets/_Game/Prefab/Horse/horse1.prefab";
+        const string Horse1Idle = "Assets/_Game/Animation/Horse/Horse3D_Opt_Ver4/Idle.anim";
 
         [Test]
         public void StaticEditPreviewMatchesImportedTransparentPng()
@@ -240,6 +242,128 @@ namespace SpriteBaker.Tests
             }
         }
 
+        [TestCase(0f, -.6f)]
+        [TestCase(.25f, -.3f)]
+        public void EditFirstFrameUsesTheRequestedPoseInsteadOfTheInitialModelPose(float start, float expectedX)
+        {
+            RequireGpu();
+            var model = new GameObject("First pose fixture");
+            model.AddComponent<Animator>();
+            var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            body.name = "Body";
+            body.transform.SetParent(model.transform, false);
+            body.transform.localPosition = Vector3.right * .6f;
+            body.transform.localScale = Vector3.one * .35f;
+            var material = Unlit(Color.cyan);
+            body.GetComponent<Renderer>().sharedMaterial = material;
+            var clip = new AnimationClip { name = "First pose" };
+            AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve("Body", typeof(Transform), "m_LocalPosition.x"),
+                AnimationCurve.Linear(0, -.6f, .5f, 0f));
+            var options = Options();
+            options.start = start;
+            options.camera.angles = Vector3.zero;
+            try
+            {
+                var selection = new BakeSelection { model = model, options = options, clips = { clip } };
+                CapturedFrame first;
+                using (var bake = new EditModeCaptureSession(selection, new BakePlan(selection)))
+                    first = Run(bake)[0];
+                Assert.That(body.transform.localPosition.x, Is.EqualTo(.6f));
+
+                body.transform.localPosition = Vector3.right * expectedX;
+                selection.staticPose = true;
+                using var preview = new EditModeCaptureSession(selection, new BakePlan(selection, true), 0, 0);
+                CollectionAssert.AreEqual(Run(preview).Single().Pixels, first.Pixels);
+            }
+            finally
+            {
+                Object.DestroyImmediate(model);
+                Object.DestroyImmediate(material);
+                Object.DestroyImmediate(clip);
+            }
+        }
+
+        [Test]
+        public void HorseIdleLoopStartsInTheSampledPoseInAllEightDirections()
+        {
+            RequireGpu();
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(Horse1);
+            var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(Horse1Idle);
+            if (!model || !clip) Assert.Ignore("The horse1 project fixture is optional.");
+            var options = Options();
+            options.width = options.height = 512;
+            options.views = Views.Eight;
+            options.front = FrontAxis.PositiveZ;
+            options.sampling = Sampling.Fps;
+            options.fps = 12;
+            options.alpha = AlphaMethod.TwoBackgrounds;
+            options.camera.angles = new Vector3(20, 0, 0);
+            options.camera.focus = new Vector3(0, .85f, 0);
+            options.camera.size = 2f;
+            options.anchor = Anchor.Center;
+            var selection = new BakeSelection { model = model, options = options, clips = { clip } };
+            var plan = new BakePlan(selection);
+            try
+            {
+                ILookup<string, CapturedFrame> frames;
+                using (var bake = new EditModeCaptureSession(selection, plan))
+                {
+                    frames = Run(bake).ToLookup(frame => frame.Sequence);
+                    Assert.IsTrue(bake.Commit(_ => false));
+                }
+                for (int i = 0; i < plan.Sequences.Count; i++)
+                {
+                    var sequence = plan.Sequences[i];
+                    var rendered = frames[sequence.Name].ToArray();
+                    Assert.That(rendered.Length, Is.EqualTo(sequence.Samples.Time.Length));
+                    Assert.IsTrue(sequence.Samples.Loop);
+                    var first = rendered[0];
+                    Assert.That(first.Pixels.Any(p => p.a <= 2), Is.True, sequence.Name);
+                    Assert.That(first.Pixels.Any(p => p.a > 240), Is.True, sequence.Name);
+                    CapturedFrame previewFrame;
+                    using (var preview = new EditModeCaptureSession(selection, new BakePlan(selection, true), i, 0))
+                        previewFrame = Run(preview).Single();
+                    Assert.That(previewFrame.Pixels.Any(p => p.a > 240), Is.True, sequence.Name);
+                    Assert.That(SilhouetteDifference(first.Pixels, previewFrame.Pixels), Is.LessThan(.02), sequence.Name);
+                    Assert.That(SilhouetteDifference(first.Pixels, rendered[^1].Pixels), Is.LessThan(.12), sequence.Name);
+                    using var reference = new CaptureEnvironment(selection, options, false);
+                    using var referenceCamera = new CaptureCameraController(reference, options);
+                    using var referenceRenderer = new SpriteCaptureRenderer(reference, referenceCamera, options, bakeSkin: true);
+                    clip.SampleAnimation(reference.AnimationRoot, 0);
+                    var expected = referenceRenderer.Capture(sequence.Direction, prime: true);
+                    Assert.That(SilhouetteDifference(first.Pixels, expected), Is.LessThan(.02), sequence.Name);
+                    var layout = new SheetLayout(options, rendered.Length);
+                    var page = rendered.Length > layout.Count ? "_p001" : "";
+                    var texture = new Texture2D(2, 2);
+                    try
+                    {
+                        Assert.IsTrue(texture.LoadImage(File.ReadAllBytes($"{sequence.Folder}/{sequence.Name}{page}.png")));
+                        var cell = layout.Cell(0);
+                        var atlas = texture.GetPixels32();
+                        var exported = new Color32[options.width * options.height];
+                        for (int row = 0; row < cell.height; row++)
+                            Array.Copy(atlas, (cell.y + row) * texture.width + cell.x, exported, row * cell.width, cell.width);
+                        CollectionAssert.AreEqual(first.Pixels, exported, sequence.Name);
+                    }
+                    finally { Object.DestroyImmediate(texture); }
+                    VerifyClip(sequence, rendered.Length);
+                }
+            }
+            finally { AssetDatabase.DeleteAsset(options.output); }
+        }
+
+        static double SilhouetteDifference(Color32[] first, Color32[] second)
+        {
+            int changed = 0, visible = 0;
+            for (int i = 0; i < first.Length; i++)
+            {
+                bool a = first[i].a > 100, b = second[i].a > 100;
+                if (a || b) visible++;
+                if (a != b) changed++;
+            }
+            return (double)changed / Math.Max(1, visible);
+        }
+
         [Test]
         public void RealHorseGenericUsesRectangularFramesAndStableGroundPivot()
         {
@@ -422,7 +546,7 @@ namespace SpriteBaker.Tests
         {
             var frames = new List<CapturedFrame>();
             capture.Frame += frames.Add;
-            for (int i = 0; !capture.Done && i < 150; i++) { capture.Tick(); after?.Invoke(); }
+            for (int i = 0; !capture.Done && i < 150 + capture.Plan.Total; i++) { capture.Tick(); after?.Invoke(); }
             Assert.IsTrue(capture.Done);
             return frames;
         }

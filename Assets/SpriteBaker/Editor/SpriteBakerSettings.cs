@@ -73,17 +73,4 @@ namespace SpriteBaker
         public int exportClipIndex = -1;
     }
 
-    [FilePath("ProjectSettings/SpriteBakerPresets.asset", FilePathAttribute.Location.ProjectFolder)]
-    internal sealed class SpriteBakerPresets : ScriptableSingleton<SpriteBakerPresets>
-    {
-        [Serializable]
-        internal sealed class Preset
-        {
-            public string name, camera, anchor, anchorPath;
-            public BakerOptions options;
-        }
-
-        [SerializeField] internal List<Preset> items = new();
-        internal void Persist() => Save(true);
-    }
 }
