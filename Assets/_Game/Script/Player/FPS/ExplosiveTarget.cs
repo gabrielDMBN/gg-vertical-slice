@@ -13,6 +13,7 @@ public sealed class ExplosiveTarget : Target
 
     protected override void OnHit(TargetHitSource source, HitResolution hit)
     {
+        RequestPopup(FPSTargetPopup.Explosion, PopupAnchor);
         FPSCameraShake.EmitExplosion(transform.position, shakeDegrees, shakeDuration, shakeRange);
         Physics.SyncTransforms();
         PlayExplosionEffect();

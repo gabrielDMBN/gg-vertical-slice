@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Experimental.Rendering;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -18,6 +20,7 @@ public sealed class ItemInspection : MonoBehaviour
     private float displayDuration;
 
     private static readonly Vector3 StageOrigin = new(0f, -10000f, 0f);
+    private readonly HashSet<Mesh> previewMeshes = new();
     private PlayerMovement player;
     private GameObject stage;
     private Transform pivot;
@@ -66,18 +69,19 @@ public sealed class ItemInspection : MonoBehaviour
         stage = new GameObject("Item Inspection Stage");
         pivot = CreateChild("Item Pivot", stage.transform, layer).transform;
         GameObject prefab = item.Model;
-        Transform model = CopyVisuals(prefab.transform, pivot, layer);
+        var outlines = new List<(Outline source, GameObject destination)>();
+        Transform model = CopyVisuals(prefab.transform, pivot, layer, outlines);
         model.localPosition = Vector3.zero;
-        var renderers = model.GetComponentsInChildren<MeshRenderer>();
+        var renderers = model.GetComponentsInChildren<Renderer>();
         if (renderers.Length == 0)
         {
             Close();
-            Debug.LogWarning($"O item {prefab.name} precisa de um MeshRenderer com malha para ser inspecionado.", prefab);
+            Debug.LogWarning($"O item {prefab.name} precisa de uma malha ou de um sprite visível para ser inspecionado.", prefab);
             return false;
         }
 
         Bounds bounds = renderers[0].bounds;
-        foreach (MeshRenderer renderer in renderers)
+        foreach (Renderer renderer in renderers)
             bounds.Encapsulate(renderer.bounds);
 
         // Normalize the turning radius, including models whose origin lies outside the mesh.
@@ -86,11 +90,23 @@ public sealed class ItemInspection : MonoBehaviour
         model.localPosition = -bounds.center * scale;
         stage.transform.position = StageOrigin;
 
-        target = new RenderTexture(768, 768, 24, RenderTextureFormat.ARGB32) { name = "Item Inspection Preview" };
+        var descriptor = new RenderTextureDescriptor(768, 768, RenderTextureFormat.ARGB32, 24);
+        GraphicsFormat depthStencil = GraphicsFormatUtility.GetDepthStencilFormat(24, 8);
+        if (depthStencil != GraphicsFormat.None)
+            descriptor.depthStencilFormat = depthStencil;
+        target = new RenderTexture(descriptor) { name = "Item Inspection Preview" };
         if (!target.Create())
         {
             Close();
             return false;
+        }
+
+        if (outlines.Count > 0)
+        {
+            stage.SetActive(false);
+            foreach (var (source, destination) in outlines)
+                source.CopyToPreview(destination, previewMeshes);
+            stage.SetActive(true);
         }
 
         SetUpCamera(layer);
@@ -171,6 +187,9 @@ public sealed class ItemInspection : MonoBehaviour
             Destroy(stage);
             stage = null;
         }
+        foreach (Mesh mesh in previewMeshes)
+            Destroy(mesh);
+        previewMeshes.Clear();
     }
 
     private void OnDisable() => Close();
@@ -205,7 +224,8 @@ public sealed class ItemInspection : MonoBehaviour
         light.cullingMask = 1 << layer;
     }
 
-    private static Transform CopyVisuals(Transform source, Transform parent, int layer)
+    private static Transform CopyVisuals(Transform source, Transform parent, int layer,
+        List<(Outline source, GameObject destination)> outlines)
     {
         GameObject copy = CreateChild(source.name, parent, layer);
         Transform transform = copy.transform;
@@ -222,11 +242,31 @@ public sealed class ItemInspection : MonoBehaviour
             visibleMesh.receiveShadows = false;
         }
 
+        if (source.TryGetComponent(out SpriteRenderer sprite) && sprite.enabled && sprite.sprite != null)
+        {
+            SpriteRenderer visibleSprite = copy.AddComponent<SpriteRenderer>();
+            visibleSprite.sprite = sprite.sprite;
+            visibleSprite.sharedMaterial = sprite.sharedMaterial;
+            visibleSprite.color = sprite.color;
+            visibleSprite.flipX = sprite.flipX;
+            visibleSprite.flipY = sprite.flipY;
+            visibleSprite.drawMode = sprite.drawMode;
+            if (sprite.drawMode != SpriteDrawMode.Simple)
+                visibleSprite.size = sprite.size;
+            visibleSprite.tileMode = sprite.tileMode;
+            visibleSprite.adaptiveModeThreshold = sprite.adaptiveModeThreshold;
+            visibleSprite.sortingLayerID = sprite.sortingLayerID;
+            visibleSprite.sortingOrder = sprite.sortingOrder;
+            visibleSprite.spriteSortPoint = sprite.spriteSortPoint;
+        }
+
         foreach (Transform child in source)
         {
             if (child.gameObject.activeSelf)
-                CopyVisuals(child, transform, layer);
+                CopyVisuals(child, transform, layer, outlines);
         }
+        if (source.TryGetComponent(out Outline outline) && outline.enabled)
+            outlines.Add((outline, copy));
         return transform;
     }
 

@@ -22,6 +22,16 @@ public sealed class FPSMissionSpawner : MonoBehaviour
     [SerializeField] private Mission mission;
     [SerializeField] private FPSScoringRules scoringRules;
     [SerializeField] private Canvas hudCanvas;
+    [SerializeField] private PointsPopup pointsPopupPrefab;
+
+    [Header("Popup Colors")]
+    [SerializeField] private Color banditPointsColor = new(0.55f, 1f, 0.45f);
+    [SerializeField] private Color bonusPointsColor = new(1f, 0.85f, 0.25f);
+    [SerializeField] private Color explosionColor = new(1f, 0.55f, 0.25f);
+    [SerializeField] private Color hostageHitColor = new(1f, 0.35f, 0.35f);
+    [SerializeField] private Color banditEscapedColor = Color.white;
+
+    [Header("Spawn Schedule")]
     [SerializeField] private SpawnEntry[] entries = Array.Empty<SpawnEntry>();
 
     private SpawnEntry[] schedule;
@@ -112,8 +122,64 @@ public sealed class FPSMissionSpawner : MonoBehaviour
 
     private void OnShotResolved(TargetHitResult result)
     {
-        score += activeRules.ShotPoints(result);
+        int points = activeRules.ShotPoints(result);
+        score += points;
+        ShowShotPopups(result, points);
         RefreshHud();
+    }
+
+    private void ShowShotPopups(TargetHitResult result, int shotPoints)
+    {
+        if (pointsPopupPrefab == null || result.BanditHits.Count == 0)
+            return;
+
+        Transform cameraTransform = Camera.main?.transform;
+        Vector3 firstPosition = default;
+        int rawPoints = 0;
+        int basePoints = 0;
+        for (int i = 0; i < result.BanditHits.Count; i++)
+        {
+            BanditHitFeedback hit = result.BanditHits[i];
+            rawPoints += hit.Points;
+            int cumulativePoints = activeRules.BaseShotPoints(rawPoints);
+            Vector3 position = OffsetPopup(hit.Position, cameraTransform);
+            if (i == 0)
+                firstPosition = position;
+
+            pointsPopupPrefab.Spawn($"+{cumulativePoints - basePoints}", position, transform, banditPointsColor);
+            basePoints = cumulativePoints;
+        }
+
+        int bonus = shotPoints - basePoints;
+        if (bonus > 0)
+        {
+            Vector3 up = cameraTransform != null ? cameraTransform.up : Vector3.up;
+            pointsPopupPrefab.Spawn($"+{bonus}", firstPosition + up * 0.45f, transform, bonusPointsColor);
+        }
+    }
+
+    private void ShowTargetPopup(FPSTargetPopup type, Vector3 anchor)
+    {
+        if (pointsPopupPrefab == null)
+            return;
+
+        (string message, Color color) = type switch
+        {
+            FPSTargetPopup.Explosion => ("BOOM!", explosionColor),
+            FPSTargetPopup.HostageHit => ("-REFEM", hostageHitColor),
+            FPSTargetPopup.BanditEscaped => ("FUGIU!", banditEscapedColor),
+            _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+        };
+        pointsPopupPrefab.Spawn(message, OffsetPopup(anchor, Camera.main?.transform), transform, color);
+    }
+
+    private static Vector3 OffsetPopup(Vector3 anchor, Transform cameraTransform)
+    {
+        Vector3 right = cameraTransform != null ? cameraTransform.right : Vector3.right;
+        Vector3 up = cameraTransform != null ? cameraTransform.up : Vector3.up;
+        Vector3 forward = cameraTransform != null ? cameraTransform.forward : Vector3.forward;
+        return anchor + right * UnityEngine.Random.Range(-0.18f, 0.18f)
+            + up * UnityEngine.Random.Range(0.12f, 0.30f) - forward * 0.40f;
     }
 
     private void RefreshHud()
@@ -159,6 +225,7 @@ public sealed class FPSMissionSpawner : MonoBehaviour
             SpawnEntry entry = schedule[nextEntry++];
             Vector3 start = entry.startPoint.position;
             Target target = Instantiate(entry.prefab.GetComponent<Target>(), start, entry.startPoint.rotation, transform);
+            target.PopupRequested += ShowTargetPopup;
             if (target is not ExplosiveTarget)
                 target.Removed += OnTargetRemoved;
             if (target is BanditTarget bandit)

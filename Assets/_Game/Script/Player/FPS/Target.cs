@@ -3,18 +3,34 @@ using UnityEngine;
 
 public enum TargetHitSource { Shot, Explosion }
 public enum TargetMovementMode { PingPong, StopAtEnd }
+public enum FPSTargetPopup { Explosion, HostageHit, BanditEscaped }
+
+public readonly struct BanditHitFeedback
+{
+    public int Points { get; }
+    public Vector3 Position { get; }
+
+    public BanditHitFeedback(int points, Vector3 position)
+    {
+        Points = points;
+        Position = position;
+    }
+}
 
 public readonly struct TargetHitResult
 {
+    private readonly BanditHitFeedback[] banditHits;
     public int BanditsHit { get; }
     public int BanditPoints { get; }
     public bool HostageHit { get; }
+    public IReadOnlyList<BanditHitFeedback> BanditHits => banditHits ?? System.Array.Empty<BanditHitFeedback>();
 
-    public TargetHitResult(int banditsHit, int banditPoints, bool hostageHit)
+    public TargetHitResult(int banditsHit, int banditPoints, bool hostageHit, BanditHitFeedback[] banditHits = null)
     {
         BanditsHit = banditsHit;
         BanditPoints = banditPoints;
         HostageHit = hostageHit;
+        this.banditHits = banditHits;
     }
 }
 
@@ -30,6 +46,7 @@ public abstract class Target : MonoBehaviour
     private float appearedAt;
     private bool resolved;
     private bool despawnStarted;
+    private Vector3 despawnPopupOffset;
     private Vector3 routeStart;
     private Vector3 routeEnd;
     private float routeLength;
@@ -37,7 +54,9 @@ public abstract class Target : MonoBehaviour
 
     public float MoveSpeed => moveSpeed;
     public event System.Action Removed;
+    public event System.Action<FPSTargetPopup, Vector3> PopupRequested;
     public bool CanReceiveHit => !resolved && isActiveAndEnabled && !HasTimedOut;
+    protected Vector3 PopupAnchor => visuals.PopupAnchor;
 
     private void Awake() => visuals = GetComponent<TargetVisuals>();
     private void OnEnable()
@@ -65,6 +84,7 @@ public abstract class Target : MonoBehaviour
             float despawnDuration = visuals.DespawnDuration;
             if (despawnDuration > 0f && Time.time >= appearedAt + lifetime - despawnDuration)
             {
+                despawnPopupOffset = transform.InverseTransformPoint(PopupAnchor);
                 despawnStarted = true;
                 visuals.PlayDespawn();
             }
@@ -117,12 +137,19 @@ public abstract class Target : MonoBehaviour
             return;
 
         resolved = true;
+        bool timedOut = HasTimedOut;
+        Vector3 popupPosition = despawnStarted ? transform.TransformPoint(despawnPopupOffset) : PopupAnchor;
         OnExpired();
         Remove();
+        if (timedOut)
+            OnTimedOutRemoved(popupPosition);
     }
 
     protected virtual void OnExpired() { }
+    protected virtual void OnTimedOutRemoved(Vector3 position) { }
     protected abstract void OnHit(TargetHitSource source, HitResolution hit);
+
+    protected void RequestPopup(FPSTargetPopup type, Vector3 position) => PopupRequested?.Invoke(type, position);
 
     private void ResolveHit(TargetHitSource source, HitResolution hit)
     {
@@ -150,14 +177,14 @@ public abstract class Target : MonoBehaviour
     public sealed class HitResolution
     {
         private readonly SortedDictionary<double, Queue<(Target target, TargetHitSource source)>> pending = new();
-        private int banditsHit;
+        private readonly List<BanditHitFeedback> banditHits = new();
         private int banditPoints;
         private bool hostageHit;
         public event System.Action HostageHit;
 
-        public void RegisterBanditHit(int points)
+        public void RegisterBanditHit(int points, Vector3 position)
         {
-            banditsHit++;
+            banditHits.Add(new BanditHitFeedback(points, position));
             banditPoints += points;
         }
 
@@ -211,7 +238,7 @@ public abstract class Target : MonoBehaviour
                 }
             }
 
-            return new TargetHitResult(banditsHit, banditPoints, hostageHit);
+            return new TargetHitResult(banditHits.Count, banditPoints, hostageHit, banditHits.ToArray());
         }
     }
 }

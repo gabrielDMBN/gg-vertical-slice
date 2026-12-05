@@ -17,6 +17,18 @@ public sealed class TargetVisuals : MonoBehaviour
 
     private Animator animator;
 
+    public Vector3 PopupAnchor
+    {
+        get
+        {
+            if (targetMesh == null || !targetMesh.TryGetComponent(out MeshRenderer renderer))
+                return transform.position;
+
+            Bounds bounds = renderer.bounds;
+            return new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
+        }
+    }
+
     public float DespawnDuration => animator != null && animator.isActiveAndEnabled && despawnClip != null
         ? despawnClip.length
         : 0f;

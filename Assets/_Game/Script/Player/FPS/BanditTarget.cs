@@ -16,7 +16,7 @@ public sealed class BanditTarget : Target
         int points = scoringRules != null
             ? scoringRules.BanditPoints(source, ElapsedFractionAfter(scoringRules.BanditScoreDecayDelay))
             : 0;
-        hit.RegisterBanditHit(points);
+        hit.RegisterBanditHit(points, PopupAnchor);
     }
 
     protected override void OnExpired()
@@ -24,4 +24,6 @@ public sealed class BanditTarget : Target
         if (player != null)
             player.LoseLife();
     }
+
+    protected override void OnTimedOutRemoved(Vector3 position) => RequestPopup(FPSTargetPopup.BanditEscaped, position);
 }

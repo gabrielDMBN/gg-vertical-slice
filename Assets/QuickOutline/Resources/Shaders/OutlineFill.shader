@@ -12,6 +12,7 @@ Shader "Custom/Outline Fill" {
 
     _OutlineColor("Outline Color", Color) = (1, 1, 1, 1)
     _OutlineWidth("Outline Width", Range(0, 10)) = 2
+    [HideInInspector] _ColorMask("Color Mask", Float) = 14
   }
 
   SubShader {
@@ -26,8 +27,8 @@ Shader "Custom/Outline Fill" {
       Cull Off
       ZTest [_ZTest]
       ZWrite Off
-      Blend SrcAlpha OneMinusSrcAlpha
-      ColorMask RGB
+      Blend SrcAlpha OneMinusSrcAlpha, One OneMinusSrcAlpha
+      ColorMask [_ColorMask]
 
       Stencil {
         Ref 1

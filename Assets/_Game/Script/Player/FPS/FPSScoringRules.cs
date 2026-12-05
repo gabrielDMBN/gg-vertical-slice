@@ -25,5 +25,7 @@ public sealed class FPSScoringRules : ScriptableObject
         return Mathf.RoundToInt(result.BanditPoints * multiplier * scoreMultiplier);
     }
 
+    public int BaseShotPoints(int banditPoints) => Mathf.RoundToInt(banditPoints * scoreMultiplier);
+
     public int AmmoBonus(int ammo) => Mathf.RoundToInt(ammo * pointsPerRemainingRound * scoreMultiplier);
 }

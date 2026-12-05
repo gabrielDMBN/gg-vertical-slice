@@ -77,13 +77,29 @@ public class Outline : MonoBehaviour {
   private Renderer[] renderers;
   private Material outlineMaskMaterial;
   private Material outlineFillMaterial;
+  private HashSet<Mesh> previewMeshes;
 
   private bool needsUpdate;
+
+  public void CopyToPreview(GameObject destination, HashSet<Mesh> ownedMeshes) {
+    // Add to an inactive object so Awake sees the complete preview hierarchy and settings.
+    var copy = destination.AddComponent<Outline>();
+    copy.outlineMode = outlineMode;
+    copy.outlineColor = outlineColor;
+    copy.outlineWidth = outlineWidth;
+    copy.precomputeOutline = precomputeOutline;
+    copy.bakeKeys = new List<Mesh>(bakeKeys);
+    copy.bakeValues = new List<ListVector3>(bakeValues);
+    copy.previewMeshes = ownedMeshes;
+  }
 
   void Awake() {
 
     // Cache renderers
     renderers = GetComponentsInChildren<Renderer>();
+    if (previewMeshes != null) {
+      renderers = renderers.Where(renderer => renderer is MeshRenderer || renderer is SkinnedMeshRenderer).ToArray();
+    }
 
     // Instantiate outline materials
     outlineMaskMaterial = Instantiate(Resources.Load<Material>(@"Materials/OutlineMask"));
@@ -91,6 +107,9 @@ public class Outline : MonoBehaviour {
 
     outlineMaskMaterial.name = "OutlineMask (Instance)";
     outlineFillMaterial.name = "OutlineFill (Instance)";
+    if (previewMeshes != null) {
+      outlineFillMaterial.SetInt("_ColorMask", (int)UnityEngine.Rendering.ColorWriteMask.All);
+    }
 
     // Retrieve or generate smooth normals
     LoadSmoothNormals();
@@ -182,14 +201,17 @@ public class Outline : MonoBehaviour {
     // Retrieve or generate smooth normals
     foreach (var meshFilter in GetComponentsInChildren<MeshFilter>()) {
 
-      var mesh = meshFilter.sharedMesh;
-      // Writing UVs requires CPU access to the imported mesh.
-      if (mesh == null || !mesh.isReadable || !registeredMeshes.Add(mesh)) {
+      var sourceMesh = meshFilter.sharedMesh;
+      var mesh = GetMeshForPreparation(sourceMesh);
+      if (mesh == null) {
         continue;
+      }
+      if (mesh != sourceMesh) {
+        meshFilter.sharedMesh = mesh;
       }
 
       // Retrieve or generate smooth normals
-      var index = bakeKeys.IndexOf(mesh);
+      var index = bakeKeys.IndexOf(sourceMesh);
       var smoothNormals = (index >= 0) ? bakeValues[index].data : SmoothNormals(mesh);
 
       // Store smooth normals in UV3
@@ -208,9 +230,13 @@ public class Outline : MonoBehaviour {
     // Clear UV3 on skinned mesh renderers
     foreach (var skinnedMeshRenderer in GetComponentsInChildren<SkinnedMeshRenderer>()) {
 
-      var mesh = skinnedMeshRenderer.sharedMesh;
-      if (mesh == null || !mesh.isReadable || !registeredMeshes.Add(mesh)) {
+      var sourceMesh = skinnedMeshRenderer.sharedMesh;
+      var mesh = GetMeshForPreparation(sourceMesh);
+      if (mesh == null) {
         continue;
+      }
+      if (mesh != sourceMesh) {
+        skinnedMeshRenderer.sharedMesh = mesh;
       }
 
       // Clear UV3
@@ -219,6 +245,25 @@ public class Outline : MonoBehaviour {
       // Combine submeshes
       CombineSubmeshes(mesh, skinnedMeshRenderer.sharedMaterials);
     }
+  }
+
+  Mesh GetMeshForPreparation(Mesh mesh) {
+    // The fill shader uses imported normals when UVs cannot be written.
+    if (mesh == null || !mesh.isReadable) {
+      return null;
+    }
+
+    if (previewMeshes == null) {
+      return registeredMeshes.Add(mesh) ? mesh : null;
+    }
+
+    if (registeredMeshes.Contains(mesh) || previewMeshes.Contains(mesh)) {
+      return null;
+    }
+
+    var copy = Instantiate(mesh);
+    previewMeshes.Add(copy);
+    return copy;
   }
 
   List<Vector3> SmoothNormals(Mesh mesh) {
