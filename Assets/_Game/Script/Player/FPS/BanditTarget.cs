@@ -5,7 +5,7 @@ public sealed class BanditTarget : Target
     [SerializeField] private PlayerFPSController player;
     private FPSScoringRules scoringRules;
 
-    internal void ConfigureMission(PlayerFPSController owner, FPSScoringRules rules)
+    public void ConfigureMission(PlayerFPSController owner, FPSScoringRules rules)
     {
         player = owner;
         scoringRules = rules;
@@ -13,9 +13,10 @@ public sealed class BanditTarget : Target
 
     protected override void OnHit(TargetHitSource source, HitResolution hit)
     {
-        if (scoringRules != null)
-            hit.Result.BanditPoints += scoringRules.BanditPoints(source, ElapsedFraction);
-        hit.Result.BanditsHit++;
+        int points = scoringRules != null
+            ? scoringRules.BanditPoints(source, ElapsedFractionAfter(scoringRules.BanditScoreDecayDelay))
+            : 0;
+        hit.RegisterBanditHit(points);
     }
 
     protected override void OnExpired()

@@ -4,11 +4,18 @@ using UnityEngine;
 public enum TargetHitSource { Shot, Explosion }
 public enum TargetMovementMode { PingPong, StopAtEnd }
 
-public struct TargetHitResult
+public readonly struct TargetHitResult
 {
-    public int BanditsHit { get; internal set; }
-    public int BanditPoints { get; internal set; }
-    public bool HostageHit { get; internal set; }
+    public int BanditsHit { get; }
+    public int BanditPoints { get; }
+    public bool HostageHit { get; }
+
+    public TargetHitResult(int banditsHit, int banditPoints, bool hostageHit)
+    {
+        BanditsHit = banditsHit;
+        BanditPoints = banditPoints;
+        HostageHit = hostageHit;
+    }
 }
 
 [DisallowMultipleComponent]
@@ -22,25 +29,45 @@ public abstract class Target : MonoBehaviour
     private TargetVisuals visuals;
     private float appearedAt;
     private bool resolved;
+    private bool despawnStarted;
     private Vector3 routeStart;
     private Vector3 routeEnd;
     private float routeLength;
     private TargetMovementMode movementMode;
 
     public float MoveSpeed => moveSpeed;
-    internal event System.Action Removed;
-    internal bool CanReceiveHit => !resolved && isActiveAndEnabled && !HasTimedOut;
-    protected float ElapsedFraction => lifetime > 0f ? Mathf.Clamp01((Time.time - appearedAt) / lifetime) : 0f;
+    public event System.Action Removed;
+    public bool CanReceiveHit => !resolved && isActiveAndEnabled && !HasTimedOut;
 
     private void Awake() => visuals = GetComponent<TargetVisuals>();
-    private void OnEnable() => appearedAt = Time.time;
+    private void OnEnable()
+    {
+        if (resolved)
+            return;
+
+        appearedAt = Time.time;
+        despawnStarted = false;
+    }
 
     private void Update()
     {
+        if (resolved)
+            return;
+
         if (HasTimedOut)
         {
             Expire();
             return;
+        }
+
+        if (!despawnStarted && lifetime > 0f)
+        {
+            float despawnDuration = visuals.DespawnDuration;
+            if (despawnDuration > 0f && Time.time >= appearedAt + lifetime - despawnDuration)
+            {
+                despawnStarted = true;
+                visuals.PlayDespawn();
+            }
         }
 
         if (routeLength > 0f && moveSpeed > 0f)
@@ -53,7 +80,7 @@ public abstract class Target : MonoBehaviour
         }
     }
 
-    internal void ConfigureSpawn(Vector3 start, Vector3 end, TargetMovementMode mode, float speed, float duration)
+    public void ConfigureSpawn(Vector3 start, Vector3 end, TargetMovementMode mode, float speed, float duration)
     {
         routeStart = start;
         routeEnd = end;
@@ -65,6 +92,14 @@ public abstract class Target : MonoBehaviour
     }
 
     private bool HasTimedOut => lifetime > 0f && Time.time - appearedAt >= lifetime;
+
+    protected float ElapsedFractionAfter(float delay)
+    {
+        float decayDuration = lifetime - delay;
+        return lifetime > 0f && decayDuration > 0f
+            ? Mathf.Clamp01((Time.time - appearedAt - delay) / decayDuration)
+            : 0f;
+    }
 
     public async Awaitable<TargetHitResult> HitAsync(TargetHitSource source)
     {
@@ -112,22 +147,30 @@ public abstract class Target : MonoBehaviour
         Removed?.Invoke();
     }
 
-    protected internal sealed class HitResolution
+    public sealed class HitResolution
     {
         private readonly SortedDictionary<double, Queue<(Target target, TargetHitSource source)>> pending = new();
-        internal TargetHitResult Result;
-        internal event System.Action HostageHit;
+        private int banditsHit;
+        private int banditPoints;
+        private bool hostageHit;
+        public event System.Action HostageHit;
 
-        internal void RegisterHostageHit()
+        public void RegisterBanditHit(int points)
         {
-            if (Result.HostageHit)
+            banditsHit++;
+            banditPoints += points;
+        }
+
+        public void RegisterHostageHit()
+        {
+            if (hostageHit)
                 return;
 
-            Result.HostageHit = true;
+            hostageHit = true;
             HostageHit?.Invoke();
         }
 
-        internal void Enqueue(Target target, TargetHitSource source, float delaySeconds = 0f)
+        public void Enqueue(Target target, TargetHitSource source, float delaySeconds = 0f)
         {
             if (target == null || !target.CanReceiveHit)
                 return;
@@ -142,7 +185,7 @@ public abstract class Target : MonoBehaviour
             batch.Enqueue((target, source));
         }
 
-        internal async Awaitable<TargetHitResult> ResolveAsync()
+        public async Awaitable<TargetHitResult> ResolveAsync()
         {
             while (pending.Count > 0)
             {
@@ -168,7 +211,7 @@ public abstract class Target : MonoBehaviour
                 }
             }
 
-            return Result;
+            return new TargetHitResult(banditsHit, banditPoints, hostageHit);
         }
     }
 }

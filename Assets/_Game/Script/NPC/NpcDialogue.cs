@@ -18,7 +18,7 @@ public class NpcDialogue : MonoBehaviour
 
     private void OnDisable() => SetIndicatorVisible(false);
 
-    internal void SetIndicatorVisible(bool visible)
+    public void SetIndicatorVisible(bool visible)
     {
         if (talkIndicator != null && talkIndicator.activeSelf != visible)
             talkIndicator.SetActive(visible);

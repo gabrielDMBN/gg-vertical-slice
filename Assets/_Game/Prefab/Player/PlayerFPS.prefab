@@ -670,14 +670,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6577960231985590082, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
+      propertyPath: precomputeOutline
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6577960231985590082, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
+      propertyPath: bakeKeys.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6577960231985590082, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
+      propertyPath: bakeValues.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7035755777393922928, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
       propertyPath: m_Name
       value: revolver
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6577960231985590082, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7035755777393922928, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1883679211417883418}
   m_SourcePrefab: {fileID: 100100000, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
 --- !u!4 &94460705887077227 stripped
 Transform:
@@ -689,3 +705,26 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4291168837123072319, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
   m_PrefabInstance: {fileID: 461579362307083705}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7477063237461122761 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7035755777393922928, guid: d1026dfa8c473c249b4a05ca25c97c4a, type: 3}
+  m_PrefabInstance: {fileID: 461579362307083705}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1883679211417883418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7477063237461122761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []

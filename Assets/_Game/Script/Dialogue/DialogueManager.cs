@@ -32,7 +32,7 @@ public sealed class DialogueStep
     }
 
     public void AddCompletionListener(UnityAction listener) => onCompleted.AddListener(listener);
-    internal void Complete() => onCompleted?.Invoke();
+    public void Complete() => onCompleted?.Invoke();
 }
 
 public sealed class DialogueManager : MonoBehaviour

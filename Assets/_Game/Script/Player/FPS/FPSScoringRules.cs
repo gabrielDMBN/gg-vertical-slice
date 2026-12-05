@@ -5,9 +5,13 @@ public sealed class FPSScoringRules : ScriptableObject
 {
     [SerializeField, Min(0)] private int maxBanditPoints = 100;
     [SerializeField, Min(0)] private int minBanditPoints = 10;
+    [Tooltip("Seconds after spawning before a bandit's score starts to decay.")]
+    [SerializeField, Min(0)] private float banditScoreDecayDelay = 0.5f;
     [SerializeField, Min(1)] private float multiHitMultiplier = 1.5f;
     [SerializeField, Min(0)] private float scoreMultiplier = 1f;
     [SerializeField, Min(0)] private int pointsPerRemainingRound = 10;
+
+    public float BanditScoreDecayDelay => banditScoreDecayDelay;
 
     public int BanditPoints(TargetHitSource source, float elapsed)
     {

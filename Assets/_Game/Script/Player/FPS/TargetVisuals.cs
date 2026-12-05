@@ -4,13 +4,49 @@ using UnityEngine;
 public sealed class TargetVisuals : MonoBehaviour
 {
     private const float FragmentLifetime = 3f;
+    private static readonly int SpawnTrigger = Animator.StringToHash("spawn");
+    private static readonly int DespawnTrigger = Animator.StringToHash("despawn");
 
+    [SerializeField] private AnimationClip despawnClip;
     [SerializeField] private bool useFractureTool = true;
     [SerializeField] private FractureController.FractureMode fractureMode = FractureController.FractureMode.Simple;
     [SerializeField] private MeshFilter targetMesh;
     [SerializeField] private MeshFilter fractureMesh;
     [Tooltip("Optional material for the cut faces. Leave empty to use the fracture mesh's material.")]
     [SerializeField] private Material interiorMaterial;
+
+    private Animator animator;
+
+    public float DespawnDuration => animator != null && animator.isActiveAndEnabled && despawnClip != null
+        ? despawnClip.length
+        : 0f;
+
+    private void Awake()
+    {
+        foreach (Animator child in GetComponentsInChildren<Animator>(true))
+        {
+            if (child.gameObject != gameObject && child.runtimeAnimatorController != null)
+            {
+                animator = child;
+                break;
+            }
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (animator == null)
+            return;
+
+        animator.ResetTrigger(DespawnTrigger);
+        animator.SetTrigger(SpawnTrigger);
+    }
+
+    public void PlayDespawn()
+    {
+        animator.ResetTrigger(SpawnTrigger);
+        animator.SetTrigger(DespawnTrigger);
+    }
 
     public void PlayHit()
     {
