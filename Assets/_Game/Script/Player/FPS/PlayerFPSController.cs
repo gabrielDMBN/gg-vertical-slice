@@ -151,7 +151,7 @@ public sealed class PlayerFPSController : MonoBehaviour
 
             if (impactMarks != null && markedTargets.Add(target))
                 impactMarks.Place(impact);
-            resolution.Enqueue(target, TargetHitSource.Shot);
+            resolution.Enqueue(target, TargetHitSource.Shot, impactPoint: impact.point);
             if (target is not BanditTarget)
                 break;
         }

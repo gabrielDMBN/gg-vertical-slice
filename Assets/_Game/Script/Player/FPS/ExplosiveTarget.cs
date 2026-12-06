@@ -11,7 +11,7 @@ public sealed class ExplosiveTarget : Target
     [SerializeField] private GameObject explosionEffect;
     [SerializeField, Min(0.1f)] private float effectLifetime = 5f;
 
-    protected override void OnHit(TargetHitSource source, HitResolution hit)
+    protected override void OnHit(TargetHitSource source, HitResolution hit, Vector3? impactPoint)
     {
         RequestPopup(FPSTargetPopup.Explosion, PopupAnchor);
         FPSCameraShake.EmitExplosion(transform.position, shakeDegrees, shakeDuration, shakeRange);

@@ -11,12 +11,12 @@ public sealed class BanditTarget : Target
         scoringRules = rules;
     }
 
-    protected override void OnHit(TargetHitSource source, HitResolution hit)
+    protected override void OnHit(TargetHitSource source, HitResolution hit, Vector3? impactPoint)
     {
         int points = scoringRules != null
             ? scoringRules.BanditPoints(source, ElapsedFractionAfter(scoringRules.BanditScoreDecayDelay))
             : 0;
-        hit.RegisterBanditHit(points, PopupAnchor);
+        hit.RegisterBanditHit(points, impactPoint ?? PopupAnchor);
     }
 
     protected override void OnExpired()

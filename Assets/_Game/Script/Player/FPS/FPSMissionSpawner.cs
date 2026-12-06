@@ -142,7 +142,7 @@ public sealed class FPSMissionSpawner : MonoBehaviour
             BanditHitFeedback hit = result.BanditHits[i];
             rawPoints += hit.Points;
             int cumulativePoints = activeRules.BaseShotPoints(rawPoints);
-            Vector3 position = OffsetPopup(hit.Position, cameraTransform);
+            Vector3 position = hit.Position;
             if (i == 0)
                 firstPosition = position;
 

@@ -147,11 +147,11 @@ public abstract class Target : MonoBehaviour
 
     protected virtual void OnExpired() { }
     protected virtual void OnTimedOutRemoved(Vector3 position) { }
-    protected abstract void OnHit(TargetHitSource source, HitResolution hit);
+    protected abstract void OnHit(TargetHitSource source, HitResolution hit, Vector3? impactPoint);
 
     protected void RequestPopup(FPSTargetPopup type, Vector3 position) => PopupRequested?.Invoke(type, position);
 
-    private void ResolveHit(TargetHitSource source, HitResolution hit)
+    private void ResolveHit(TargetHitSource source, HitResolution hit, Vector3? impactPoint)
     {
         if (resolved || !isActiveAndEnabled)
             return;
@@ -162,7 +162,7 @@ public abstract class Target : MonoBehaviour
         }
 
         resolved = true;
-        OnHit(source, hit);
+        OnHit(source, hit, impactPoint);
         visuals.PlayHit();
         Remove();
     }
@@ -176,7 +176,7 @@ public abstract class Target : MonoBehaviour
 
     public sealed class HitResolution
     {
-        private readonly SortedDictionary<double, Queue<(Target target, TargetHitSource source)>> pending = new();
+        private readonly SortedDictionary<double, Queue<(Target target, TargetHitSource source, Vector3? impactPoint)>> pending = new();
         private readonly List<BanditHitFeedback> banditHits = new();
         private int banditPoints;
         private bool hostageHit;
@@ -197,7 +197,7 @@ public abstract class Target : MonoBehaviour
             HostageHit?.Invoke();
         }
 
-        public void Enqueue(Target target, TargetHitSource source, float delaySeconds = 0f)
+        public void Enqueue(Target target, TargetHitSource source, float delaySeconds = 0f, Vector3? impactPoint = null)
         {
             if (target == null || !target.CanReceiveHit)
                 return;
@@ -205,11 +205,11 @@ public abstract class Target : MonoBehaviour
             double dueAt = Time.timeAsDouble + delaySeconds;
             if (!pending.TryGetValue(dueAt, out var batch))
             {
-                batch = new Queue<(Target target, TargetHitSource source)>();
+                batch = new Queue<(Target target, TargetHitSource source, Vector3? impactPoint)>();
                 pending.Add(dueAt, batch);
             }
 
-            batch.Enqueue((target, source));
+            batch.Enqueue((target, source, impactPoint));
         }
 
         public async Awaitable<TargetHitResult> ResolveAsync()
@@ -217,7 +217,7 @@ public abstract class Target : MonoBehaviour
             while (pending.Count > 0)
             {
                 double dueAt;
-                Queue<(Target target, TargetHitSource source)> batch;
+                Queue<(Target target, TargetHitSource source, Vector3? impactPoint)> batch;
                 using (var entries = pending.GetEnumerator())
                 {
                     entries.MoveNext();
@@ -234,7 +234,7 @@ public abstract class Target : MonoBehaviour
                 while (batch.TryDequeue(out var hit))
                 {
                     if (hit.target != null)
-                        hit.target.ResolveHit(hit.source, this);
+                        hit.target.ResolveHit(hit.source, this, hit.impactPoint);
                 }
             }
 
