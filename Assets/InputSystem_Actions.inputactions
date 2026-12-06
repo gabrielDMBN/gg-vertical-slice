@@ -1148,6 +1148,45 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "LassoMinigame",
+            "id": "816647d5-b503-4d19-a7c7-b9b077ebc202",
+            "actions": [
+                {
+                    "name": "Throw",
+                    "type": "Button",
+                    "id": "8cc53ea8-4775-47ba-a57d-eca2f9d0d6c7",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "6216c09b-c1c4-48b7-be57-aced2da26f8f",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Throw",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d682ce9c-e224-476a-ac49-c645ccd77265",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Throw",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": [

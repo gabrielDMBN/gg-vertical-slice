@@ -15,8 +15,17 @@ public class PlayerMovement : MonoBehaviour
     private float verticalSpeed;
     private bool dialogueMovementBlocked;
     private bool missionMovementBlocked;
+    private bool lassoThrowMovementBlocked;
     public float MaxMoveSpeed => moveSpeed;
+    public bool HasMovementInput { get; private set; }
     public bool IsInspectingItem { get; private set; }
+    public bool IsInteractionBlockingMovement => dialogueMovementBlocked || missionMovementBlocked || IsInspectingItem;
+
+    public void SetLassoThrowMovementBlocked(bool blocked)
+    {
+        lassoThrowMovementBlocked = blocked;
+        ResetHorizontalMovementIfBlocked(blocked);
+    }
 
     public void SetItemInspectionBlocked(bool blocked)
     {
@@ -58,6 +67,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDisable()
     {
+        HasMovementInput = false;
         currentSpeed = 0f;
         verticalSpeed = 0f;
         moveDirection = Vector3.zero;
@@ -69,9 +79,10 @@ public class PlayerMovement : MonoBehaviour
         if (deltaTime <= 0f || GameMenuController.BlocksGameplay)
             return;
 
-        Vector2 input = dialogueMovementBlocked || missionMovementBlocked || IsInspectingItem
+        Vector2 input = IsInteractionBlockingMovement || lassoThrowMovementBlocked
             ? Vector2.zero : Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);
-        if (input.sqrMagnitude > 0f)
+        HasMovementInput = input.sqrMagnitude > 0f;
+        if (HasMovementInput)
         {
             Vector3 forward = Vector3.forward;
             Camera mainCamera = Camera.main;

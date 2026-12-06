@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(Animator), typeof(SpriteRenderer))]
 public class DirectionalSpriteAnimation : MonoBehaviour
 {
-    private enum Facing { North, South, Left, Right, NorthLeft, NorthRight, SouthLeft, SouthRight }
+    protected enum Facing { North, South, Left, Right, NorthLeft, NorthRight, SouthLeft, SouthRight }
 
     private const float MinimumSpeed = 0.05f;
     private const float DiagonalSlope = 0.41421356f; // tan(22.5°)
@@ -27,6 +27,28 @@ public class DirectionalSpriteAnimation : MonoBehaviour
     private bool canAnimate;
 
     protected Transform MovementRoot => movementRoot;
+    protected Animator SpriteAnimator => animator;
+    protected Facing CurrentFacing => facing;
+    protected virtual float DiagonalEntrySlope => DiagonalSlope;
+
+    public Vector3 FacingWorldDirection
+    {
+        get
+        {
+            GetCameraAxes(Camera.main, out Vector3 forward, out Vector3 right);
+            return facing switch
+            {
+                Facing.North => forward,
+                Facing.South => -forward,
+                Facing.Left => -right,
+                Facing.Right => right,
+                Facing.NorthLeft => (forward - right).normalized,
+                Facing.NorthRight => (forward + right).normalized,
+                Facing.SouthLeft => (-forward - right).normalized,
+                _ => (-forward + right).normalized
+            };
+        }
+    }
 
     protected virtual void Awake()
     {
@@ -50,13 +72,15 @@ public class DirectionalSpriteAnimation : MonoBehaviour
         if (GameMenuController.BlocksGameplay)
             return;
 
+        if (IsOverridingLocomotion())
+            return;
+
         displacement.y = 0f;
 
         float deltaTime = Time.deltaTime;
         float horizontalSpeed = deltaTime > 0f ? displacement.magnitude / deltaTime : 0f;
         bool moving = horizontalSpeed > MinimumSpeed;
-        if (moving)
-            facing = ResolveFacing(displacement, Camera.main);
+        facing = SelectMovementFacing(displacement, moving, deltaTime);
 
         if (!checkedStates)
         {
@@ -79,18 +103,23 @@ public class DirectionalSpriteAnimation : MonoBehaviour
 
     protected virtual void UpdatePlaybackSpeed(Animator target, float movementSpeed) { }
 
+    protected virtual bool IsOverridingLocomotion() => false;
+
+    protected virtual Facing SelectMovementFacing(Vector3 displacement, bool moving, float deltaTime) =>
+        moving ? ResolveFacing(displacement, Camera.main) : facing;
+
+    protected int GetDirectionalStateHash(string prefix) =>
+        Animator.StringToHash(animator.GetLayerName(0) + "." + prefix + "_" + Suffixes[(int)facing]);
+
+    protected void PlayAnimationOverride(int stateHash)
+    {
+        activeState = null;
+        animator.Play(stateHash, 0, 0f);
+    }
+
     private Facing ResolveFacing(Vector3 displacement, Camera camera)
     {
-        Vector3 forward = Vector3.forward;
-        if (camera != null)
-        {
-            forward = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up);
-            if (forward.sqrMagnitude < 0.0001f)
-                forward = Vector3.ProjectOnPlane(camera.transform.up, Vector3.up);
-            forward.Normalize();
-        }
-
-        Vector3 right = Vector3.Cross(Vector3.up, forward);
+        GetCameraAxes(camera, out Vector3 forward, out Vector3 right);
         float horizontal = Vector3.Dot(displacement, right);
         float vertical = Vector3.Dot(displacement, forward);
         Facing verticalFacing = vertical >= 0f ? Facing.North : Facing.South;
@@ -102,7 +131,7 @@ public class DirectionalSpriteAnimation : MonoBehaviour
         if (!tied || (cardinalFacing != horizontalFacing && cardinalFacing != verticalFacing))
             cardinalFacing = !tied && difference > 0f ? horizontalFacing : verticalFacing;
 
-        if (Mathf.Min(horizontalMagnitude, verticalMagnitude) < Mathf.Max(horizontalMagnitude, verticalMagnitude) * DiagonalSlope)
+        if (Mathf.Min(horizontalMagnitude, verticalMagnitude) < Mathf.Max(horizontalMagnitude, verticalMagnitude) * DiagonalEntrySlope)
             return cardinalFacing;
 
         return (verticalFacing, horizontalFacing) switch
@@ -112,6 +141,20 @@ public class DirectionalSpriteAnimation : MonoBehaviour
             (Facing.South, Facing.Left) => Facing.SouthLeft,
             _ => Facing.SouthRight
         };
+    }
+
+    private static void GetCameraAxes(Camera camera, out Vector3 forward, out Vector3 right)
+    {
+        forward = Vector3.forward;
+        if (camera != null)
+        {
+            forward = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up);
+            if (forward.sqrMagnitude < 0.0001f)
+                forward = Vector3.ProjectOnPlane(camera.transform.up, Vector3.up);
+            forward.Normalize();
+        }
+
+        right = Vector3.Cross(Vector3.up, forward);
     }
 
     private bool FindStates()
