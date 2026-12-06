@@ -34,13 +34,19 @@ public sealed class PlayerSpriteAnimation : DirectionalSpriteAnimation
         throwState = null;
     }
 
-    public bool TryPlayThrow()
+    public static Vector3 ToCameraRelativeDirection(Camera camera, Vector2 input)
+    {
+        GetCameraAxes(camera, out Vector3 forward, out Vector3 right);
+        return (right * input.x + forward * input.y).normalized;
+    }
+
+    public bool TryPlayThrow(Vector3 worldDirection)
     {
         Animator animator = SpriteAnimator;
         if (!isActiveAndEnabled || !animator.isActiveAndEnabled || animator.layerCount == 0)
             return false;
 
-        int state = GetDirectionalStateHash("throw");
+        int state = GetDirectionalStateHash("throw", worldDirection);
         if (!animator.HasState(0, state))
             return false;
 

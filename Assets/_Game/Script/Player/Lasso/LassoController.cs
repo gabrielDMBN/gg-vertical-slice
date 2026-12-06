@@ -34,9 +34,12 @@ public sealed class LassoController : MonoBehaviour
     [SerializeField, Min(0.1f)] private float captureGizmoDuration = 1.5f;
 
     private readonly HashSet<HorseTarget> caughtTargets = new();
+    public event System.Action<IReadOnlyCollection<HorseTarget>> ThrowResolved;
+    private bool roundOpen = true;
     private PlayerMovement movement;
     private PlayerSpriteAnimation sprite;
     private InputAction throwAction;
+    private InputDevice aimDevice;
     private State state;
     private bool beginRequested;
     private bool releaseRequested;
@@ -44,6 +47,7 @@ public sealed class LassoController : MonoBehaviour
     private bool throwMovementBlocked;
     private float elapsed;
     private Vector3 aimCenter;
+    private Vector3 throwDestination;
     private float aimRadius;
     private Vector3 flightOrigin;
     private Vector3 landingCenter;
@@ -89,23 +93,47 @@ public sealed class LassoController : MonoBehaviour
         enabled = false;
     }
 
-    private void Start()
+    private void OnEnable()
     {
         throwAction = InputSystem.actions?.FindAction("LassoMinigame/Throw");
         if (throwAction == null)
+        {
             Debug.LogError("Missing project input action LassoMinigame/Throw.", this);
+            return;
+        }
+
+        throwAction.performed += OnThrowPressed;
+        throwAction.canceled += OnThrowReleased;
     }
+
+    private void OnThrowPressed(InputAction.CallbackContext context)
+    {
+        if (!roundOpen || state != State.Idle || beginRequested)
+            return;
+
+        aimDevice = context.control.device;
+        BeginSpin();
+    }
+
+    private void OnThrowReleased(InputAction.CallbackContext context) => Throw();
 
     public void BeginSpin()
     {
-        if (isActiveAndEnabled && state == State.Idle)
+        if (roundOpen && isActiveAndEnabled && state == State.Idle)
             beginRequested = true;
     }
 
     public void Throw()
     {
-        if (isActiveAndEnabled && (state == State.Charging || beginRequested))
+        if (roundOpen && isActiveAndEnabled && (state == State.Charging || beginRequested))
             releaseRequested = true;
+    }
+
+    public void SetRoundOpen(bool open, bool cancelCurrentThrow = true)
+    {
+        roundOpen = open;
+        if (!open && (cancelCurrentThrow || state != State.Landed))
+            ResetThrow();
     }
 
     private void LateUpdate()
@@ -118,11 +146,6 @@ public sealed class LassoController : MonoBehaviour
             return;
         }
 
-        if (throwAction?.WasPressedThisFrame() == true)
-            BeginSpin();
-        if (throwAction?.WasReleasedThisFrame() == true)
-            Throw();
-
         Vector3 direction = sprite.FacingWorldDirection;
         if (beginRequested)
         {
@@ -130,9 +153,10 @@ public sealed class LassoController : MonoBehaviour
             state = State.Charging;
             elapsed = 0f;
             rope.BeginSpin(direction);
-            UpdateAim(direction);
+            Vector3 aimDirection = GetAimDirection(direction);
+            UpdateAim(aimDirection);
             if (releaseRequested)
-                BeginWindup();
+                BeginWindup(aimDirection);
             return;
         }
 
@@ -140,15 +164,16 @@ public sealed class LassoController : MonoBehaviour
         switch (state)
         {
             case State.Charging:
+                Vector3 chargingAim = GetAimDirection(direction);
                 if (releaseRequested)
                 {
-                    UpdateAim(direction);
-                    BeginWindup();
+                    UpdateAim(chargingAim);
+                    BeginWindup(chargingAim);
                 }
                 else
                 {
                     elapsed = Mathf.Min(chargeDuration, elapsed + deltaTime);
-                    UpdateAim(direction);
+                    UpdateAim(chargingAim);
                     rope.RenderSpin(direction, deltaTime);
                 }
                 break;
@@ -166,6 +191,30 @@ public sealed class LassoController : MonoBehaviour
         }
     }
 
+    private Vector3 GetAimDirection(Vector3 facing)
+    {
+        if (aimDevice is Gamepad gamepad && gamepad.added)
+        {
+            Vector2 stick = gamepad.rightStick.ReadValue();
+            if (stick.sqrMagnitude > 0.0001f)
+                return PlayerSpriteAnimation.ToCameraRelativeDirection(Camera.main, stick);
+        }
+        else if (aimDevice is Mouse mouse && mouse.added && Camera.main is Camera camera)
+        {
+            Vector3 origin = movement.transform.position;
+            var aimPlane = new Plane(Vector3.up, origin);
+            Ray ray = camera.ScreenPointToRay(mouse.position.ReadValue());
+            if (aimPlane.Raycast(ray, out float distance))
+            {
+                Vector3 offset = Vector3.ProjectOnPlane(ray.GetPoint(distance) - origin, Vector3.up);
+                if (offset.sqrMagnitude > 0.0001f)
+                    return offset.normalized;
+            }
+        }
+
+        return facing;
+    }
+
     private void UpdateAim(Vector3 direction)
     {
         float charge = ChargeProgress;
@@ -180,13 +229,13 @@ public sealed class LassoController : MonoBehaviour
         if (hasAim)
         {
             aimCenter = ground.point;
-            indicator.Show(aimCenter, ground.normal, aimRadius);
+            indicator.Show(aimCenter, ground.normal, aimRadius, charge);
         }
         else
             indicator.Hide();
     }
 
-    private void BeginWindup()
+    private void BeginWindup(Vector3 aimDirection)
     {
         releaseRequested = false;
         indicator.Hide();
@@ -196,8 +245,11 @@ public sealed class LassoController : MonoBehaviour
             return;
         }
 
+        Vector2 offset = Random.insideUnitCircle * aimRadius;
+        throwDestination = aimCenter + new Vector3(offset.x, 0f, offset.y);
+        Vector3 throwDirection = Vector3.ProjectOnPlane(throwDestination - movement.transform.position, Vector3.up);
         flightOrigin = rope.FlightOrigin;
-        sprite.TryPlayThrow();
+        sprite.TryPlayThrow(throwDirection.sqrMagnitude > 0.0001f ? throwDirection : aimDirection);
         movement.SetLassoThrowMovementBlocked(true);
         throwMovementBlocked = true;
         state = State.Windup;
@@ -208,11 +260,10 @@ public sealed class LassoController : MonoBehaviour
 
     private void BeginFlight()
     {
-        Vector2 offset = Random.insideUnitCircle * aimRadius;
-        Vector3 candidate = aimCenter + new Vector3(offset.x, 0f, offset.y);
-        if (!TryGetGround(candidate, out RaycastHit ground))
+        if (!TryGetGround(throwDestination, out RaycastHit ground))
         {
             ResetThrow();
+            ThrowResolved?.Invoke(System.Array.Empty<HorseTarget>());
             return;
         }
 
@@ -291,10 +342,15 @@ public sealed class LassoController : MonoBehaviour
             foreach (Collider contact in contacts)
             {
                 var target = contact.GetComponentInParent<HorseTarget>();
-                if (target != null && target.isActiveAndEnabled && caughtTargets.Add(target))
-                    target.LogCapture();
+                if (target != null && target.isActiveAndEnabled)
+                    caughtTargets.Add(target);
             }
         }
+        if (ThrowResolved != null)
+            ThrowResolved.Invoke(caughtTargets);
+        else
+            foreach (HorseTarget target in caughtTargets)
+                target.LogCapture();
         caughtTargets.Clear();
     }
 
@@ -341,6 +397,7 @@ public sealed class LassoController : MonoBehaviour
         state = State.Idle;
         beginRequested = false;
         releaseRequested = false;
+        aimDevice = null;
         hasAim = false;
         if (indicator != null)
             indicator.Hide();
@@ -350,6 +407,11 @@ public sealed class LassoController : MonoBehaviour
 
     private void OnDisable()
     {
+        if (throwAction != null)
+        {
+            throwAction.performed -= OnThrowPressed;
+            throwAction.canceled -= OnThrowReleased;
+        }
         captureGizmoExpiresAt = 0f;
         ResetThrow();
     }

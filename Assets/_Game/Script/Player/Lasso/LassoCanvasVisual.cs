@@ -40,14 +40,16 @@ public sealed class LassoCanvasVisual : MonoBehaviour
         bool isCharging = controller != null && controller.IsCharging;
         float charge = isCharging ? controller.ChargeProgress : 0f;
         fill.fillAmount = charge;
-        fill.color = charge <= 0.5f
-            ? Color.Lerp(Color.red, Color.yellow, charge * 2f)
-            : Color.Lerp(Color.yellow, Color.green, charge * 2f - 1f);
+        fill.color = ColorForCharge(charge);
 
         bool visible = alwaysVisible || isCharging;
         if (lassoCanvas.enabled != visible)
             lassoCanvas.enabled = visible;
     }
+
+    public static Color ColorForCharge(float charge) => charge <= 0.5f
+        ? Color.Lerp(Color.red, Color.yellow, charge * 2f)
+        : Color.Lerp(Color.yellow, Color.green, charge * 2f - 1f);
 
     private void OnDisable()
     {

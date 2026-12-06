@@ -187,7 +187,7 @@ MonoBehaviour:
   groundProbeDepth: 10
   throwWindupDelay: 0.25
   landingRadius: 0.8
-  flightDuration: 0.31
+  flightDuration: 0.2
   arcHeight: 0.85
   landedDuration: 0.32
   targetMask:
@@ -208,7 +208,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 0
+  outlineMode: 1
   outlineColor: {r: 1, g: 0.79607844, b: 0, a: 0.45490196}
   outlineWidth: 5
   precomputeOutline: 0
@@ -274,7 +274,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 912ff40501b84d67b8debef136658ed4, type: 2}
+  - {fileID: 2100000, guid: 8e63b81e5dccfa647bd6aa8a5f2e3087, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -368,8 +368,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 355adfb1677e4dd3876f1176a823635d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LassoAimIndicator
-  material: {fileID: 2100000, guid: 3d3a348937a74e31afe455c6f7d1b1f5, type: 2}
-  color: {r: 0, g: 1, b: 0.19423676, a: 1}
+  material: {fileID: 2100000, guid: 8e63b81e5dccfa647bd6aa8a5f2e3087, type: 2}
   width: 0.045
   segments: 64
   groundClearance: 0.045

@@ -11,6 +11,11 @@ public class DirectionalSpriteAnimation : MonoBehaviour
     private const float DiagonalSlope = 0.41421356f; // tan(22.5°)
     private const float DiagonalTolerance = 0.02f;
     private static readonly string[] Suffixes = { "N", "S", "L", "R", "NL", "NR", "SL", "SR" };
+    private static readonly Facing[] ClockwiseFacings =
+    {
+        Facing.North, Facing.NorthRight, Facing.Right, Facing.SouthRight,
+        Facing.South, Facing.SouthLeft, Facing.Left, Facing.NorthLeft
+    };
 
     [SerializeField] private Transform movementRoot;
     [SerializeField] private string idleStatePrefix = "idle";
@@ -108,8 +113,21 @@ public class DirectionalSpriteAnimation : MonoBehaviour
     protected virtual Facing SelectMovementFacing(Vector3 displacement, bool moving, float deltaTime) =>
         moving ? ResolveFacing(displacement, Camera.main) : facing;
 
-    protected int GetDirectionalStateHash(string prefix) =>
-        Animator.StringToHash(animator.GetLayerName(0) + "." + prefix + "_" + Suffixes[(int)facing]);
+    protected int GetDirectionalStateHash(string prefix, Vector3 worldDirection)
+    {
+        GetCameraAxes(Camera.main, out Vector3 forward, out Vector3 right);
+        float horizontal = Vector3.Dot(worldDirection, right);
+        float vertical = Vector3.Dot(worldDirection, forward);
+        Facing direction = facing;
+        if (horizontal * horizontal + vertical * vertical > 0.000001f)
+        {
+            float angle = Mathf.Atan2(horizontal, vertical) * Mathf.Rad2Deg;
+            int sector = Mathf.RoundToInt(angle / 45f);
+            direction = ClockwiseFacings[(sector + 8) % ClockwiseFacings.Length];
+        }
+
+        return Animator.StringToHash(animator.GetLayerName(0) + "." + prefix + "_" + Suffixes[(int)direction]);
+    }
 
     protected void PlayAnimationOverride(int stateHash)
     {
@@ -143,7 +161,7 @@ public class DirectionalSpriteAnimation : MonoBehaviour
         };
     }
 
-    private static void GetCameraAxes(Camera camera, out Vector3 forward, out Vector3 right)
+    protected static void GetCameraAxes(Camera camera, out Vector3 forward, out Vector3 right)
     {
         forward = Vector3.forward;
         if (camera != null)

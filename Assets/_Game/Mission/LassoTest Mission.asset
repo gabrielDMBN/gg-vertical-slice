@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65ba1e6fd02b404fa09110c6e1100001, type: 3}
+  m_Name: LassoTest Mission
+  m_EditorClassIdentifier: Assembly-CSharp::Mission
+  missionName: Resgate dos cavalos
+  image: {fileID: 0}
+  description: "Os cavalos fugiram depois da baderna dos bandidos. Segure R2 ou M2 para aumentar a precis\xE3o do la\xE7o e solte para arremessar. Capture o cavalo que estiver correndo com o indicador verde. Devolva todos \xE0 cidade antes do tempo acabar."
+  bestScore: 0
+  recordId: lasso-test-mustang
+  missionType: "La\xE7o"
+  typeIcon: {fileID: 0}
+  sceneName: LassoTest
