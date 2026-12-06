@@ -1032,15 +1032,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "ReleaseCursor",
-                    "type": "Button",
-                    "id": "91168c69-238a-428b-8b47-056933e87302",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "Restart",
                     "type": "Button",
                     "id": "cf7771c6-616b-4ec3-b14c-ab911f08c8b1",
@@ -1097,17 +1088,6 @@
                 },
                 {
                     "name": "",
-                    "id": "19a71e37-429e-478f-bbbb-8d5d77d62549",
-                    "path": "<Keyboard>/escape",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "ReleaseCursor",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "eab321c1-7e7c-4a5f-a03a-fa247d13cf6d",
                     "path": "<Keyboard>/r",
                     "interactions": "",
@@ -1125,6 +1105,45 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "Restart",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        },
+        {
+            "name": "Global",
+            "id": "c1b4c3ff-2003-4bf5-bf42-5eeef0df6f23",
+            "actions": [
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "6cc554e3-ed3b-4a77-a0b3-8370ac929f85",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "f4de1010-8978-48c9-9ced-b179d2999cab",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6f311a7f-8b36-4586-80a3-d10ca9543855",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

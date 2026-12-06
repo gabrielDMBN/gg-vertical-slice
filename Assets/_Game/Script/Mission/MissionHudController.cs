@@ -35,7 +35,7 @@ public sealed class MissionHudController : MonoBehaviour
 
     public bool TryOpen(Mission data, PlayerMovement target)
     {
-        if (!isActiveAndEnabled || BlocksWorldInteraction || view == null || data == null
+        if (GameMenuController.BlocksGameplay || !isActiveAndEnabled || BlocksWorldInteraction || view == null || data == null
             || target == null || target.IsInspectingItem)
             return false;
 
@@ -58,7 +58,7 @@ public sealed class MissionHudController : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (mission == null)
+        if (mission == null || GameMenuController.BlocksGameplay)
             return;
         if (player == null || view == null || !view.isActiveAndEnabled)
             Close();

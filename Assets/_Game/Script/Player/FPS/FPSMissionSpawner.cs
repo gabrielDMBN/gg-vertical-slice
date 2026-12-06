@@ -88,6 +88,9 @@ public sealed class FPSMissionSpawner : MonoBehaviour
 
     private void Update()
     {
+        if (GameMenuController.BlocksGameplay)
+            return;
+
         if (!restarting && Application.isFocused && restartAction?.WasPressedThisFrame() == true)
         {
             if (SceneManager.LoadSceneAsync(gameObject.scene.path) != null)
@@ -103,6 +106,9 @@ public sealed class FPSMissionSpawner : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (GameMenuController.BlocksGameplay)
+            return;
+
         if (finished || restarting || player.PendingShots > 0 || (!defeat && remainingTargets > 0))
             return;
 

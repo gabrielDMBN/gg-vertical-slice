@@ -70,7 +70,7 @@ public abstract class Target : MonoBehaviour
 
     private void Update()
     {
-        if (resolved)
+        if (resolved || GameMenuController.BlocksGameplay)
             return;
 
         if (HasTimedOut)

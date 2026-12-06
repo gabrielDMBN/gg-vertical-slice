@@ -29,7 +29,6 @@ public sealed class PlayerFPSController : MonoBehaviour
     private InputAction gamepadLook;
     private InputAction mouseFire;
     private InputAction gamepadFire;
-    private InputAction releaseCursor;
 
     public int AmmoRemaining { get; private set; }
     public int LivesRemaining { get; private set; }
@@ -37,14 +36,14 @@ public sealed class PlayerFPSController : MonoBehaviour
     private bool roundOpen = true;
     public float MouseSensitivity
     {
-        get => Mathf.Clamp(mouseSensitivity, MinSensitivity, MaxSensitivity);
-        set => mouseSensitivity = Mathf.Clamp(value, MinSensitivity, MaxSensitivity);
+        get => GameMenuSettings.GetMouseSensitivity(mouseSensitivity);
+        set => GameMenuSettings.MouseSensitivity = value;
     }
 
     public float GamepadSensitivity
     {
-        get => Mathf.Clamp(gamepadSensitivity, MinSensitivity, MaxSensitivity);
-        set => gamepadSensitivity = Mathf.Clamp(value, MinSensitivity, MaxSensitivity);
+        get => GameMenuSettings.GetGamepadSensitivity(gamepadSensitivity);
+        set => GameMenuSettings.GamepadSensitivity = value;
     }
 
     public event Action ShotFired;
@@ -64,9 +63,7 @@ public sealed class PlayerFPSController : MonoBehaviour
         gamepadLook = map?.FindAction("GamepadLook");
         mouseFire = map?.FindAction("MouseFire");
         gamepadFire = map?.FindAction("GamepadFire");
-        releaseCursor = map?.FindAction("ReleaseCursor");
-        if (mouseLook == null || gamepadLook == null || mouseFire == null ||
-            gamepadFire == null || releaseCursor == null)
+        if (mouseLook == null || gamepadLook == null || mouseFire == null || gamepadFire == null)
         {
             Debug.LogError("PlayerFPSController requires the project-wide FPSMinigame input actions.", this);
             enabled = false;
@@ -78,7 +75,8 @@ public sealed class PlayerFPSController : MonoBehaviour
         yaw = 0f;
         pitch = 0f;
         ApplyAimRotation();
-        LockCursorForLook();
+        if (!GameMenuController.IsPaused)
+            LockCursorForLook();
     }
     private void OnDisable() => SetCursorLocked(false);
 
@@ -90,16 +88,12 @@ public sealed class PlayerFPSController : MonoBehaviour
 
     private void Update()
     {
-        if (!Application.isFocused || !roundOpen)
+        if (!Application.isFocused || !roundOpen || GameMenuController.BlocksGameplay)
             return;
 
-        bool releasedCursor = releaseCursor.WasPressedThisFrame();
-        if (releasedCursor)
-            SetCursorLocked(false);
-
-        bool mouseLocked = !releasedCursor && Cursor.lockState == CursorLockMode.Locked;
+        bool mouseLocked = Cursor.lockState == CursorLockMode.Locked;
         bool clicked = mouseFire.WasPressedThisFrame();
-        if (clicked && !mouseLocked && !releasedCursor)
+        if (clicked && !mouseLocked)
             LockCursorForLook();
 
         float gamepadSpeed = DefaultGamepadDegreesPerSecond * (GamepadSensitivity / DefaultSensitivity);
@@ -121,7 +115,7 @@ public sealed class PlayerFPSController : MonoBehaviour
 
     public bool TryFire()
     {
-        if (!roundOpen || !isActiveAndEnabled || AmmoRemaining == 0 || Time.time < nextShotTime)
+        if (GameMenuController.BlocksGameplay || !roundOpen || !isActiveAndEnabled || AmmoRemaining == 0 || Time.time < nextShotTime)
             return false;
 
         AmmoRemaining--;
@@ -212,6 +206,16 @@ public sealed class PlayerFPSController : MonoBehaviour
     {
         discardNextMouseDelta = true;
         SetCursorLocked(true);
+    }
+
+    public bool CanRestoreMenuCursor => roundOpen && isActiveAndEnabled && Application.isFocused;
+
+    public void DiscardNextMouseDelta() => discardNextMouseDelta = true;
+
+    public void RestoreMenuCursor()
+    {
+        if (CanRestoreMenuCursor)
+            LockCursorForLook();
     }
 
     private static void SetCursorLocked(bool locked)

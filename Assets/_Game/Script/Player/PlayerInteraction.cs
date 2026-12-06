@@ -41,6 +41,9 @@ public class PlayerInteraction : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (GameMenuController.BlocksGameplay)
+            return;
+
         if ((movement != null && movement.IsInspectingItem)
             || (missionHud != null && missionHud.BlocksWorldInteraction))
         {

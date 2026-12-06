@@ -66,7 +66,7 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         float deltaTime = Time.deltaTime;
-        if (deltaTime <= 0f)
+        if (deltaTime <= 0f || GameMenuController.BlocksGameplay)
             return;
 
         Vector2 input = dialogueMovementBlocked || missionMovementBlocked || IsInspectingItem

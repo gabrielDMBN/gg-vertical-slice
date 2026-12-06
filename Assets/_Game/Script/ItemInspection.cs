@@ -48,7 +48,7 @@ public sealed class ItemInspection : MonoBehaviour
 
     public bool TryShow(ItemPreview item, PlayerMovement targetPlayer, float duration = 0f)
     {
-        if (!isActiveAndEnabled || IsShowing || item == null || item.Model == null
+        if (GameMenuController.BlocksGameplay || !isActiveAndEnabled || IsShowing || item == null || item.Model == null
             || targetPlayer == null || targetPlayer.IsInspectingItem
             || (missionHud != null && missionHud.BlocksWorldInteraction))
             return false;
@@ -126,7 +126,7 @@ public sealed class ItemInspection : MonoBehaviour
 
     private void Update()
     {
-        if (!IsShowing)
+        if (!IsShowing || GameMenuController.BlocksGameplay)
             return;
 
         if (player == null || !panel.activeInHierarchy)

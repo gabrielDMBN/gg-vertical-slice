@@ -47,6 +47,9 @@ public class DirectionalSpriteAnimation : MonoBehaviour
         Vector3 position = movementRoot.position;
         Vector3 displacement = position - previousPosition;
         previousPosition = position;
+        if (GameMenuController.BlocksGameplay)
+            return;
+
         displacement.y = 0f;
 
         float deltaTime = Time.deltaTime;

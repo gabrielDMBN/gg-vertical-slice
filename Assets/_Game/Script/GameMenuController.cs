@@ -1,0 +1,223 @@
+using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+[RequireComponent(typeof(GameMenuView))]
+public sealed class GameMenuController : MonoBehaviour
+{
+    [SerializeField] private AudioMixer mixer;
+    [SerializeField] private AudioMixerGroup effectsGroup;
+
+    private static GameMenuController instance;
+    private static int lastResumeFrame = -1;
+
+    private GameMenuView view;
+    private InputAction pauseAction;
+    private InputAction cancelAction;
+    private float previousTimeScale;
+    private bool previousAudioPause;
+    private CursorLockMode previousCursorLock;
+    private bool previousCursorVisible;
+    private GameObject previousSelection;
+    private PlayerFPSController previousFpsPlayer;
+    private bool paused;
+    private int lastCommandFrame = -1;
+
+    public static bool IsPaused => instance != null && instance.paused;
+    public static bool BlocksGameplay => IsPaused || lastResumeFrame == Time.frameCount;
+    public static AudioMixerGroup EffectsGroup => instance != null ? instance.effectsGroup : null;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        instance = null;
+        lastResumeFrame = -1;
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void CreateMenu()
+    {
+        var prefab = Resources.Load<GameMenuController>("GameMenuCanvas");
+        if (prefab != null)
+            Instantiate(prefab);
+        else
+            Debug.LogError("The GameMenuCanvas prefab is missing from Resources.");
+    }
+
+    private void Awake()
+    {
+        if (instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        view = GetComponent<GameMenuView>();
+        view.Hide();
+        view.ResumeButton.onClick.AddListener(Resume);
+        view.OptionsButton.onClick.AddListener(view.ShowOptions);
+        view.QuitButton.onClick.AddListener(Quit);
+        view.BackButton.onClick.AddListener(BackToMain);
+        view.MusicVolume.SetValueWithoutNotify(GameMenuSettings.MusicVolume);
+        view.EffectsVolume.SetValueWithoutNotify(GameMenuSettings.EffectsVolume);
+        view.MouseSensitivity.SetValueWithoutNotify(GameMenuSettings.MouseSensitivity);
+        view.GamepadSensitivity.SetValueWithoutNotify(GameMenuSettings.GamepadSensitivity);
+        view.MusicVolume.onValueChanged.AddListener(SetMusicVolume);
+        view.EffectsVolume.onValueChanged.AddListener(SetEffectsVolume);
+        view.MouseSensitivity.onValueChanged.AddListener(value => GameMenuSettings.MouseSensitivity = value);
+        view.GamepadSensitivity.onValueChanged.AddListener(value => GameMenuSettings.GamepadSensitivity = value);
+        SceneManager.activeSceneChanged += OnSceneChanged;
+    }
+
+    private void Start()
+    {
+        if (instance != this)
+            return;
+
+        ApplyVolume("MusicVolume", GameMenuSettings.MusicVolume);
+        ApplyVolume("EffectsVolume", GameMenuSettings.EffectsVolume);
+        pauseAction = InputSystem.actions?.FindAction("Global/Pause");
+        cancelAction = InputSystem.actions?.FindAction("UI/Cancel");
+        if (pauseAction == null || cancelAction == null)
+        {
+            Debug.LogError("GameMenuCanvas requires Global/Pause and UI/Cancel in the project Input Actions.", this);
+            return;
+        }
+
+        pauseAction.performed += OnPausePressed;
+        pauseAction.Enable();
+        cancelAction.performed += OnCancelPressed;
+    }
+
+    private void OnPausePressed(InputAction.CallbackContext context)
+    {
+        if (lastCommandFrame == Time.frameCount)
+            return;
+
+        lastCommandFrame = Time.frameCount;
+        if (!paused)
+            Open();
+        else if (view.ShowingOptions)
+            BackToMain();
+        else
+            Resume();
+    }
+
+    private void OnCancelPressed(InputAction.CallbackContext context)
+    {
+        // Esc belongs to the global action even if the UI Cancel binding also matches it.
+        bool isEscape = context.control.device is Keyboard keyboard && context.control == keyboard.escapeKey;
+        if (paused && !isEscape)
+            OnPausePressed(context);
+    }
+
+    private void Open()
+    {
+        previousTimeScale = Time.timeScale;
+        previousAudioPause = AudioListener.pause;
+        previousCursorLock = Cursor.lockState;
+        previousCursorVisible = Cursor.visible;
+        previousSelection = EventSystem.current?.currentSelectedGameObject;
+        previousFpsPlayer = FindFirstObjectByType<PlayerFPSController>();
+
+        paused = true;
+        Time.timeScale = 0f;
+        AudioListener.pause = true;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        view.ShowMain();
+    }
+
+    private void BackToMain() => view.ShowMain(returningFromOptions: true);
+    private void Resume() => Close(restoreSceneState: true);
+
+    private void Close(bool restoreSceneState)
+    {
+        if (!paused)
+            return;
+
+        paused = false;
+        lastResumeFrame = Time.frameCount;
+        Time.timeScale = previousTimeScale;
+        AudioListener.pause = previousAudioPause;
+        view.Hide();
+        PlayerPrefs.Save();
+
+        if (restoreSceneState)
+        {
+            if (previousFpsPlayer == null || previousFpsPlayer.CanRestoreMenuCursor)
+            {
+                Cursor.lockState = previousCursorLock;
+                Cursor.visible = previousCursorVisible;
+                if (previousCursorLock == CursorLockMode.Locked && previousFpsPlayer != null)
+                    previousFpsPlayer.DiscardNextMouseDelta();
+            }
+
+            var events = EventSystem.current;
+            if (events != null)
+                events.SetSelectedGameObject(previousSelection != null && previousSelection.activeInHierarchy
+                    ? previousSelection : null);
+        }
+
+        previousSelection = null;
+        previousFpsPlayer = null;
+    }
+
+    private void OnSceneChanged(Scene previous, Scene next)
+    {
+        if (!paused)
+            return;
+
+        Close(restoreSceneState: false);
+        var fps = FindFirstObjectByType<PlayerFPSController>();
+        if (fps != null && fps.gameObject.scene == next)
+            fps.RestoreMenuCursor();
+    }
+
+    private void SetMusicVolume(float value)
+    {
+        GameMenuSettings.MusicVolume = value;
+        ApplyVolume("MusicVolume", value);
+    }
+
+    private void SetEffectsVolume(float value)
+    {
+        GameMenuSettings.EffectsVolume = value;
+        ApplyVolume("EffectsVolume", value);
+    }
+
+    private void ApplyVolume(string parameter, float percentage)
+    {
+        float decibels = percentage <= 0f ? -80f : 20f * Mathf.Log10(percentage / 100f);
+        if (mixer == null || !mixer.SetFloat(parameter, decibels))
+            Debug.LogError($"Could not set audio mixer parameter {parameter}.", this);
+    }
+
+    private void Quit()
+    {
+        Resume();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    private void OnDestroy()
+    {
+        if (instance != this)
+            return;
+
+        Close(restoreSceneState: true);
+        if (pauseAction != null)
+            pauseAction.performed -= OnPausePressed;
+        if (cancelAction != null)
+            cancelAction.performed -= OnCancelPressed;
+        SceneManager.activeSceneChanged -= OnSceneChanged;
+        instance = null;
+    }
+}

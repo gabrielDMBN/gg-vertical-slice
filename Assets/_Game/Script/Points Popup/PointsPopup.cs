@@ -4,7 +4,8 @@ public class PointsPopup : MonoBehaviour
 {
     [SerializeField] private PointsPopupAnimation visual;
 
-    private double startedAt;
+    private double lastSampleTime;
+    private float elapsed;
     private bool playing;
 
     public PointsPopup Spawn(string message, Vector3 position, Transform parent = null, Color? color = null)
@@ -22,7 +23,7 @@ public class PointsPopup : MonoBehaviour
 
     private void Play(string message = null, Color? color = null)
     {
-        startedAt = Time.unscaledTimeAsDouble;
+        lastSampleTime = Time.unscaledTimeAsDouble;
         playing = true;
         FaceCamera();
         visual.Begin(message, color);
@@ -30,8 +31,14 @@ public class PointsPopup : MonoBehaviour
 
     private void LateUpdate()
     {
+        double now = Time.unscaledTimeAsDouble;
+        float deltaTime = (float)(now - lastSampleTime);
+        lastSampleTime = now;
+        if (GameMenuController.BlocksGameplay)
+            return;
+
         FaceCamera();
-        float elapsed = (float)(Time.unscaledTimeAsDouble - startedAt);
+        elapsed += deltaTime;
         visual.Sample(elapsed);
         if (elapsed >= visual.Duration)
             Destroy(gameObject);

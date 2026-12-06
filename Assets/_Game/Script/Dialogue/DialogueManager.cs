@@ -55,13 +55,14 @@ public sealed class DialogueManager : MonoBehaviour
         voice = gameObject.AddComponent<AudioSource>();
         voice.playOnAwake = false;
         voice.spatialBlend = 0f;
+        voice.outputAudioMixerGroup = GameMenuController.EffectsGroup;
         if (view != null)
             view.Hide();
     }
 
     public bool TryPlay(IReadOnlyList<DialogueStep> steps, PlayerMovement target)
     {
-        if (!isActiveAndEnabled || IsPlaying || view == null || target == null || target.IsInspectingItem
+        if (GameMenuController.BlocksGameplay || !isActiveAndEnabled || IsPlaying || view == null || target == null || target.IsInspectingItem
             || steps == null || steps.Count == 0)
             return false;
 
@@ -84,7 +85,7 @@ public sealed class DialogueManager : MonoBehaviour
 
     private void Update()
     {
-        if (!IsPlaying)
+        if (!IsPlaying || GameMenuController.BlocksGameplay)
             return;
 
         if (player == null || view == null)

@@ -27,6 +27,8 @@ public sealed class MovementDustEmitter : MonoBehaviour
         Vector3 start = previousPosition;
         Vector3 end = transform.position;
         previousPosition = end;
+        if (GameMenuController.BlocksGameplay)
+            return;
 
         Vector3 movement = end - start;
         movement.y = 0f;
