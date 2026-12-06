@@ -34,7 +34,7 @@ public sealed class LassoController : MonoBehaviour
     [SerializeField, Min(0.1f)] private float captureGizmoDuration = 1.5f;
 
     private readonly HashSet<HorseTarget> caughtTargets = new();
-    public event System.Action<IReadOnlyCollection<HorseTarget>> ThrowResolved;
+    public event System.Action<IReadOnlyCollection<HorseTarget>, Vector3?> ThrowResolved;
     private bool roundOpen = true;
     private PlayerMovement movement;
     private PlayerSpriteAnimation sprite;
@@ -263,7 +263,7 @@ public sealed class LassoController : MonoBehaviour
         if (!TryGetGround(throwDestination, out RaycastHit ground))
         {
             ResetThrow();
-            ThrowResolved?.Invoke(System.Array.Empty<HorseTarget>());
+            ThrowResolved?.Invoke(System.Array.Empty<HorseTarget>(), null);
             return;
         }
 
@@ -347,7 +347,7 @@ public sealed class LassoController : MonoBehaviour
             }
         }
         if (ThrowResolved != null)
-            ThrowResolved.Invoke(caughtTargets);
+            ThrowResolved.Invoke(caughtTargets, landingCenter);
         else
             foreach (HorseTarget target in caughtTargets)
                 target.LogCapture();

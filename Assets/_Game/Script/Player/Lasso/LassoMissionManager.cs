@@ -12,8 +12,15 @@ public sealed class LassoMissionManager : MonoBehaviour
     [SerializeField] private Transform targets;
     [SerializeField] private BoxCollider arena;
     [SerializeField, Min(1f)] private float roundDuration = 60f;
+    [SerializeField, Min(0f)] private float initialRunDelay = 5f;
     [SerializeField, Min(0.1f)] private float runDuration = 7f;
     [SerializeField, Min(0f)] private float moodInterval = 0.75f;
+
+    [Header("Points Popup")]
+    [SerializeField] private PointsPopup pointsPopupPrefab;
+    [SerializeField] private Color capturePointsColor = new(0.55f, 1f, 0.45f);
+    [SerializeField] private Color missPointsColor = new(1f, 0.35f, 0.35f);
+    [SerializeField, Min(0f)] private float pointsPopupHeight = 0.25f;
 
     private readonly List<HorseTarget> remaining = new();
     private readonly List<HorseTarget> selection = new();
@@ -48,10 +55,12 @@ public sealed class LassoMissionManager : MonoBehaviour
         player.ThrowResolved += OnThrowResolved;
         player.SetRoundOpen(true);
         timeLeft = roundDuration;
+        moodTime = initialRunDelay;
         playing = true;
         foreach (HorseTarget horse in remaining)
             horse.SetMood(false, true, arena);
-        ChooseRunner();
+        if (moodTime <= 0f)
+            ChooseRunner();
         hud.ShowPlaying();
         RefreshHud();
     }
@@ -128,7 +137,7 @@ public sealed class LassoMissionManager : MonoBehaviour
         moodTime = moodInterval;
     }
 
-    private void OnThrowResolved(IReadOnlyCollection<HorseTarget> contacts)
+    private void OnThrowResolved(IReadOnlyCollection<HorseTarget> contacts, Vector3? landingPosition)
     {
         if (!playing)
             return;
@@ -140,7 +149,9 @@ public sealed class LassoMissionManager : MonoBehaviour
 
             StopRunner(false);
             horse.gameObject.SetActive(false);
-            score += scoringRules.PointsPerCapture;
+            int points = scoringRules.PointsPerCapture;
+            score += points;
+            ShowPointsPopup(landingPosition, $"+{points}", capturePointsColor);
             if (remaining.Count == 0)
                 Finish(true);
             else
@@ -148,8 +159,16 @@ public sealed class LassoMissionManager : MonoBehaviour
             return;
         }
 
-        score -= scoringRules.MissPenalty;
+        int penalty = scoringRules.MissPenalty;
+        score -= penalty;
+        ShowPointsPopup(landingPosition, $"-{penalty}", missPointsColor);
         RefreshHud();
+    }
+
+    private void ShowPointsPopup(Vector3? landingPosition, string message, Color color)
+    {
+        if (pointsPopupPrefab != null && landingPosition is Vector3 position)
+            pointsPopupPrefab.Spawn(message, position + Vector3.up * pointsPopupHeight, transform, color);
     }
 
     private void Finish(bool won)

@@ -3584,9 +3584,14 @@ MonoBehaviour:
   scoringRules: {fileID: 11400000, guid: 7141f6464a2c453188b1a232f6ee9870, type: 2}
   targets: {fileID: 1654070646}
   arena: {fileID: 651420000000000002}
-  roundDuration: 60
+  roundDuration: 70
+  initialRunDelay: 5
   runDuration: 7
-  moodInterval: 0.75
+  moodInterval: 1.25
+  pointsPopupPrefab: {fileID: 4730583340167851201, guid: 291bcbd8f58a1304f94314e4af4603e1, type: 3}
+  capturePointsColor: {r: 0.55, g: 1, b: 0.45, a: 1}
+  missPointsColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  pointsPopupHeight: 0.25
 --- !u!65 &651420000000000002
 BoxCollider:
   m_ObjectHideFlags: 0
