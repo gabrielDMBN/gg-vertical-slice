@@ -193,7 +193,7 @@ MonoBehaviour:
   targetMask:
     serializedVersion: 2
     m_Bits: 1
-  captureTolerance: 0.1
+  captureTolerance: 0.32
   showCaptureGizmos: 1
   captureGizmoDuration: 1.5
 --- !u!114 &7096811985896538356

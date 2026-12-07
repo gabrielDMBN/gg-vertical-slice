@@ -8,6 +8,8 @@ public class NpcDialogue : MonoBehaviour
 
     private NpcFleeMovement movement;
 
+    public bool IsSpeaking => isActiveAndEnabled && dialogueManager != null && dialogueManager.ActiveNpc == this;
+
     public bool CanInteract => isActiveAndEnabled && (movement == null || !movement.IsFleeing)
         && (dialogueManager == null || !dialogueManager.IsPlaying);
 
@@ -30,7 +32,7 @@ public class NpcDialogue : MonoBehaviour
             return;
 
         if (dialogueManager != null)
-            dialogueManager.TryPlay(dialogue, player);
+            dialogueManager.TryPlay(dialogue, player, this);
         else
             Debug.Log($"Interação com {gameObject.name}.", this);
     }

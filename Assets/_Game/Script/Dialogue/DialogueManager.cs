@@ -49,6 +49,7 @@ public sealed class DialogueManager : MonoBehaviour
     private float duration;
 
     public bool IsPlaying => sequence != null;
+    public NpcDialogue ActiveNpc { get; private set; }
 
     private void Awake()
     {
@@ -60,7 +61,7 @@ public sealed class DialogueManager : MonoBehaviour
             view.Hide();
     }
 
-    public bool TryPlay(IReadOnlyList<DialogueStep> steps, PlayerMovement target)
+    public bool TryPlay(IReadOnlyList<DialogueStep> steps, PlayerMovement target, NpcDialogue source = null)
     {
         if (GameMenuController.BlocksGameplay || !isActiveAndEnabled || IsPlaying || view == null || target == null || target.IsInspectingItem
             || steps == null || steps.Count == 0)
@@ -77,6 +78,7 @@ public sealed class DialogueManager : MonoBehaviour
         }
 
         sequence = pending;
+        ActiveNpc = source;
         player = target;
         stepIndex = 0;
         ShowCurrentStep();
@@ -131,6 +133,7 @@ public sealed class DialogueManager : MonoBehaviour
     public void Cancel()
     {
         sequence = null;
+        ActiveNpc = null;
         if (player != null)
             player.SetDialogueMovementBlocked(false);
         player = null;
