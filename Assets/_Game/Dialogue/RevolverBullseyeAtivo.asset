@@ -11,9 +11,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
   m_Name: RevolverBullseyeAtivo
-  m_EditorClassIdentifier:
-  text: 'Mire com o analógico direito/mouse e dispare com o R2/M2. Os alvos são os bandidos, é claro. Evite os civis e elimine todos os bandidos com as munições disponíveis. Você tem X munições extra, então cuidado !'
+  m_EditorClassIdentifier: 
+  text: "Mire com o mouse ou o anal\xF3gico direito. Atire com M1 ou RT/R2. Acerte
+    os bandidos e evite os ref\xE9ns."
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
   duration: 18
+  revealSpeed: 0
   mode: 1

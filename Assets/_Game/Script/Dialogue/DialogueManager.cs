@@ -44,6 +44,7 @@ public sealed class DialogueManager : MonoBehaviour
 
     private DialogueStep[] sequence;
     private PlayerMovement player;
+    private bool requiresPlayer;
     private int stepIndex;
     private float elapsed;
     private float duration;
@@ -63,8 +64,24 @@ public sealed class DialogueManager : MonoBehaviour
 
     public bool TryPlay(IReadOnlyList<DialogueStep> steps, PlayerMovement target, NpcDialogue source = null)
     {
-        if (GameMenuController.BlocksGameplay || !isActiveAndEnabled || IsPlaying || view == null || target == null || target.IsInspectingItem
-            || steps == null || steps.Count == 0)
+        if (target == null || target.IsInspectingItem)
+            return false;
+
+        return TryPlaySequence(steps, target, source);
+    }
+
+    public bool TryPlayTutorial(DialogueLine line)
+    {
+        if (line == null || line.Mode != DialogueMode.ActiveTutorial)
+            return false;
+
+        return TryPlaySequence(new[] { new DialogueStep(line) }, null, null);
+    }
+
+    private bool TryPlaySequence(IReadOnlyList<DialogueStep> steps, PlayerMovement target, NpcDialogue source)
+    {
+        if (GameMenuController.BlocksGameplay || !isActiveAndEnabled || IsPlaying || view == null ||
+            steps == null || steps.Count == 0)
             return false;
 
         var pending = new DialogueStep[steps.Count];
@@ -80,6 +97,7 @@ public sealed class DialogueManager : MonoBehaviour
         sequence = pending;
         ActiveNpc = source;
         player = target;
+        requiresPlayer = target != null;
         stepIndex = 0;
         ShowCurrentStep();
         return true;
@@ -90,7 +108,7 @@ public sealed class DialogueManager : MonoBehaviour
         if (!IsPlaying || GameMenuController.BlocksGameplay)
             return;
 
-        if (player == null || view == null)
+        if (view == null || (requiresPlayer && player == null))
         {
             Cancel();
             return;
@@ -115,7 +133,8 @@ public sealed class DialogueManager : MonoBehaviour
     private void ShowCurrentStep()
     {
         DialogueStep step = sequence[stepIndex];
-        player.SetDialogueMovementBlocked(step.BlocksMovement);
+        if (player != null)
+            player.SetDialogueMovementBlocked(step.BlocksMovement);
         elapsed = 0f;
         duration = step.Line.Duration;
         float speed = step.Line.RevealSpeed > 0f ? step.Line.RevealSpeed : Mathf.Max(1f, charactersPerSecond);
@@ -137,6 +156,7 @@ public sealed class DialogueManager : MonoBehaviour
         if (player != null)
             player.SetDialogueMovementBlocked(false);
         player = null;
+        requiresPlayer = false;
 
         if (voice != null)
         {

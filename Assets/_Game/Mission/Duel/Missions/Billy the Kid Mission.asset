@@ -16,9 +16,9 @@ MonoBehaviour:
   image: {fileID: 0}
   description: Desvie com WASD ou setas. Quando a municao acabar, saque com M1 ou
     RT.
-  difficulty: 
+  difficulty: 1
   bestScore: 0
-  recordId: duel-billy-the-kid
+  recordId: tutorial-duel
   missionType: Duelo
   typeIcon: {fileID: 0}
   sceneName: DuelTest

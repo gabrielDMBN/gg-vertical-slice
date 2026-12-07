@@ -8,6 +8,9 @@ public sealed class MissionHudController : MonoBehaviour
     private Mission mission;
     private MissionInteraction entrance;
     private bool loading;
+    private bool ownsCursor;
+    private CursorLockMode previousCursorLock;
+    private bool previousCursorVisible;
 
     public bool BlocksWorldInteraction => mission != null || loading
         || (dialogueManager != null && dialogueManager.IsPlaying);
@@ -42,6 +45,11 @@ public sealed class MissionHudController : MonoBehaviour
         entrance = source;
         player = target;
         player.SetMissionMovementBlocked(true);
+        previousCursorLock = Cursor.lockState;
+        previousCursorVisible = Cursor.visible;
+        ownsCursor = true;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         view.Show(data, WorldFlow.CanLoad(data.SceneName));
         return true;
     }
@@ -55,6 +63,20 @@ public sealed class MissionHudController : MonoBehaviour
         player = null;
         if (view != null)
             view.Hide();
+        RestoreCursor();
+    }
+
+    private void RestoreCursor()
+    {
+        if (!ownsCursor)
+            return;
+
+        ownsCursor = false;
+        if (GameMenuController.IsPaused)
+            return;
+
+        Cursor.lockState = previousCursorLock;
+        Cursor.visible = previousCursorVisible;
     }
 
     private void LateUpdate()
@@ -83,6 +105,7 @@ public sealed class MissionHudController : MonoBehaviour
         if (WorldFlow.TryStartMission(destination, entrance, player))
         {
             loading = true;
+            ownsCursor = false;
             view.CloseButton.interactable = false;
             view.SetPlayState(false, "Carregando…");
         }

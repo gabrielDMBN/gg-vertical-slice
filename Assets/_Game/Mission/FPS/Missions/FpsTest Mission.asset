@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65ba1e6fd02b404fa09110c6e1100001, type: 3}
   m_Name: FpsTest Mission
   m_EditorClassIdentifier: 
-  missionName: Treino de tiro
+  missionName: Revolver Bullseye
   image: {fileID: 0}
   description: Acerte os bandidos e proteja os refens.
+  difficulty: 1
   bestScore: 0
-  recordId: fps-test-shooting
+  recordId: tutorial-shooting
   missionType: FPS
   typeIcon: {fileID: 0}
   sceneName: FpsTest

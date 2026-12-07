@@ -16,6 +16,7 @@ MonoBehaviour:
   image: {fileID: -1328767022, guid: 94babe2ef304d2941aface335736aebf, type: 3}
   description: "Pratique a movimenta\xE7\xE3o pelas ruas da cidade."
   bestScore: 0
+  difficulty: 1
   missionType: "Movimenta\xE7\xE3o"
   typeIcon: {fileID: 0}
   sceneName: FpsTest

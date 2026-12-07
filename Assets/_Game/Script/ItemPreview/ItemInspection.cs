@@ -29,6 +29,7 @@ public sealed class ItemInspection : MonoBehaviour
     private InputAction cancelAction;
     private float timeLeft;
     private int openedFrame;
+    private (CursorLockMode LockMode, bool Visible)? previousCursor;
 
     public bool IsShowing => stage != null;
 
@@ -119,6 +120,9 @@ public sealed class ItemInspection : MonoBehaviour
         player.SetItemInspectionBlocked(true);
         preview.texture = target;
         itemName.text = item.DisplayName;
+        previousCursor = (Cursor.lockState, Cursor.visible);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         panel.SetActive(true);
         closeButton.Select();
         return true;
@@ -190,6 +194,13 @@ public sealed class ItemInspection : MonoBehaviour
         foreach (Mesh mesh in previewMeshes)
             Destroy(mesh);
         previewMeshes.Clear();
+
+        if (previousCursor is { } cursor && !GameMenuController.IsPaused)
+        {
+            Cursor.lockState = cursor.LockMode;
+            Cursor.visible = cursor.Visible;
+        }
+        previousCursor = null;
     }
 
     private void OnDisable() => Close();

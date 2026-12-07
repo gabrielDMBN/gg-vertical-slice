@@ -387,7 +387,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: ae362608a6295281b6032da56697d9bb, type: 2}
     - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: entranceId
-      value: duel-billy-the-kid
+      value: tutorial-duel
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalPosition.x
@@ -403,23 +403,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.99489206
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.10094455
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -11.587
+      value: -180
       objectReference: {fileID: 0}
     - target: {fileID: 6957857619989966121, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_CastShadows
@@ -1625,7 +1625,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.x
@@ -1633,7 +1633,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.z
@@ -1641,7 +1641,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
+      value: -180
       objectReference: {fileID: 0}
     - target: {fileID: 7605907820422023758, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_Materials.Array.size
@@ -1720,7 +1720,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.25233144
+      value: 0.37673658
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.x
@@ -1728,7 +1728,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9676409
+      value: 0.92632043
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalRotation.z
@@ -1736,7 +1736,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 150.769
+      value: 135.737
       objectReference: {fileID: 0}
     - target: {fileID: 6957857619989966121, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: m_CastShadows
@@ -1779,6 +1779,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 739989262}
     m_Modifications:
+    - target: {fileID: 4889866061693546131, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6214160990464611303, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
       propertyPath: m_Pivot.x
       value: 0
