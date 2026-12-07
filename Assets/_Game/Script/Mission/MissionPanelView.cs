@@ -8,6 +8,7 @@ public sealed class MissionPanelView : MonoBehaviour
     [SerializeField] private TMP_Text title;
     [SerializeField] private TMP_Text description;
     [SerializeField] private TMP_Text bestScore;
+    [SerializeField] private GameObject completedStamp;
     [SerializeField] private Image artwork;
     [SerializeField] private TMP_Text missionType;
     [SerializeField] private Image typeIcon;
@@ -23,6 +24,8 @@ public sealed class MissionPanelView : MonoBehaviour
         title.text = mission.MissionName;
         description.text = mission.Description;
         bestScore.text = mission.BestScore.ToString();
+        if (completedStamp != null)
+            completedStamp.SetActive(mission.HasRecord);
         missionType.text = mission.MissionType;
         artwork.sprite = mission.Image;
         artwork.enabled = mission.Image != null;

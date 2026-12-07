@@ -6,6 +6,7 @@ public sealed class Mission : ScriptableObject
     [SerializeField] private string missionName;
     [SerializeField] private Sprite image;
     [SerializeField, TextArea] private string description;
+    [SerializeField] private string difficulty;
     [SerializeField, Min(0)] private int bestScore;
     [SerializeField] private string recordId;
     [SerializeField] private string missionType;
@@ -16,6 +17,7 @@ public sealed class Mission : ScriptableObject
     public Sprite Image => image;
     public string Description => description;
     public int BestScore => Mathf.Max(bestScore, PlayerPrefs.GetInt(RecordKey, 0));
+    public bool HasRecord => PlayerPrefs.HasKey(RecordKey);
     private string RecordKey => $"Mission.BestScore.{(string.IsNullOrWhiteSpace(recordId) ? $"{sceneName}/{name}" : recordId)}";
 
     public void RecordScore(int score)

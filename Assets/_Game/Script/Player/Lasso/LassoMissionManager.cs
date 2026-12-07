@@ -138,7 +138,7 @@ public sealed class LassoMissionManager : MonoBehaviour
 
     private void OnThrowResolved(IReadOnlyCollection<HorseTarget> contacts, Vector3? landingPosition)
     {
-        if (!playing)
+        if (!playing || WorldFlow.IsLoading)
             return;
 
         foreach (HorseTarget horse in contacts)
