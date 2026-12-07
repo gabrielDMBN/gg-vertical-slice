@@ -118,7 +118,7 @@ public sealed class GameMenuController : MonoBehaviour
 
     private void Open()
     {
-        if (WorldFlow.IsLoading)
+        if (WorldFlow.IsLoading || FindFirstObjectByType<DuelMinigameManager>()?.IsShowingReactionPrompt == true)
             return;
 
         previousTimeScale = Time.timeScale;

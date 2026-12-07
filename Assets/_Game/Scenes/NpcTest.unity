@@ -369,6 +369,91 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1001 &330401845
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: hud
+      value: 
+      objectReference: {fileID: 8500100007}
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: mission
+      value: 
+      objectReference: {fileID: 11400000, guid: ae362608a6295281b6032da56697d9bb, type: 2}
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: entranceId
+      value: duel-billy-the-kid
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99489206
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.10094455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -11.587
+      objectReference: {fileID: 0}
+    - target: {fileID: 6957857619989966121, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_CastShadows
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6957857619989966121, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6978527095290910565, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7605907820422023758, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7605907820422023758, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7605907820422023758, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8252927897194150538, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_Name
+      value: Missao Duel
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1a786ce45942091409241ac477c36005, type: 3}
 --- !u!4 &331465289 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4907240268418972, guid: d48220b7f2e5f644f855b91076f88a0c, type: 3}
@@ -1570,6 +1655,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[4]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8252927897194150538, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_Name
+      value: mission fps
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1920,4 +2009,5 @@ SceneRoots:
   - {fileID: 739989262}
   - {fileID: 8500100006}
   - {fileID: 651440000000000001}
+  - {fileID: 330401845}
   - {fileID: 780000011}

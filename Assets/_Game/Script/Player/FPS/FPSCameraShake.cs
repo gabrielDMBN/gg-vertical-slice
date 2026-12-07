@@ -21,17 +21,17 @@ public sealed class FPSCameraShake : CinemachineExtension
     {
         base.OnEnable();
         if (player != null)
-            player.ShotFired += OnShot;
+            player.ShotFired += PlayShot;
     }
 
     private void OnDisable()
     {
         if (player != null)
-            player.ShotFired -= OnShot;
+            player.ShotFired -= PlayShot;
         lastShotTime = float.NegativeInfinity;
     }
 
-    private void OnShot()
+    public void PlayShot()
     {
         startingPitch = GetShotPitch();
         lastShotTime = Time.time;

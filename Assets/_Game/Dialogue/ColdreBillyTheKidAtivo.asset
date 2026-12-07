@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
   m_Name: ColdreBillyTheKidAtivo
   m_EditorClassIdentifier:
-  text: 'Aperte os botões indicados pouco tempo depois do inimigo fazer sua escolha de direção, acertando o botão será possível desviar do disparo. Quando acabar as munições do inimigo é hora de sacar!'
+  text: 'Quando aparecer a dire??o, aperte a seta correspondente no controle ou use W, A, S e D para desviar. Cada desvio esvazia a muni??o do inimigo. Quando aparecer o sinal de saque, use M1 ou RT para atirar.'
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
   duration: 16
