@@ -75,6 +75,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 6
+  hurt: 0
+  hurtMoveSpeed: 1.5
   accelerationTime: 0.1
   decelerationTime: 0.06
 --- !u!114 &700001

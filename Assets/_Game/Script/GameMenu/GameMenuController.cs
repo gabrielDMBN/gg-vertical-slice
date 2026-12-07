@@ -62,6 +62,7 @@ public sealed class GameMenuController : MonoBehaviour
         view.OptionsButton.onClick.AddListener(view.ShowOptions);
         view.QuitButton.onClick.AddListener(Quit);
         view.BackButton.onClick.AddListener(BackToMain);
+        view.MissionReturnButton.onClick.AddListener(ReturnFromMinigame);
         view.MusicVolume.SetValueWithoutNotify(GameMenuSettings.MusicVolume);
         view.EffectsVolume.SetValueWithoutNotify(GameMenuSettings.EffectsVolume);
         view.MouseSensitivity.SetValueWithoutNotify(GameMenuSettings.MouseSensitivity);
@@ -95,7 +96,7 @@ public sealed class GameMenuController : MonoBehaviour
 
     private void OnPausePressed(InputAction.CallbackContext context)
     {
-        if (lastCommandFrame == Time.frameCount)
+        if (lastCommandFrame == Time.frameCount || WorldFlow.IsLoading)
             return;
 
         lastCommandFrame = Time.frameCount;
@@ -117,6 +118,9 @@ public sealed class GameMenuController : MonoBehaviour
 
     private void Open()
     {
+        if (WorldFlow.IsLoading)
+            return;
+
         previousTimeScale = Time.timeScale;
         previousAudioPause = AudioListener.pause;
         previousCursorLock = Cursor.lockState;
@@ -129,11 +133,21 @@ public sealed class GameMenuController : MonoBehaviour
         AudioListener.pause = true;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        view.ShowMain();
+        view.ShowMain(WorldFlow.CanReturnFromMinigame);
     }
 
-    private void BackToMain() => view.ShowMain(returningFromOptions: true);
-    private void Resume() => Close(restoreSceneState: true);
+    private void ReturnFromMinigame()
+    {
+        if (paused)
+            WorldFlow.TryReturnFromMinigame();
+    }
+
+    private void BackToMain() => view.ShowMain(WorldFlow.CanReturnFromMinigame, returningFromOptions: true);
+    private void Resume()
+    {
+        if (!WorldFlow.IsLoading)
+            Close(restoreSceneState: true);
+    }
 
     private void Close(bool restoreSceneState)
     {
@@ -199,6 +213,9 @@ public sealed class GameMenuController : MonoBehaviour
 
     private void Quit()
     {
+        if (WorldFlow.IsLoading)
+            return;
+
         Resume();
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;

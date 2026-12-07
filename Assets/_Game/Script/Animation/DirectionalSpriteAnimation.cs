@@ -23,6 +23,7 @@ public class DirectionalSpriteAnimation : MonoBehaviour
 
     private readonly int?[] idleStates = new int?[Suffixes.Length];
     private readonly int?[] movingStates = new int?[Suffixes.Length];
+    private readonly int?[] alternateMovingStates = new int?[Suffixes.Length];
     private Animator animator;
     private Vector3 previousPosition;
     private Facing facing = Facing.South;
@@ -37,6 +38,8 @@ public class DirectionalSpriteAnimation : MonoBehaviour
     protected Facing CurrentFacing => facing;
     protected virtual float DiagonalEntrySlope => DiagonalSlope;
     protected virtual bool PreserveMovingPhase => false;
+    protected virtual string AlternateMovingStatePrefix => null;
+    protected virtual bool UseAlternateMovingStates => false;
 
     public Vector3 FacingWorldDirection
     {
@@ -100,6 +103,10 @@ public class DirectionalSpriteAnimation : MonoBehaviour
 
         UpdatePlaybackSpeed(animator, moving ? horizontalSpeed : 0f);
         int?[] states = moving ? movingStates : idleStates;
+        if (moving && UseAlternateMovingStates &&
+            (alternateMovingStates[(int)facing].HasValue || alternateMovingStates[(int)cardinalFacing].HasValue))
+            states = alternateMovingStates;
+
         Facing stateFacing = states[(int)facing].HasValue ? facing : cardinalFacing;
         int? state = states[(int)stateFacing];
         if (!state.HasValue || activeState == state)
@@ -202,11 +209,14 @@ public class DirectionalSpriteAnimation : MonoBehaviour
 
         string layer = animator.GetLayerName(0);
         var missing = new List<string>();
+        string alternatePrefix = AlternateMovingStatePrefix;
         for (int i = 0; i < Suffixes.Length; i++)
         {
             bool required = i < (int)Facing.NorthLeft;
             idleStates[i] = FindState(layer, idleStatePrefix + "_" + Suffixes[i], required, missing);
             movingStates[i] = FindState(layer, movingStatePrefix + "_" + Suffixes[i], required, missing);
+            if (!string.IsNullOrEmpty(alternatePrefix))
+                alternateMovingStates[i] = FindState(layer, alternatePrefix + "_" + Suffixes[i], false, missing);
         }
 
         if (missing.Count == 0)

@@ -1,6 +1,4 @@
-using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public sealed class MissionHudController : MonoBehaviour
 {
@@ -8,6 +6,7 @@ public sealed class MissionHudController : MonoBehaviour
     [SerializeField] private DialogueManager dialogueManager;
     private PlayerMovement player;
     private Mission mission;
+    private MissionInteraction entrance;
     private bool loading;
 
     public bool BlocksWorldInteraction => mission != null || loading
@@ -33,22 +32,24 @@ public sealed class MissionHudController : MonoBehaviour
         loading = false;
     }
 
-    public bool TryOpen(Mission data, PlayerMovement target)
+    public bool TryOpen(Mission data, PlayerMovement target, MissionInteraction source)
     {
         if (GameMenuController.BlocksGameplay || !isActiveAndEnabled || BlocksWorldInteraction || view == null || data == null
             || target == null || target.IsInspectingItem)
             return false;
 
         mission = data;
+        entrance = source;
         player = target;
         player.SetMissionMovementBlocked(true);
-        view.Show(data, CanLoad(data.SceneName));
+        view.Show(data, WorldFlow.CanLoad(data.SceneName));
         return true;
     }
 
     private void Close()
     {
         mission = null;
+        entrance = null;
         if (player != null)
             player.SetMissionMovementBlocked(false);
         player = null;
@@ -68,33 +69,27 @@ public sealed class MissionHudController : MonoBehaviour
 
     private void Play()
     {
-        if (loading || mission == null)
+        if (loading || mission == null || GameMenuController.BlocksGameplay)
             return;
 
         string destination = mission.SceneName;
-        if (!CanLoad(destination))
+        if (!WorldFlow.CanLoad(destination))
         {
             view.SetPlayState(false, "Cena indisponível");
             view.CloseButton.Select();
             return;
         }
 
-        loading = true;
-        try
+        if (WorldFlow.TryStartMission(destination, entrance, player))
         {
-            if (SceneManager.LoadSceneAsync(destination) == null)
-                throw new InvalidOperationException($"Não foi possível carregar a cena {destination}.");
+            loading = true;
             view.CloseButton.interactable = false;
             view.SetPlayState(false, "Carregando…");
         }
-        catch (Exception error)
+        else
         {
-            loading = false;
-            Debug.LogException(error, this);
             view.SetPlayState(true, "Tentar novamente");
         }
     }
 
-    private static bool CanLoad(string scene) =>
-        !string.IsNullOrWhiteSpace(scene) && Application.CanStreamedLevelBeLoaded(scene);
 }

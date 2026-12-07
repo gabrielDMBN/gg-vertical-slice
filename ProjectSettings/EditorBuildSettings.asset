@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/_Game/Scenes/Boot.unity
+    guid: ab9359f76a4346469a38302dce132874
+  - enabled: 1
+    path: Assets/_Game/Scenes/NpcTest.unity
+    guid: 9a065312eda98b34aa1bd60d062ac395
+  - enabled: 1
+    path: Assets/_Game/Scenes/MapTest2.unity
+    guid: 475da1a1e8e1389489dbbb31cafddafa
+  - enabled: 1
+    path: Assets/_Game/Scenes/ShadersTest.unity
+    guid: 503c584c6575f514aa7ebbff634f7f39
   - enabled: 1
     path: Assets/_Game/Scenes/FpsTest.unity
     guid: 2b00675b1847a994abae9f10ed44d61d

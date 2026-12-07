@@ -11,6 +11,7 @@ public sealed class GameMenuView : MonoBehaviour
     [SerializeField] private Button optionsButton;
     [SerializeField] private Button quitButton;
     [SerializeField] private Button backButton;
+    [SerializeField] private Button missionReturnButton;
     [SerializeField] private Slider musicVolume;
     [SerializeField] private Slider effectsVolume;
     [SerializeField] private Slider mouseSensitivity;
@@ -20,14 +21,22 @@ public sealed class GameMenuView : MonoBehaviour
     public Button OptionsButton => optionsButton;
     public Button QuitButton => quitButton;
     public Button BackButton => backButton;
+    public Button MissionReturnButton => missionReturnButton;
     public Slider MusicVolume => musicVolume;
     public Slider EffectsVolume => effectsVolume;
     public Slider MouseSensitivity => mouseSensitivity;
     public Slider GamepadSensitivity => gamepadSensitivity;
     public bool ShowingOptions => optionsPage.activeSelf;
 
-    public void ShowMain(bool returningFromOptions = false)
+    public void ShowMain(bool showMissionReturn, bool returningFromOptions = false)
     {
+        missionReturnButton.gameObject.SetActive(showMissionReturn);
+        var optionsNavigation = optionsButton.navigation;
+        optionsNavigation.selectOnDown = showMissionReturn ? missionReturnButton : quitButton;
+        optionsButton.navigation = optionsNavigation;
+        var quitNavigation = quitButton.navigation;
+        quitNavigation.selectOnUp = showMissionReturn ? missionReturnButton : optionsButton;
+        quitButton.navigation = quitNavigation;
         panel.SetActive(true);
         optionsPage.SetActive(false);
         mainPage.SetActive(true);

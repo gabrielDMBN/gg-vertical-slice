@@ -18,6 +18,8 @@ public sealed class PlayerSpriteAnimation : DirectionalSpriteAnimation
     private int throwStartedFrame;
 
     protected override float DiagonalEntrySlope => Mathf.Tan(diagonalEntryAngle * Mathf.Deg2Rad);
+    protected override string AlternateMovingStatePrefix => "hurtWalking";
+    protected override bool UseAlternateMovingStates => movement != null && movement.IsHurt;
     public bool IsThrowPlaying => throwState.HasValue && isActiveAndEnabled;
 
     protected override void Awake()

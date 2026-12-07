@@ -12724,17 +12724,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 700001, guid: 48b33c34e8033a04bac998f441112885, type: 3}
+      propertyPath: missionHud
+      value:
+      objectReference: {fileID: 780000031}
     - target: {fileID: 4514874896105623941, guid: 48b33c34e8033a04bac998f441112885, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 4514874896105623941, guid: 48b33c34e8033a04bac998f441112885, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4896904670727881646, guid: 48b33c34e8033a04bac998f441112885, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -51.36
       objectReference: {fileID: 0}
     - target: {fileID: 4896904670727881646, guid: 48b33c34e8033a04bac998f441112885, type: 3}
       propertyPath: m_LocalPosition.y
@@ -12742,7 +12746,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4896904670727881646, guid: 48b33c34e8033a04bac998f441112885, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 9.37
       objectReference: {fileID: 0}
     - target: {fileID: 4896904670727881646, guid: 48b33c34e8033a04bac998f441112885, type: 3}
       propertyPath: m_LocalRotation.w
@@ -25415,6 +25419,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1295246825}
     m_Modifications:
+    - target: {fileID: 3773424322066774460, guid: f2a7dcdd6b63a934eabc1ac9ecb703cf, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 789796389552195160, guid: f2a7dcdd6b63a934eabc1ac9ecb703cf, type: 3}
       propertyPath: missionHud
       value: 
@@ -33534,7 +33542,7 @@ MonoBehaviour:
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 636283011}
+    TrackingTarget: {fileID: 780000032}
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
@@ -35226,7 +35234,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &896620419
 Transform:
   m_ObjectHideFlags: 0
@@ -36015,7 +36023,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 910529335}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5141f6464a2c453188b1a232f6ee9870, type: 3}
   m_Name: 
@@ -89695,6 +89703,143 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4049924478570888, guid: c925c4c821fdd754b82064509594bd6e, type: 3}
   m_PrefabInstance: {fileID: 2146943653}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &780000031 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8500100002, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
+  m_PrefabInstance: {fileID: 1036410385}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65ba1e6fd02b404fa09110c6e1100003, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!4 &780000032 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4896904670727881646, guid: 48b33c34e8033a04bac998f441112885, type: 3}
+  m_PrefabInstance: {fileID: 324508245}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &780000040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 780000041}
+  - component: {fileID: 780000042}
+  m_Layer: 0
+  m_Name: CityArrival
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &780000041
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780000040}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -51.36, y: 1.1, z: 9.37}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!114 &780000042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780000040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab9359f76a4346469a38302dce132873, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!1001 &780000051
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: hud
+      value:
+      objectReference: {fileID: 780000031}
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: entranceId
+      value: city-shooting
+      objectReference: {fileID: 0}
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: mission
+      value:
+      objectReference: {fileID: 11400000, guid: 2b45e7330582496c973dd8659d0fc069, type: 2}
+    - target: {fileID: 8252927897194150538, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_Name
+      value: Missao Tiro
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -56.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.37
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1a786ce45942091409241ac477c36005, type: 3}
+--- !u!1001 &780000052
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: hud
+      value:
+      objectReference: {fileID: 780000031}
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: entranceId
+      value: city-lasso
+      objectReference: {fileID: 0}
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: mission
+      value:
+      objectReference: {fileID: 11400000, guid: 6141f6464a2c453188b1a232f6ee9870, type: 2}
+    - target: {fileID: 8252927897194150538, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_Name
+      value: Missao Lasso
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -46.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2276958800454968853, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.37
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1a786ce45942091409241ac477c36005, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -89712,3 +89857,6 @@ SceneRoots:
   - {fileID: 975874141}
   - {fileID: 1121241449}
   - {fileID: 1295246825}
+  - {fileID: 780000041}
+  - {fileID: 780000051}
+  - {fileID: 780000052}

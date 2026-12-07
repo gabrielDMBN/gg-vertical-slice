@@ -1464,6 +1464,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
+      propertyPath: entranceId
+      value: shaders-shooting
+      objectReference: {fileID: 0}
+    - target: {fileID: 8500100004, guid: 1a786ce45942091409241ac477c36005, type: 3}
       propertyPath: hud
       value: 
       objectReference: {fileID: 8500100007}

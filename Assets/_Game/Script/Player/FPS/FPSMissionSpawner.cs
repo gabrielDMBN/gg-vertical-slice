@@ -2,7 +2,6 @@ using System;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public sealed class FPSMissionSpawner : MonoBehaviour
 {
@@ -88,12 +87,12 @@ public sealed class FPSMissionSpawner : MonoBehaviour
 
     private void Update()
     {
-        if (GameMenuController.BlocksGameplay)
+        if (GameMenuController.BlocksGameplay || WorldFlow.IsLoading)
             return;
 
         if (!restarting && Application.isFocused && restartAction?.WasPressedThisFrame() == true)
         {
-            if (SceneManager.LoadSceneAsync(gameObject.scene.path) != null)
+            if (WorldFlow.TryRestartMinigame(gameObject.scene.path))
             {
                 restarting = true;
                 player.StopRound();
@@ -106,7 +105,7 @@ public sealed class FPSMissionSpawner : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (GameMenuController.BlocksGameplay)
+        if (GameMenuController.BlocksGameplay || WorldFlow.IsLoading)
             return;
 
         if (finished || restarting || player.PendingShots > 0 || (!defeat && remainingTargets > 0))

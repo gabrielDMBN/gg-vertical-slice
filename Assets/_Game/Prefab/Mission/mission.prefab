@@ -267,6 +267,7 @@ Transform:
   - {fileID: 9045968068617313389}
   - {fileID: 8705624524354248735}
   - {fileID: 9030287542813129465}
+  - {fileID: 780000002}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8500100004
@@ -284,6 +285,8 @@ MonoBehaviour:
   mission: {fileID: 11400000, guid: 65ba1e6fd02b404fa09110c6e1100008, type: 2}
   indicator: {fileID: 534138076100362842}
   hud: {fileID: 0}
+  entranceId:
+  returnPoint: {fileID: 780000002}
 --- !u!54 &8500100005
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -311,3 +314,29 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 2
+--- !u!1 &780000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 780000002}
+  m_Layer: 0
+  m_Name: ReturnPoint
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &780000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 780000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.1, z: -3.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 2276958800454968853}

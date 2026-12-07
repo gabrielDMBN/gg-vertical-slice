@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public sealed class LassoMissionManager : MonoBehaviour
 {
@@ -67,11 +66,11 @@ public sealed class LassoMissionManager : MonoBehaviour
 
     private void Update()
     {
-        if (restarting || GameMenuController.BlocksGameplay)
+        if (restarting || GameMenuController.BlocksGameplay || WorldFlow.IsLoading)
             return;
 
         if (Application.isFocused && restart?.WasPressedThisFrame() == true &&
-            SceneManager.LoadSceneAsync(gameObject.scene.path) != null)
+            WorldFlow.TryRestartMinigame(gameObject.scene.path))
         {
             restarting = true;
             playing = false;

@@ -1313,7 +1313,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Voltar Cidade
+  m_text: "Voltar \xE0 entrada"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 80dd17c2d95b134449e1276fa0bce45e, type: 2}
   m_sharedMaterial: {fileID: -8675781436815412065, guid: 80dd17c2d95b134449e1276fa0bce45e, type: 2}
@@ -2239,7 +2239,7 @@ GameObject:
   - component: {fileID: 2174567512448101961}
   - component: {fileID: 6441083986530095931}
   m_Layer: 0
-  m_Name: Voltar Cidade
+  m_Name: "Voltar \xE0 entrada"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2319,7 +2319,7 @@ MonoBehaviour:
     m_Mode: 4
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 7501935078001691603}
-    m_SelectOnDown: {fileID: 879085126046048951}
+    m_SelectOnDown: {fileID: 1508237011384908312}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
@@ -2963,6 +2963,7 @@ MonoBehaviour:
   optionsButton: {fileID: 7501935078001691603}
   quitButton: {fileID: 1508237011384908312}
   backButton: {fileID: 6032604588641049362}
+  missionReturnButton: {fileID: 6441083986530095931}
   musicVolume: {fileID: 8225114975888252618}
   effectsVolume: {fileID: 4623633492978015126}
   mouseSensitivity: {fileID: 4695726812787238581}

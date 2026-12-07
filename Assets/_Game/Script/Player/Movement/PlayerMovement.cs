@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField, Min(0.01f)] private float moveSpeed = 5f;
+    [SerializeField] private bool hurt;
+    [SerializeField, Min(0.1f)] private float hurtMoveSpeed = 1.5f;
     [SerializeField, Min(0.01f)] private float accelerationTime = 0.10f;
     [SerializeField, Min(0.01f)] private float decelerationTime = 0.06f;
 
@@ -16,10 +18,22 @@ public class PlayerMovement : MonoBehaviour
     private bool dialogueMovementBlocked;
     private bool missionMovementBlocked;
     private bool lassoThrowMovementBlocked;
-    public float MaxMoveSpeed => moveSpeed;
+    public bool IsHurt => hurt;
+    public float MaxMoveSpeed => hurt ? Mathf.Min(moveSpeed, hurtMoveSpeed) : moveSpeed;
     public bool HasMovementInput { get; private set; }
     public bool IsInspectingItem { get; private set; }
     public bool IsInteractionBlockingMovement => dialogueMovementBlocked || missionMovementBlocked || IsInspectingItem;
+
+    internal void Teleport(Transform point)
+    {
+        bool wasEnabled = controller.enabled;
+        controller.enabled = false;
+        transform.SetPositionAndRotation(point.position, point.rotation);
+        currentSpeed = 0f;
+        verticalSpeed = 0f;
+        moveDirection = Vector3.zero;
+        controller.enabled = wasEnabled;
+    }
 
     public void SetLassoThrowMovementBlocked(bool blocked)
     {
@@ -99,7 +113,7 @@ public class PlayerMovement : MonoBehaviour
             moveDirection = (right * input.x + forward * input.y).normalized;
         }
 
-        float targetSpeed = moveSpeed * input.magnitude;
+        float targetSpeed = MaxMoveSpeed * input.magnitude;
         float rampTime = targetSpeed > currentSpeed ? accelerationTime : decelerationTime;
         float speedChangeRate = moveSpeed / rampTime;
         float nextSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, speedChangeRate * deltaTime);

@@ -36,5 +36,6 @@ public sealed class FPSHudView : MonoBehaviour
         crosshair.SetActive(false);
         victory.SetActive(!lost);
         defeat.SetActive(lost);
+        MissionResultReturn.Show(transform);
     }
 }
