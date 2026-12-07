@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public sealed class HorseWanderMovement : MonoBehaviour
 {
     private static readonly float[] TurnAngles = { 0f, 35f, -35f, 70f, -70f, 110f, -110f, 180f };
@@ -13,14 +14,20 @@ public sealed class HorseWanderMovement : MonoBehaviour
 
     private readonly RaycastHit[] hits = new RaycastHit[16];
     private readonly Collider[] overlaps = new Collider[16];
+    private Rigidbody physicsBody;
     private BoxCollider arena;
     private Vector3 heading;
     private float turnIn;
     private float turnSide;
 
+    public Vector3 Velocity { get; private set; }
+
+    private void Awake() => physicsBody = GetComponent<Rigidbody>();
+
     public void SetRunning(BoxCollider bounds)
     {
         arena = bounds;
+        Velocity = Vector3.zero;
         if (arena == null)
             return;
 
@@ -31,9 +38,11 @@ public sealed class HorseWanderMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        Velocity = Vector3.zero;
         if (arena == null || body == null || GameMenuController.BlocksGameplay)
             return;
 
+        Vector3 position = physicsBody.position;
         float step = speed * Time.fixedDeltaTime;
         turnIn -= Time.fixedDeltaTime;
         if (turnIn <= 0f)
@@ -53,16 +62,19 @@ public sealed class HorseWanderMovement : MonoBehaviour
         {
             Vector3 direction = Quaternion.Euler(0f, angle * turnSide, 0f) * heading;
             Vector3 travel = direction * step;
-            if (!InsideArena(transform.position + direction * probeDistance) ||
+            if (!InsideArena(position + direction * probeDistance) ||
                 !PathIsClear(start, end, radius, direction, probeDistance) ||
                 !CanOccupy(start + travel, end + travel, bodyRadius))
                 continue;
 
             heading = direction;
-            transform.position += travel;
+            Velocity = direction * speed;
+            physicsBody.MovePosition(position + travel);
             return;
         }
     }
+
+    private void OnDisable() => Velocity = Vector3.zero;
 
     private bool InsideArena(Vector3 position)
     {

@@ -186,7 +186,7 @@ MonoBehaviour:
   groundProbeHeight: 6
   groundProbeDepth: 10
   throwWindupDelay: 0.25
-  landingRadius: 0.8
+  landingRadius: 1
   flightDuration: 0.2
   arcHeight: 0.85
   landedDuration: 0.32

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 589ba2c620154cb4ebc63bd75ceeaa51
+guid: 546957aa0c6d4d7449271d9ce89c8392
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -47,7 +47,7 @@ TextureImporter:
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 9
-  spritePivot: {x: 0.49989814, y: 0.647511}
+  spritePivot: {x: 0.4999481, y: 0.24196038}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -131,15 +131,15 @@ TextureImporter:
         width: 1024
         height: 512
       alignment: 9
-      pivot: {x: 0.49989814, y: 0.647511}
+      pivot: {x: 0.4999481, y: 0.24196038}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 944f1e4931fbae349b33cc1f9fa67d0a
-      internalID: -825523438
+      spriteID: 24ef884eb114d9141a952712f16b8a9b
+      internalID: -1721574045
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: e707288b0383a204eb3e68e5e13c3cc3
+    spriteID: 06f6d54730ac59b49a7e1464a8070612
     internalID: 0
     vertices: []
     indices: 
@@ -158,7 +158,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Idle_N_0032: -825523438
+      Idle_N_0032: -1721574045
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

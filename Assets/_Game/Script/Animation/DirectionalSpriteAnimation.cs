@@ -28,6 +28,7 @@ public class DirectionalSpriteAnimation : MonoBehaviour
     private Facing facing = Facing.South;
     private Facing cardinalFacing = Facing.South;
     private int? activeState;
+    private bool activeStateWasMoving;
     private bool checkedStates;
     private bool canAnimate;
 
@@ -35,6 +36,7 @@ public class DirectionalSpriteAnimation : MonoBehaviour
     protected Animator SpriteAnimator => animator;
     protected Facing CurrentFacing => facing;
     protected virtual float DiagonalEntrySlope => DiagonalSlope;
+    protected virtual bool PreserveMovingPhase => false;
 
     public Vector3 FacingWorldDirection
     {
@@ -80,12 +82,12 @@ public class DirectionalSpriteAnimation : MonoBehaviour
         if (IsOverridingLocomotion())
             return;
 
-        displacement.y = 0f;
-
         float deltaTime = Time.deltaTime;
-        float horizontalSpeed = deltaTime > 0f ? displacement.magnitude / deltaTime : 0f;
+        Vector3 velocity = MovementVelocity(displacement, deltaTime);
+        velocity.y = 0f;
+        float horizontalSpeed = velocity.magnitude;
         bool moving = horizontalSpeed > MinimumSpeed;
-        facing = SelectMovementFacing(displacement, moving, deltaTime);
+        facing = SelectMovementFacing(velocity, moving, deltaTime);
 
         if (!checkedStates)
         {
@@ -98,13 +100,28 @@ public class DirectionalSpriteAnimation : MonoBehaviour
 
         UpdatePlaybackSpeed(animator, moving ? horizontalSpeed : 0f);
         int?[] states = moving ? movingStates : idleStates;
-        int? state = states[(int)facing] ?? states[(int)cardinalFacing];
+        Facing stateFacing = states[(int)facing].HasValue ? facing : cardinalFacing;
+        int? state = states[(int)stateFacing];
         if (!state.HasValue || activeState == state)
             return;
 
-        animator.Play(state.Value, 0, 0f);
+        float normalizedTime = 0f;
+        if (PreserveMovingPhase && moving && activeStateWasMoving && activeState.HasValue)
+        {
+            AnimatorStateInfo current = animator.GetCurrentAnimatorStateInfo(0);
+            if (current.fullPathHash == activeState.Value)
+                normalizedTime = Mathf.Repeat(current.normalizedTime, 1f);
+        }
+        animator.Play(state.Value, 0, normalizedTime);
         activeState = state;
+        activeStateWasMoving = moving;
+        OnDirectionalAnimationChanged(Suffixes[(int)stateFacing]);
     }
+
+    protected virtual void OnDirectionalAnimationChanged(string direction) { }
+
+    protected virtual Vector3 MovementVelocity(Vector3 displacement, float deltaTime) =>
+        deltaTime > 0f ? displacement / deltaTime : Vector3.zero;
 
     protected virtual void UpdatePlaybackSpeed(Animator target, float movementSpeed) { }
 
@@ -210,7 +227,7 @@ public class DirectionalSpriteAnimation : MonoBehaviour
         return null;
     }
 
-    protected void LateUpdate()
+    protected virtual void LateUpdate()
     {
         Camera camera = Camera.main;
         if (camera != null)
