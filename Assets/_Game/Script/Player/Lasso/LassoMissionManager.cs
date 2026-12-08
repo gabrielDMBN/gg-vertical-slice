@@ -181,7 +181,10 @@ public sealed class LassoMissionManager : MonoBehaviour
         int bonus = won ? scoringRules.TimeBonus(timeLeft) : 0;
         score += bonus;
         if (won)
+        {
+            WorldFlow.ReportTutorialVictory(gameObject.scene);
             mission.RecordScore(score);
+        }
         RefreshHud();
         hud.ShowResult(won, score, bonus, mission.BestScore);
     }

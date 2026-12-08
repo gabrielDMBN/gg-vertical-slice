@@ -7,4 +7,6 @@ public sealed class WorldFlowSettings : ScriptableObject
     public string tutorialScene;
     [Tooltip("Full scene path from the Build Profiles scene list.")]
     public string cityScene;
+    [Tooltip("Mission assets whose records are cleared when resetting the save.")]
+    public Mission[] missionsWithRecords = System.Array.Empty<Mission>();
 }

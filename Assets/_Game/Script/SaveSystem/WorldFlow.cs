@@ -4,6 +4,8 @@ using UnityEngine.SceneManagement;
 
 public static class WorldFlow
 {
+    internal enum TutorialStage { Intro, LassoTalk, LassoReady, FpsTalk, FpsReady, DuelTalk, DuelReady, CityReady }
+
     private const string SaveKey = "GuavaTown.Progress.v1";
 
     [Serializable]
@@ -11,6 +13,10 @@ public static class WorldFlow
     {
         public bool tutorialComplete;
         public string cityEntrance;
+        public TutorialStage tutorialStage;
+        public bool fpsBeforeDuel;
+        public bool duelWonInLegacyTutorial;
+        public bool heardTutorialFarewell;
     }
 
     private sealed class Attempt
@@ -18,6 +24,7 @@ public static class WorldFlow
         public string origin;
         public string entrance;
         public string destination;
+        public bool advancedTutorial;
     }
 
     private static WorldFlowSettings settings;
@@ -27,10 +34,15 @@ public static class WorldFlow
     private static bool completingTutorial;
     private static string arrivalScene;
     private static string arrivalEntrance;
+    private static int? tutorialReturnFromPoint;
 
+    internal static TutorialStage TutorialProgress =>
+        progress.tutorialComplete ? TutorialStage.CityReady : progress.tutorialStage;
+    internal static bool HasHeardTutorialFarewell => progress.heardTutorialFarewell || progress.tutorialComplete;
     public static bool IsLoading => loading;
     public static bool CanCompleteTutorial => settings != null && !loading
-        && SceneManager.GetActiveScene().path == settings.tutorialScene;
+        && IsTutorialScene(SceneManager.GetActiveScene()) && TutorialProgress == TutorialStage.CityReady
+        && HasHeardTutorialFarewell;
     public static bool CanReturnFromMinigame => attempt != null && !loading
         && SceneManager.GetActiveScene().path == attempt.destination;
 
@@ -40,11 +52,17 @@ public static class WorldFlow
         SceneManager.sceneLoaded -= OnSceneLoaded;
         settings = null;
         progress = new Progress();
-        attempt = null;
         loading = false;
+        ClearTravelState();
+    }
+
+    private static void ClearTravelState()
+    {
+        attempt = null;
         completingTutorial = false;
         arrivalScene = null;
         arrivalEntrance = null;
+        tutorialReturnFromPoint = null;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -54,10 +72,27 @@ public static class WorldFlow
         string json = PlayerPrefs.GetString(SaveKey);
         if (!string.IsNullOrEmpty(json))
         {
-            try { progress = JsonUtility.FromJson<Progress>(json) ?? new Progress(); }
+            try
+            {
+                progress = JsonUtility.FromJson<Progress>(json) ?? new Progress();
+                if (!progress.fpsBeforeDuel)
+                    MigrateTutorialOrder();
+            }
             catch (ArgumentException error) { Debug.LogWarning($"Could not read Guava Town progress: {error.Message}"); }
         }
         SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private static void MigrateTutorialOrder()
+    {
+        // Checkpoints 3–6 were saved with Duel before FPS.
+        int savedStage = (int)progress.tutorialStage;
+        if (savedStage is >= 3 and <= 6)
+        {
+            progress.duelWonInLegacyTutorial = savedStage >= 5;
+            progress.tutorialStage = savedStage == 6 ? TutorialStage.FpsReady : TutorialStage.FpsTalk;
+        }
+        Save();
     }
 
     public static bool CanLoad(string scene) =>
@@ -77,6 +112,33 @@ public static class WorldFlow
         }
         else if (!TryLoad(settings.tutorialScene))
             Debug.LogError("Could not load the configured tutorial scene.");
+    }
+
+    internal static bool TryResetSave()
+    {
+        if (settings == null || !TryLoad(settings.tutorialScene))
+            return false;
+
+        progress = new Progress();
+        ClearTravelState();
+        PlayerPrefs.DeleteKey(SaveKey);
+        foreach (Mission mission in settings.missionsWithRecords)
+        {
+            if (mission != null)
+                mission.ClearRecord();
+        }
+        PlayerPrefs.Save();
+        return true;
+    }
+
+    internal static void RecordTutorialFarewell()
+    {
+        if (!IsTutorialScene(SceneManager.GetActiveScene()) ||
+            TutorialProgress != TutorialStage.CityReady || HasHeardTutorialFarewell)
+            return;
+
+        progress.heardTutorialFarewell = true;
+        Save();
     }
 
     public static bool CompleteTutorial()
@@ -99,6 +161,9 @@ public static class WorldFlow
             Debug.LogWarning("The mission needs a unique Entrance ID and a Return Point outside its trigger.", entrance);
             return false;
         }
+
+        if (IsTutorialScene(origin) && !CanPlayTutorialMission(entrance.EntranceId))
+            return false;
 
         string destinationPath = null;
         for (int index = 0; index < SceneManager.sceneCountInBuildSettings; index++)
@@ -124,6 +189,58 @@ public static class WorldFlow
 
     public static bool TryRestartMinigame(string scenePath) => TryLoad(scenePath);
 
+    internal static bool IsTutorialScene(Scene scene) => settings != null && scene.path == settings.tutorialScene;
+
+    private static int MissionPoint(string entranceId) => entranceId switch
+    {
+        "tutorial-lasso" => 1,
+        "tutorial-shooting" => 2,
+        "tutorial-duel" => 3,
+        _ => 0
+    };
+
+    internal static bool CanPlayTutorialMission(string entranceId)
+    {
+        int point = MissionPoint(entranceId);
+        if (entranceId == "tutorial-duel" && progress.duelWonInLegacyTutorial)
+            return true;
+        return point > 0 && (int)TutorialProgress >= point * 2;
+    }
+
+    internal static void AdvanceTutorial(TutorialStage expected, TutorialStage next)
+    {
+        if (TutorialProgress != expected)
+            return;
+
+        progress.tutorialStage = next;
+        Save();
+    }
+
+    internal static void ReportTutorialVictory(Scene scene)
+    {
+        if (attempt == null || settings == null || attempt.origin != settings.tutorialScene ||
+            scene.path != attempt.destination)
+            return;
+
+        int point = MissionPoint(attempt.entrance);
+        TutorialStage expected = (TutorialStage)(point * 2);
+        if (point == 0 || TutorialProgress != expected)
+            return;
+
+        TutorialStage next = expected == TutorialStage.FpsReady && progress.duelWonInLegacyTutorial
+            ? TutorialStage.CityReady
+            : (TutorialStage)(point * 2 + 1);
+        AdvanceTutorial(expected, next);
+        attempt.advancedTutorial = true;
+    }
+
+    internal static int? ConsumeTutorialReturnPoint()
+    {
+        int? point = tutorialReturnFromPoint;
+        tutorialReturnFromPoint = null;
+        return point;
+    }
+
     public static bool TryReturnFromMinigame()
     {
         if (!CanReturnFromMinigame || !TryLoad(attempt.origin))
@@ -131,6 +248,10 @@ public static class WorldFlow
 
         arrivalScene = attempt.origin;
         arrivalEntrance = attempt.entrance;
+        if (settings != null && attempt.origin == settings.tutorialScene)
+        {
+            tutorialReturnFromPoint = attempt.advancedTutorial ? MissionPoint(attempt.entrance) : 0;
+        }
         attempt = null;
         return true;
     }
@@ -216,6 +337,7 @@ public static class WorldFlow
 
     private static void Save()
     {
+        progress.fpsBeforeDuel = true;
         PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(progress));
         PlayerPrefs.Save();
     }

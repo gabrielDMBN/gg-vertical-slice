@@ -63,6 +63,8 @@ public sealed class GameMenuController : MonoBehaviour
         view.QuitButton.onClick.AddListener(Quit);
         view.BackButton.onClick.AddListener(BackToMain);
         view.MissionReturnButton.onClick.AddListener(ReturnFromMinigame);
+        if (view.ResetSaveButton != null)
+            view.ResetSaveButton.onClick.AddListener(ResetSave);
         view.MusicVolume.SetValueWithoutNotify(GameMenuSettings.MusicVolume);
         view.EffectsVolume.SetValueWithoutNotify(GameMenuSettings.EffectsVolume);
         view.MouseSensitivity.SetValueWithoutNotify(GameMenuSettings.MouseSensitivity);
@@ -140,6 +142,12 @@ public sealed class GameMenuController : MonoBehaviour
     {
         if (paused)
             WorldFlow.TryReturnFromMinigame();
+    }
+
+    private void ResetSave()
+    {
+        if (paused)
+            WorldFlow.TryResetSave();
     }
 
     private void BackToMain() => view.ShowMain(WorldFlow.CanReturnFromMinigame, returningFromOptions: true);

@@ -280,7 +280,10 @@ public sealed class DuelMinigameManager : MonoBehaviour
     {
         phase = Phase.Finished;
         if (won)
+        {
+            WorldFlow.ReportTutorialVictory(gameObject.scene);
             mission.RecordScore(score);
+        }
         hud.ShowResult(won, score, mission.BestScore);
     }
 

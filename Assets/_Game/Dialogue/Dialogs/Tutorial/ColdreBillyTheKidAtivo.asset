@@ -10,10 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
-  m_Name: BotasCoyoteAtivo
-  m_EditorClassIdentifier:
-  text: 'Controle o personagem para explorar a cidade com o analógico esquerdo / WASD.'
+  m_Name: ColdreBillyTheKidAtivo
+  m_EditorClassIdentifier: 
+  text: "Quando aparecer a seta, repita a dire\xE7\xE3o com o direcional do controle
+    ou use W (cima), A (esquerda), S (baixo) e D (direita). Cada desvio esvazia a
+    muni\xE7\xE3o do inimigo. Quando aparecer o sinal de saque, atire com M1 ou RT/R2."
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 8
+  duration: 10
+  revealSpeed: 0
   mode: 1

@@ -10,10 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
-  m_Name: Abertura04
-  m_EditorClassIdentifier:
-  text: 'Vou guiar você e ensinar as coisas que precisa para liberar a cidade das garras desses bandidos e reconquistar a grandiosa reputação da {Morgan''s Frontier Co.}!'
+  m_Name: BotasCoyote
+  m_EditorClassIdentifier: 
+  text: "Vejo que est\xE1 exausto! Pegue esse par de botas da {Morgan's Frontier
+    Co.}, com as solas mais confort\xE1veis do oeste! Com ela, esse cansa\xE7o n\xE3o
+    tem vez. Experimente!"
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 14
+  duration: 8
+  revealSpeed: 0
   mode: 0

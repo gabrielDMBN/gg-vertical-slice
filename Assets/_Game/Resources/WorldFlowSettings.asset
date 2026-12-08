@@ -14,3 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   tutorialScene: Assets/_Game/Scenes/NpcTest.unity
   cityScene: Assets/_Game/Scenes/MapTest2.unity
+  missionsWithRecords:
+  - {fileID: 11400000, guid: 6141f6464a2c453188b1a232f6ee9870, type: 2}
+  - {fileID: 11400000, guid: ae362608a6295281b6032da56697d9bb, type: 2}
+  - {fileID: 11400000, guid: 2b45e7330582496c973dd8659d0fc069, type: 2}
+  - {fileID: 11400000, guid: 65ba1e6fd02b404fa09110c6e1100008, type: 2}

@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
-  m_Name: Abertura03
-  m_EditorClassIdentifier:
-  text: 'Como deve saber, o bonde do {Chefao} dominou a cidade e colocou todos os moradores para fora! Nem mesmo o xerife conseguiu lidar com eles.'
+  m_Name: Flee1
+  m_EditorClassIdentifier: 
+  text: "Ei, me d\xEA um pouco de espa\xE7o!"
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 10
-  mode: 0
+  duration: 2.5
+  revealSpeed: 0
+  mode: 1

@@ -10,10 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
-  m_Name: BotasCoyote
-  m_EditorClassIdentifier:
-  text: 'Vejo que está exausto! Pegue esse par de botas da {marca}, com as solas mais confortáveis do oeste! Com ela, esse cansaço não tem vez. Experimente!'
+  m_Name: Abertura03
+  m_EditorClassIdentifier: 
+  text: Como deve saber, o bonde dos {Gamberros} dominou a cidade e colocou todos
+    os moradores para fora! Nem mesmo o xerife conseguiu lidar com eles.
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 10
+  duration: 8
+  revealSpeed: 0
   mode: 0

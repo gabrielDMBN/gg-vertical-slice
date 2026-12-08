@@ -12,6 +12,7 @@ public sealed class GameMenuView : MonoBehaviour
     [SerializeField] private Button quitButton;
     [SerializeField] private Button backButton;
     [SerializeField] private Button missionReturnButton;
+    [SerializeField] private Button resetSaveButton;
     [SerializeField] private Slider musicVolume;
     [SerializeField] private Slider effectsVolume;
     [SerializeField] private Slider mouseSensitivity;
@@ -22,6 +23,7 @@ public sealed class GameMenuView : MonoBehaviour
     public Button QuitButton => quitButton;
     public Button BackButton => backButton;
     public Button MissionReturnButton => missionReturnButton;
+    public Button ResetSaveButton => resetSaveButton;
     public Slider MusicVolume => musicVolume;
     public Slider EffectsVolume => effectsVolume;
     public Slider MouseSensitivity => mouseSensitivity;

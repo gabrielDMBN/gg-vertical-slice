@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
-  m_Name: Abertura01
-  m_EditorClassIdentifier:
-  text: 'Bem vindo a cidade {Guava Town}, fundada pela honrada {Morgan''s Frontier Co.}, que deu a cor e a vida para a cidade.'
+  m_Name: Flee2
+  m_EditorClassIdentifier: 
+  text: "Calma a\xED! Est\xE1 muito perto, parceiro."
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 8
-  mode: 0
+  duration: 2.5
+  revealSpeed: 0
+  mode: 1

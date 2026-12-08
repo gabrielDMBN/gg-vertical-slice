@@ -115,6 +115,7 @@ public sealed class FPSMissionSpawner : MonoBehaviour
         player.StopRound();
         if (!defeat)
         {
+            WorldFlow.ReportTutorialVictory(gameObject.scene);
             ammoBonus = activeRules.AmmoBonus(player.AmmoRemaining);
             score += ammoBonus;
             if (mission != null)

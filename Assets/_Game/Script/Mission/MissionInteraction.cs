@@ -21,8 +21,20 @@ public sealed class MissionInteraction : InteractionProximity
             body, point.position, point.rotation, out _, out _);
     }
 
-    public override bool CanInteract => mission != null && hud != null
+    public override bool CanInteract => CanPlay && mission != null && hud != null
         && hud.isActiveAndEnabled && !hud.BlocksWorldInteraction;
+
+    private bool CanPlay => !WorldFlow.IsTutorialScene(gameObject.scene) ||
+        WorldFlow.CanPlayTutorialMission(entranceId);
+
+    internal void RefreshTutorialOutline()
+    {
+        Outline outline = transform.parent != null ? transform.parent.GetComponentInChildren<Outline>() : null;
+        if (outline != null)
+            outline.enabled = CanPlay;
+        if (!CanPlay)
+            SetSelected(false);
+    }
 
     public override void SetSelected(bool selected)
     {
@@ -30,5 +42,9 @@ public sealed class MissionInteraction : InteractionProximity
             indicator.SetActive(selected);
     }
 
-    public override void Interact(PlayerMovement player) => hud.TryOpen(mission, player, this);
+    public override void Interact(PlayerMovement player)
+    {
+        if (CanInteract)
+            hud.TryOpen(mission, player, this);
+    }
 }

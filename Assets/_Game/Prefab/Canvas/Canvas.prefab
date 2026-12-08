@@ -853,14 +853,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &651420000000001014 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 651420000000001004, guid: 89dd2bea8c4fa8c4c831346d5c8d4e7c, type: 3}
-  m_PrefabInstance: {fileID: 582489766033525541}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cbd7ba4f2b55acb80bd542443a3b59e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DuelHudView

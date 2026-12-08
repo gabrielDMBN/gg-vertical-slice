@@ -18,17 +18,37 @@ public class PlayerMovement : MonoBehaviour
     private bool dialogueMovementBlocked;
     private bool missionMovementBlocked;
     private bool lassoThrowMovementBlocked;
+    private bool tutorialMovementBlocked;
+    private Vector3? tutorialDestination;
     public bool IsHurt => hurt;
     public float MaxMoveSpeed => hurt ? Mathf.Min(moveSpeed, hurtMoveSpeed) : moveSpeed;
     public bool HasMovementInput { get; private set; }
     public bool IsInspectingItem { get; private set; }
     public bool IsInteractionBlockingMovement => dialogueMovementBlocked || missionMovementBlocked || IsInspectingItem;
+    internal bool IsTutorialWalking => tutorialDestination.HasValue;
 
-    internal void Teleport(Transform point)
+    internal void SetTutorialHurt(bool value) => hurt = value;
+
+    internal void SetTutorialMovementBlocked(bool blocked)
+    {
+        tutorialMovementBlocked = blocked;
+        tutorialDestination = null;
+        ResetHorizontalMovementIfBlocked(true);
+    }
+
+    internal void WalkForTutorial(Transform destination)
+    {
+        SetTutorialMovementBlocked(true);
+        tutorialDestination = destination.position;
+    }
+
+    internal void Teleport(Transform point) => Teleport(point.position, point.rotation);
+
+    internal void Teleport(Vector3 position, Quaternion rotation)
     {
         bool wasEnabled = controller.enabled;
         controller.enabled = false;
-        transform.SetPositionAndRotation(point.position, point.rotation);
+        transform.SetPositionAndRotation(position, rotation);
         currentSpeed = 0f;
         verticalSpeed = 0f;
         moveDirection = Vector3.zero;
@@ -93,7 +113,7 @@ public class PlayerMovement : MonoBehaviour
         if (deltaTime <= 0f || GameMenuController.BlocksGameplay)
             return;
 
-        Vector2 input = IsInteractionBlockingMovement || lassoThrowMovementBlocked
+        Vector2 input = IsInteractionBlockingMovement || lassoThrowMovementBlocked || tutorialMovementBlocked
             ? Vector2.zero : Vector2.ClampMagnitude(moveAction.ReadValue<Vector2>(), 1f);
         HasMovementInput = input.sqrMagnitude > 0f;
         if (HasMovementInput)
@@ -113,6 +133,24 @@ public class PlayerMovement : MonoBehaviour
             moveDirection = (right * input.x + forward * input.y).normalized;
         }
 
+        float distanceToDestination = float.PositiveInfinity;
+        if (tutorialDestination is Vector3 destination)
+        {
+            Vector3 offset = Vector3.ProjectOnPlane(destination - transform.position, Vector3.up);
+            distanceToDestination = offset.magnitude;
+            if (distanceToDestination <= 0.05f)
+            {
+                tutorialDestination = null;
+                currentSpeed = 0f;
+            }
+            else
+            {
+                moveDirection = offset / distanceToDestination;
+                input = Vector2.up;
+                HasMovementInput = true;
+            }
+        }
+
         float targetSpeed = MaxMoveSpeed * input.magnitude;
         float rampTime = targetSpeed > currentSpeed ? accelerationTime : decelerationTime;
         float speedChangeRate = moveSpeed / rampTime;
@@ -124,7 +162,8 @@ public class PlayerMovement : MonoBehaviour
         currentSpeed = nextSpeed;
 
         verticalSpeed = controller.isGrounded ? -2f : verticalSpeed + Physics.gravity.y * deltaTime;
-        Vector3 displacement = moveDirection * distance + Vector3.up * (verticalSpeed * deltaTime);
+        Vector3 displacement = moveDirection * Mathf.Min(distance, distanceToDestination) +
+            Vector3.up * (verticalSpeed * deltaTime);
         controller.Move(displacement);
     }
 }

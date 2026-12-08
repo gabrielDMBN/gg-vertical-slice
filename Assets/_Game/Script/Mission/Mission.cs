@@ -28,6 +28,8 @@ public sealed class Mission : ScriptableObject
     public bool HasRecord => PlayerPrefs.HasKey(RecordKey);
     private string RecordKey => $"Mission.BestScore.{(string.IsNullOrWhiteSpace(recordId) ? $"{sceneName}/{name}" : recordId)}";
 
+    internal void ClearRecord() => PlayerPrefs.DeleteKey(RecordKey);
+
     public void RecordScore(int score)
     {
         if (score <= BestScore)
