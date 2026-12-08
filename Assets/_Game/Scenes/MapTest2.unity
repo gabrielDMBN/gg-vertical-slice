@@ -22719,17 +22719,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4274554277770894, guid: 6ced95f04487bec4e81f51a934884b80, type: 3}
   m_PrefabInstance: {fileID: 583880330}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &584903064 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 651420000000001014, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
-  m_PrefabInstance: {fileID: 1036410385}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cbd7ba4f2b55acb80bd542443a3b59e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DuelHudView
 --- !u!1001 &584985741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41562,6 +41551,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2104869417}
     m_Modifications:
+    - target: {fileID: 2062536973938235117, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1633043263}
     - target: {fileID: 6214160990464611303, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -67189,7 +67182,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DuelMinigameManager
   player: {fileID: 1075035683}
   enemy: {fileID: 1826597456}
-  hud: {fileID: 584903064}
+  hud: {fileID: 0}
   mission: {fileID: 11400000, guid: ae362608a6295281b6032da56697d9bb, type: 2}
   scoringRules: {fileID: 11400000, guid: ca820fb460935b229e5559059526e914, type: 2}
   cameraZoom: {fileID: 845259745}
@@ -67503,7 +67496,7 @@ MonoBehaviour:
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
   m_RenderPostProcessing: 1
-  m_Antialiasing: 3
+  m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
   m_Dithering: 0

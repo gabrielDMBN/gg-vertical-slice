@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab9359f76a4346469a38302dce132871, type: 3}
   m_Name: WorldFlowSettings
   m_EditorClassIdentifier:
+  mainMenuScene: Assets/_Game/Scenes/Menu.unity
   tutorialScene: Assets/_Game/Scenes/NpcTest.unity
   cityScene: Assets/_Game/Scenes/MapTest2.unity
   missionsWithRecords:

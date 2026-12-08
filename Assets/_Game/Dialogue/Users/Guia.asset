@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Guia
   m_EditorClassIdentifier: 
   displayName: Feno Falante
-  portrait: {fileID: 1272950683, guid: 028096a52d7e1884986cadce23f58818, type: 3}
+  portrait: {fileID: -1995792119, guid: da00fc3c8c4c3094eba6461f07341b8a, type: 3}

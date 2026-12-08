@@ -49,6 +49,7 @@ public sealed class GameMenuView : MonoBehaviour
     {
         mainPage.SetActive(false);
         optionsPage.SetActive(true);
+        panel.SetActive(true);
         musicVolume.Select();
     }
 

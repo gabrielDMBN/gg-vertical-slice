@@ -44,7 +44,6 @@ public sealed class TutorialSequence : MonoBehaviour
     private void Start()
     {
         guide.FleeStarted += OnGuideFled;
-        RefreshMissions();
         if (WorldFlow.TutorialProgress == Stage.Intro)
         {
             tutorialCamera.Follow = null;
@@ -189,7 +188,7 @@ public sealed class TutorialSequence : MonoBehaviour
     private void RefreshMissions()
     {
         foreach (MissionInteraction mission in missions)
-            mission.RefreshTutorialOutline();
+            mission.RefreshOutline();
     }
 
     private void OnGuideFled()

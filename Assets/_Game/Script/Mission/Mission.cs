@@ -32,10 +32,11 @@ public sealed class Mission : ScriptableObject
 
     public void RecordScore(int score)
     {
-        if (score <= BestScore)
+        int best = BestScore;
+        if (HasRecord && score <= best)
             return;
 
-        PlayerPrefs.SetInt(RecordKey, score);
+        PlayerPrefs.SetInt(RecordKey, Mathf.Max(score, best));
         PlayerPrefs.Save();
     }
     public string MissionType => missionType;

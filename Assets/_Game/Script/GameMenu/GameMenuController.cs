@@ -22,12 +22,24 @@ public sealed class GameMenuController : MonoBehaviour
     private bool previousCursorVisible;
     private GameObject previousSelection;
     private PlayerFPSController previousFpsPlayer;
+    private CanvasMenuController mainMenuOptionsOwner;
     private bool paused;
     private int lastCommandFrame = -1;
 
     public static bool IsPaused => instance != null && instance.paused;
     public static bool BlocksGameplay => IsPaused || lastResumeFrame == Time.frameCount;
     public static AudioMixerGroup EffectsGroup => instance != null ? instance.effectsGroup : null;
+
+    internal static bool TryOpenMainMenuOptions(CanvasMenuController owner)
+    {
+        if (instance == null || instance.paused || instance.mainMenuOptionsOwner != null
+            || !WorldFlow.IsMainMenu || WorldFlow.IsLoading)
+            return false;
+
+        instance.mainMenuOptionsOwner = owner;
+        instance.view.ShowOptions();
+        return true;
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
@@ -60,8 +72,8 @@ public sealed class GameMenuController : MonoBehaviour
         view.Hide();
         view.ResumeButton.onClick.AddListener(Resume);
         view.OptionsButton.onClick.AddListener(view.ShowOptions);
-        view.QuitButton.onClick.AddListener(Quit);
-        view.BackButton.onClick.AddListener(BackToMain);
+        view.QuitButton.onClick.AddListener(ReturnToMainMenu);
+        view.BackButton.onClick.AddListener(BackFromOptions);
         view.MissionReturnButton.onClick.AddListener(ReturnFromMinigame);
         if (view.ResetSaveButton != null)
             view.ResetSaveButton.onClick.AddListener(ResetSave);
@@ -102,10 +114,17 @@ public sealed class GameMenuController : MonoBehaviour
             return;
 
         lastCommandFrame = Time.frameCount;
+        if (WorldFlow.IsMainMenu)
+        {
+            if (mainMenuOptionsOwner != null)
+                BackFromOptions();
+            return;
+        }
+
         if (!paused)
             Open();
         else if (view.ShowingOptions)
-            BackToMain();
+            BackFromOptions();
         else
             Resume();
     }
@@ -114,7 +133,7 @@ public sealed class GameMenuController : MonoBehaviour
     {
         // Esc belongs to the global action even if the UI Cancel binding also matches it.
         bool isEscape = context.control.device is Keyboard keyboard && context.control == keyboard.escapeKey;
-        if (paused && !isEscape)
+        if ((paused || mainMenuOptionsOwner != null) && !isEscape)
             OnPausePressed(context);
     }
 
@@ -146,11 +165,35 @@ public sealed class GameMenuController : MonoBehaviour
 
     private void ResetSave()
     {
-        if (paused)
-            WorldFlow.TryResetSave();
+        if (!paused && mainMenuOptionsOwner == null)
+            return;
+
+        if (WorldFlow.TryResetSave() && mainMenuOptionsOwner != null)
+            BackFromOptions();
     }
 
-    private void BackToMain() => view.ShowMain(WorldFlow.CanReturnFromMinigame, returningFromOptions: true);
+    private void BackFromOptions()
+    {
+        if (WorldFlow.IsLoading)
+            return;
+
+        if (paused)
+            view.ShowMain(WorldFlow.CanReturnFromMinigame, returningFromOptions: true);
+        else if (mainMenuOptionsOwner != null)
+        {
+            var owner = mainMenuOptionsOwner;
+            ClearMainMenuOptions();
+            owner.ReturnFromOptions();
+        }
+    }
+
+    private void ClearMainMenuOptions()
+    {
+        mainMenuOptionsOwner = null;
+        view.Hide();
+        PlayerPrefs.Save();
+    }
+
     private void Resume()
     {
         if (!WorldFlow.IsLoading)
@@ -191,6 +234,9 @@ public sealed class GameMenuController : MonoBehaviour
 
     private void OnSceneChanged(Scene previous, Scene next)
     {
+        if (WorldFlow.IsMainMenuScene(previous))
+            ClearMainMenuOptions();
+
         if (!paused)
             return;
 
@@ -219,17 +265,10 @@ public sealed class GameMenuController : MonoBehaviour
             Debug.LogError($"Could not set audio mixer parameter {parameter}.", this);
     }
 
-    private void Quit()
+    private void ReturnToMainMenu()
     {
-        if (WorldFlow.IsLoading)
-            return;
-
-        Resume();
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        if (paused && !WorldFlow.TryReturnToMainMenu() && !WorldFlow.IsLoading)
+            Debug.LogError("Could not load the configured main menu scene.", this);
     }
 
     private void OnDestroy()
@@ -238,6 +277,8 @@ public sealed class GameMenuController : MonoBehaviour
             return;
 
         Close(restoreSceneState: true);
+        if (mainMenuOptionsOwner != null)
+            ClearMainMenuOptions();
         if (pauseAction != null)
             pauseAction.performed -= OnPausePressed;
         if (cancelAction != null)

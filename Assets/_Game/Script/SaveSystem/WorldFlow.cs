@@ -31,6 +31,7 @@ public static class WorldFlow
     private static Progress progress;
     private static Attempt attempt;
     private static bool loading;
+    private static bool hasSavedProgress;
     private static bool completingTutorial;
     private static string arrivalScene;
     private static string arrivalEntrance;
@@ -40,6 +41,9 @@ public static class WorldFlow
         progress.tutorialComplete ? TutorialStage.CityReady : progress.tutorialStage;
     internal static bool HasHeardTutorialFarewell => progress.heardTutorialFarewell || progress.tutorialComplete;
     public static bool IsLoading => loading;
+    internal static bool HasSavedProgress => hasSavedProgress;
+    internal static bool IsMainMenu => IsMainMenuScene(SceneManager.GetActiveScene());
+    internal static bool IsMainMenuScene(Scene scene) => settings != null && scene.path == settings.mainMenuScene;
     public static bool CanCompleteTutorial => settings != null && !loading
         && IsTutorialScene(SceneManager.GetActiveScene()) && TutorialProgress == TutorialStage.CityReady
         && HasHeardTutorialFarewell;
@@ -53,6 +57,7 @@ public static class WorldFlow
         settings = null;
         progress = new Progress();
         loading = false;
+        hasSavedProgress = false;
         ClearTravelState();
     }
 
@@ -74,9 +79,14 @@ public static class WorldFlow
         {
             try
             {
-                progress = JsonUtility.FromJson<Progress>(json) ?? new Progress();
-                if (!progress.fpsBeforeDuel)
-                    MigrateTutorialOrder();
+                var savedProgress = JsonUtility.FromJson<Progress>(json);
+                if (savedProgress != null)
+                {
+                    progress = savedProgress;
+                    hasSavedProgress = true;
+                    if (!progress.fpsBeforeDuel)
+                        MigrateTutorialOrder();
+                }
             }
             catch (ArgumentException error) { Debug.LogWarning($"Could not read Guava Town progress: {error.Message}"); }
         }
@@ -98,28 +108,45 @@ public static class WorldFlow
     public static bool CanLoad(string scene) =>
         !string.IsNullOrWhiteSpace(scene) && Application.CanStreamedLevelBeLoaded(scene);
 
-    internal static void LoadSavedWorld()
+    internal static bool LoadSavedWorld()
     {
+        if (loading)
+            return false;
+
         if (settings == null)
         {
             Debug.LogError("WorldFlowSettings is missing from Resources.");
-            return;
+            return false;
         }
         if (progress.tutorialComplete && TryLoad(settings.cityScene))
         {
             arrivalScene = settings.cityScene;
             arrivalEntrance = progress.cityEntrance;
+            return true;
         }
-        else if (!TryLoad(settings.tutorialScene))
-            Debug.LogError("Could not load the configured tutorial scene.");
+        if (TryLoad(settings.tutorialScene))
+            return true;
+
+        Debug.LogError("Could not load the configured tutorial scene.");
+        return false;
+    }
+
+    internal static bool TryReturnToMainMenu()
+    {
+        if (settings == null || IsMainMenu || !TryLoad(settings.mainMenuScene))
+            return false;
+
+        ClearTravelState();
+        return true;
     }
 
     internal static bool TryResetSave()
     {
-        if (settings == null || !TryLoad(settings.tutorialScene))
+        if (settings == null || loading || (!IsMainMenu && !TryLoad(settings.tutorialScene)))
             return false;
 
         progress = new Progress();
+        hasSavedProgress = false;
         ClearTravelState();
         PlayerPrefs.DeleteKey(SaveKey);
         foreach (Mission mission in settings.missionsWithRecords)
@@ -340,5 +367,6 @@ public static class WorldFlow
         progress.fpsBeforeDuel = true;
         PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(progress));
         PlayerPrefs.Save();
+        hasSavedProgress = true;
     }
 }

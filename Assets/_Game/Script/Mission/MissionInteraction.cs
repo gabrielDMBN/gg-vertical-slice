@@ -8,7 +8,18 @@ public sealed class MissionInteraction : InteractionProximity
     [SerializeField] private string entranceId;
     [SerializeField] private Transform returnPoint;
 
+    private Outline outline;
+
     public string EntranceId => entranceId;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        if (transform.parent != null)
+            outline = transform.parent.GetComponentInChildren<Outline>(includeInactive: true);
+    }
+
+    private void Start() => RefreshOutline();
 
     internal bool TryGetReturnPoint(PlayerMovement player, out Transform point)
     {
@@ -27,12 +38,15 @@ public sealed class MissionInteraction : InteractionProximity
     private bool CanPlay => !WorldFlow.IsTutorialScene(gameObject.scene) ||
         WorldFlow.CanPlayTutorialMission(entranceId);
 
-    internal void RefreshTutorialOutline()
+    internal void RefreshOutline()
     {
-        Outline outline = transform.parent != null ? transform.parent.GetComponentInChildren<Outline>() : null;
+        bool available = CanPlay;
         if (outline != null)
-            outline.enabled = CanPlay;
-        if (!CanPlay)
+        {
+            outline.OutlineColor = mission != null && mission.HasRecord ? Color.green : Color.yellow;
+            outline.enabled = available;
+        }
+        if (!available)
             SetSelected(false);
     }
 
