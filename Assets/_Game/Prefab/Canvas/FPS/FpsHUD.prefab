@@ -964,6 +964,7 @@ MonoBehaviour:
   finalScore: {fileID: 4750561336796036961}
   record: {fileID: 6195736343246520911}
   ammoBonus: {fileID: 5195175718956227229}
+  playing: {fileID: 5825903089455663701}
   crosshair: {fileID: 2164725249999525170}
   victory: {fileID: 7331213393020581732}
   defeat: {fileID: 3372001836448300509}

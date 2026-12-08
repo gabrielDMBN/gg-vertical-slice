@@ -34,6 +34,5 @@ public sealed class DuelHudView : MonoBehaviour
         playing.SetActive(!won);
         victory.SetActive(won);
         defeat.SetActive(!won);
-        MissionResultReturn.Show(transform);
     }
 }

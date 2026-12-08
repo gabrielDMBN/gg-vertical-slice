@@ -9,6 +9,7 @@ public sealed class FPSHudView : MonoBehaviour
     [SerializeField] private TMP_Text finalScore;
     [SerializeField] private TMP_Text record;
     [SerializeField] private TMP_Text ammoBonus;
+    [SerializeField] private GameObject playing;
     [SerializeField] private GameObject crosshair;
     [SerializeField] private GameObject victory;
     [SerializeField] private GameObject defeat;
@@ -16,6 +17,7 @@ public sealed class FPSHudView : MonoBehaviour
     public void ShowPlaying()
     {
         gameObject.SetActive(true);
+        playing.SetActive(true);
         crosshair.SetActive(true);
         victory.SetActive(false);
         defeat.SetActive(false);
@@ -33,9 +35,9 @@ public sealed class FPSHudView : MonoBehaviour
         finalScore.text = points.ToString();
         record.text = bestScore.ToString();
         ammoBonus.text = bonus.ToString();
+        playing.SetActive(false);
         crosshair.SetActive(false);
         victory.SetActive(!lost);
         defeat.SetActive(lost);
-        MissionResultReturn.Show(transform);
     }
 }

@@ -4,16 +4,11 @@ using UnityEngine;
 public sealed class TutorialExit : InteractionProximity
 {
     [SerializeField] private TextMeshPro label;
-
-    protected override void Awake()
-    {
-        base.Awake();
-        
-    }
+    [SerializeField] private GameObject indicator;
 
     private void LateUpdate()
     {
-        if (Camera.main is Camera camera)
+        if (label != null && Camera.main is Camera camera)
             label.transform.rotation = camera.transform.rotation;
     }
 
@@ -21,8 +16,8 @@ public sealed class TutorialExit : InteractionProximity
 
     public override void SetSelected(bool selected)
     {
-        if (label != null)
-            label.color = selected ? new Color(1f, 0.85f, 0.3f) : Color.white;
+        if (indicator != null)
+            indicator.SetActive(selected);
     }
 
     public override void Interact(PlayerMovement player) => WorldFlow.CompleteTutorial();
