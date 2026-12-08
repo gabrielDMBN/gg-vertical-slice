@@ -421,6 +421,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: Indicator
       objectReference: {fileID: 0}
+    - target: {fileID: 1725097572544448400, guid: 3a4b04fc18a35924488247ae815c98f0, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1725097572544448400, guid: 3a4b04fc18a35924488247ae815c98f0, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1725097572544448400, guid: 3a4b04fc18a35924488247ae815c98f0, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2743541540411384729, guid: 3a4b04fc18a35924488247ae815c98f0, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2743541540411384729, guid: 3a4b04fc18a35924488247ae815c98f0, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2743541540411384729, guid: 3a4b04fc18a35924488247ae815c98f0, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7771281277349995019, guid: 3a4b04fc18a35924488247ae815c98f0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

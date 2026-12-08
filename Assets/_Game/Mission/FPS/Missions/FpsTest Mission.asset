@@ -14,10 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   missionName: Revolver Bullseye
   image: {fileID: 0}
-  description: Acerte os bandidos e proteja os refens.
+  description: "Mire com o anal\xF3gico direito/mouse e dispare com o R2/M1. Os alvos
+    s\xE3o os bandidos, \xE9 claro. Evite os civis e elimine todos os bandidos com
+    as muni\xE7\xF5es dispon\xEDveis. Voc\xEA tem muni\xE7\xF5es contadas, ent\xE3o
+    cuidado!"
   difficulty: 1
   bestScore: 0
   recordId: tutorial-shooting
-  missionType: FPS
+  missionType: Tiro ao alvo
   typeIcon: {fileID: 0}
   sceneName: FpsTest
