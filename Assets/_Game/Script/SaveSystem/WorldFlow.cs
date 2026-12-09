@@ -30,7 +30,6 @@ public static class WorldFlow
     private static WorldFlowSettings settings;
     private static Progress progress;
     private static Attempt attempt;
-    private static bool loading;
     private static bool hasSavedProgress;
     private static bool completingTutorial;
     private static string arrivalScene;
@@ -40,14 +39,14 @@ public static class WorldFlow
     internal static TutorialStage TutorialProgress =>
         progress.tutorialComplete ? TutorialStage.CityReady : progress.tutorialStage;
     internal static bool HasHeardTutorialFarewell => progress.heardTutorialFarewell || progress.tutorialComplete;
-    public static bool IsLoading => loading;
+    public static bool IsLoading => SceneTransition.IsBusy;
     internal static bool HasSavedProgress => hasSavedProgress;
     internal static bool IsMainMenu => IsMainMenuScene(SceneManager.GetActiveScene());
     internal static bool IsMainMenuScene(Scene scene) => settings != null && scene.path == settings.mainMenuScene;
-    public static bool CanCompleteTutorial => settings != null && !loading
+    public static bool CanCompleteTutorial => settings != null && !IsLoading
         && IsTutorialScene(SceneManager.GetActiveScene()) && TutorialProgress == TutorialStage.CityReady
         && HasHeardTutorialFarewell;
-    public static bool CanReturnFromMinigame => attempt != null && !loading
+    public static bool CanReturnFromMinigame => attempt != null && !IsLoading
         && SceneManager.GetActiveScene().path == attempt.destination;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -56,7 +55,6 @@ public static class WorldFlow
         SceneManager.sceneLoaded -= OnSceneLoaded;
         settings = null;
         progress = new Progress();
-        loading = false;
         hasSavedProgress = false;
         ClearTravelState();
     }
@@ -108,9 +106,9 @@ public static class WorldFlow
     public static bool CanLoad(string scene) =>
         !string.IsNullOrWhiteSpace(scene) && Application.CanStreamedLevelBeLoaded(scene);
 
-    internal static bool LoadSavedWorld()
+    internal static bool LoadSavedWorld(Action onLoadStarted = null)
     {
-        if (loading)
+        if (IsLoading)
             return false;
 
         if (settings == null)
@@ -118,13 +116,14 @@ public static class WorldFlow
             Debug.LogError("WorldFlowSettings is missing from Resources.");
             return false;
         }
-        if (progress.tutorialComplete && TryLoad(settings.cityScene))
+        if (progress.tutorialComplete && TryLoad(settings.cityScene, () =>
         {
             arrivalScene = settings.cityScene;
             arrivalEntrance = progress.cityEntrance;
+            onLoadStarted?.Invoke();
+        }))
             return true;
-        }
-        if (TryLoad(settings.tutorialScene))
+        if (TryLoad(settings.tutorialScene, onLoadStarted))
             return true;
 
         Debug.LogError("Could not load the configured tutorial scene.");
@@ -133,18 +132,23 @@ public static class WorldFlow
 
     internal static bool TryReturnToMainMenu()
     {
-        if (settings == null || IsMainMenu || !TryLoad(settings.mainMenuScene))
-            return false;
-
-        ClearTravelState();
-        return true;
+        return settings != null && !IsMainMenu && TryLoad(settings.mainMenuScene, ClearTravelState);
     }
 
     internal static bool TryResetSave()
     {
-        if (settings == null || loading || (!IsMainMenu && !TryLoad(settings.tutorialScene)))
+        if (settings == null || IsLoading)
             return false;
 
+        if (!IsMainMenu)
+            return TryLoad(settings.tutorialScene, ClearSave);
+
+        ClearSave();
+        return true;
+    }
+
+    private static void ClearSave()
+    {
         progress = new Progress();
         hasSavedProgress = false;
         ClearTravelState();
@@ -155,7 +159,6 @@ public static class WorldFlow
                 mission.ClearRecord();
         }
         PlayerPrefs.Save();
-        return true;
     }
 
     internal static void RecordTutorialFarewell()
@@ -170,15 +173,15 @@ public static class WorldFlow
 
     public static bool CompleteTutorial()
     {
-        if (!CanCompleteTutorial || !TryLoad(settings.cityScene))
-            return false;
-
-        completingTutorial = !progress.tutorialComplete;
-        arrivalScene = settings.cityScene;
-        return true;
+        return CanCompleteTutorial && TryLoad(settings.cityScene, () =>
+        {
+            completingTutorial = !progress.tutorialComplete;
+            arrivalScene = settings.cityScene;
+        });
     }
 
-    public static bool TryStartMission(string destination, MissionInteraction entrance, PlayerMovement player)
+    public static bool TryStartMission(string destination, MissionInteraction entrance, PlayerMovement player,
+        Action onLoadStarted = null)
     {
         Scene origin = SceneManager.GetActiveScene();
         if (attempt != null || entrance == null || entrance.gameObject.scene != origin
@@ -202,19 +205,24 @@ public static class WorldFlow
                 break;
             }
         }
-        if (destinationPath == origin.path || !TryLoad(destinationPath))
+        if (destinationPath == origin.path)
             return false;
 
-        attempt = new Attempt { origin = origin.path, entrance = entrance.EntranceId, destination = destinationPath };
-        if (settings != null && progress.tutorialComplete && origin.path == settings.cityScene)
+        string entranceId = entrance.EntranceId;
+        return TryLoad(destinationPath, () =>
         {
-            progress.cityEntrance = attempt.entrance;
-            Save();
-        }
-        return true;
+            attempt = new Attempt { origin = origin.path, entrance = entranceId, destination = destinationPath };
+            if (settings != null && progress.tutorialComplete && origin.path == settings.cityScene)
+            {
+                progress.cityEntrance = entranceId;
+                Save();
+            }
+            onLoadStarted?.Invoke();
+        });
     }
 
-    public static bool TryRestartMinigame(string scenePath) => TryLoad(scenePath);
+    public static bool TryRestartMinigame(string scenePath, Action onLoadStarted = null) =>
+        TryLoad(scenePath, onLoadStarted);
 
     internal static bool IsTutorialScene(Scene scene) => settings != null && scene.path == settings.tutorialScene;
 
@@ -268,45 +276,30 @@ public static class WorldFlow
         return point;
     }
 
-    public static bool TryReturnFromMinigame()
+    public static bool TryReturnFromMinigame(Action onLoadStarted = null)
     {
-        if (!CanReturnFromMinigame || !TryLoad(attempt.origin))
+        if (!CanReturnFromMinigame)
             return false;
 
-        arrivalScene = attempt.origin;
-        arrivalEntrance = attempt.entrance;
-        if (settings != null && attempt.origin == settings.tutorialScene)
+        return TryLoad(attempt.origin, () =>
         {
-            tutorialReturnFromPoint = attempt.advancedTutorial ? MissionPoint(attempt.entrance) : 0;
-        }
-        attempt = null;
-        return true;
+            arrivalScene = attempt.origin;
+            arrivalEntrance = attempt.entrance;
+            if (settings != null && attempt.origin == settings.tutorialScene)
+                tutorialReturnFromPoint = attempt.advancedTutorial ? MissionPoint(attempt.entrance) : 0;
+            attempt = null;
+            onLoadStarted?.Invoke();
+        });
     }
 
-    private static bool TryLoad(string scene)
-    {
-        if (loading || !CanLoad(scene))
-            return false;
-        loading = true;
-        try
-        {
-            if (SceneManager.LoadSceneAsync(scene) != null)
-                return true;
-        }
-        catch (Exception error)
-        {
-            Debug.LogException(error);
-        }
-        loading = false;
-        return false;
-    }
+    private static bool TryLoad(string scene, Action onLoadStarted = null) =>
+        SceneTransition.TryLoad(scene, onLoadStarted);
 
     private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (mode != LoadSceneMode.Single)
             return;
 
-        loading = false;
         if (scene.path != arrivalScene)
             return;
 

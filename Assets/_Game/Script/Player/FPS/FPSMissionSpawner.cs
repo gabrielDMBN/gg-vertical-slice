@@ -90,17 +90,18 @@ public sealed class FPSMissionSpawner : MonoBehaviour
         if (GameMenuController.BlocksGameplay || WorldFlow.IsLoading)
             return;
 
-        if (!restarting && Application.isFocused && restartAction?.WasPressedThisFrame() == true)
-        {
-            if (WorldFlow.TryRestartMinigame(gameObject.scene.path))
-            {
-                restarting = true;
-                player.StopRound();
-            }
-        }
+        if (!restarting && Application.isFocused && restartAction?.WasPressedThisFrame() == true
+            && WorldFlow.TryRestartMinigame(gameObject.scene.path, OnRestartStarted))
+            return;
 
         if (!defeat && !finished && !restarting)
             SpawnDueTargets();
+    }
+
+    private void OnRestartStarted()
+    {
+        restarting = true;
+        player.StopRound();
     }
 
     private void LateUpdate()

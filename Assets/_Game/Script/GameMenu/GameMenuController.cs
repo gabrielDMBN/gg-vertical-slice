@@ -27,7 +27,7 @@ public sealed class GameMenuController : MonoBehaviour
     private int lastCommandFrame = -1;
 
     public static bool IsPaused => instance != null && instance.paused;
-    public static bool BlocksGameplay => IsPaused || lastResumeFrame == Time.frameCount;
+    public static bool BlocksGameplay => IsPaused || WorldFlow.IsLoading || lastResumeFrame == Time.frameCount;
     public static AudioMixerGroup EffectsGroup => instance != null ? instance.effectsGroup : null;
 
     internal static bool TryOpenMainMenuOptions(CanvasMenuController owner)

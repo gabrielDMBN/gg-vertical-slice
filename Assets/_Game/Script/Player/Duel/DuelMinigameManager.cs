@@ -113,11 +113,8 @@ public sealed class DuelMinigameManager : MonoBehaviour
         if (restarting || !Application.isFocused || GameMenuController.BlocksGameplay || WorldFlow.IsLoading)
             return;
 
-        if (restart.WasPressedThisFrame() && WorldFlow.TryRestartMinigame(gameObject.scene.path))
-        {
-            restarting = true;
+        if (restart.WasPressedThisFrame() && WorldFlow.TryRestartMinigame(gameObject.scene.path, () => restarting = true))
             return;
-        }
 
         UpdateShotShake();
 

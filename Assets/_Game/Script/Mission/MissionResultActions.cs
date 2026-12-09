@@ -29,14 +29,14 @@ public sealed class MissionResultActions : MonoBehaviour
 
     private void Retry()
     {
-        if (!GameMenuController.BlocksGameplay && WorldFlow.TryRestartMinigame(gameObject.scene.path))
-            DisableButtons();
+        if (!GameMenuController.BlocksGameplay)
+            WorldFlow.TryRestartMinigame(gameObject.scene.path, DisableButtons);
     }
 
     private void Exit()
     {
-        if (!GameMenuController.BlocksGameplay && WorldFlow.TryReturnFromMinigame())
-            DisableButtons();
+        if (!GameMenuController.BlocksGameplay)
+            WorldFlow.TryReturnFromMinigame(DisableButtons);
     }
 
     private void DisableButtons()

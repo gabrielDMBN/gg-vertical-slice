@@ -70,14 +70,8 @@ public sealed class LassoMissionManager : MonoBehaviour
             return;
 
         if (Application.isFocused && restart?.WasPressedThisFrame() == true &&
-            WorldFlow.TryRestartMinigame(gameObject.scene.path))
-        {
-            restarting = true;
-            playing = false;
-            player.SetRoundOpen(false);
-            StopRunner(false);
+            WorldFlow.TryRestartMinigame(gameObject.scene.path, OnRestartStarted))
             return;
-        }
 
         if (!playing)
             return;
@@ -99,6 +93,14 @@ public sealed class LassoMissionManager : MonoBehaviour
             StopRunner(true);
         else
             ChooseRunner();
+    }
+
+    private void OnRestartStarted()
+    {
+        restarting = true;
+        playing = false;
+        player.SetRoundOpen(false);
+        StopRunner(false);
     }
 
     private void ChooseRunner()

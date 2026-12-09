@@ -41,8 +41,7 @@ public sealed class CanvasMenuController : MonoBehaviour
 
     private void Play()
     {
-        if (WorldFlow.LoadSavedWorld())
-            mainPage.SetActive(false);
+        WorldFlow.LoadSavedWorld(() => mainPage.SetActive(false));
     }
 
     private void OpenOptions()

@@ -102,17 +102,17 @@ public sealed class MissionHudController : MonoBehaviour
             return;
         }
 
-        if (WorldFlow.TryStartMission(destination, entrance, player))
-        {
-            loading = true;
-            ownsCursor = false;
-            view.CloseButton.interactable = false;
-            view.SetPlayState(false, "Carregando…");
-        }
-        else
+        if (!WorldFlow.TryStartMission(destination, entrance, player, OnMissionLoadStarted))
         {
             view.SetPlayState(true, "Tentar novamente");
         }
     }
 
+    private void OnMissionLoadStarted()
+    {
+        loading = true;
+        ownsCursor = false;
+        view.CloseButton.interactable = false;
+        view.SetPlayState(false, "Carregando…");
+    }
 }
