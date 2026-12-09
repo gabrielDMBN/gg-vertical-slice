@@ -31,7 +31,7 @@ public sealed class MissionTutorialDialogue : MonoBehaviour
         while (GameMenuController.BlocksGameplay || WorldFlow.IsLoading)
             yield return null;
 
-        if (manager != null && !manager.TryPlayTutorial(line))
+        if (manager != null && !manager.TryPlayTutorial(line, typingOnly: true))
             Debug.LogWarning("Não foi possível iniciar a fala de tutorial da missão.", this);
     }
 }

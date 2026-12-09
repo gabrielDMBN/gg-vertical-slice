@@ -165,9 +165,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 319168504683228256}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -803,9 +803,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 943778539969366198}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -886,9 +886,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1102155184555852911}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Script: {fileID: 11500000, guid: 9b3f948242f84632b04a569831f685ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+  m_EditorClassIdentifier: Assembly-CSharp::SfxSlider
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -1151,9 +1151,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1645140935843648834}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 0
     m_WrapAround: 0
@@ -1912,9 +1912,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3096505740710239032}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -2269,9 +2269,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3325207340596296804}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Script: {fileID: 11500000, guid: 9b3f948242f84632b04a569831f685ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+  m_EditorClassIdentifier: Assembly-CSharp::SfxSlider
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -2645,9 +2645,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 4397350297833302564}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -3090,9 +3090,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5644940222604201615}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Script: {fileID: 11500000, guid: 9b3f948242f84632b04a569831f685ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+  m_EditorClassIdentifier: Assembly-CSharp::SfxSlider
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -3650,9 +3650,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6277402249864321950}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -4314,9 +4314,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8903023726701353768}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Script: {fileID: 11500000, guid: 9b3f948242f84632b04a569831f685ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+  m_EditorClassIdentifier: Assembly-CSharp::SfxSlider
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0

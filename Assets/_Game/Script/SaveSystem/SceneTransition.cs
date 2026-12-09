@@ -89,6 +89,7 @@ public sealed class SceneTransition : MonoBehaviour
         {
             if (destination != null)
             {
+                GameSfx.Play(Sfx.DustTransition);
                 yield return Play(dustRise);
                 // Render the covered pose before loading can stall the main thread.
                 yield return null;
@@ -100,6 +101,7 @@ public sealed class SceneTransition : MonoBehaviour
                 }
             }
 
+            GameSfx.Play(Sfx.DustTransition);
             dustFall.SampleAnimation(panel, 0f);
             yield return null;
             yield return Play(dustFall);

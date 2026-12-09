@@ -120,6 +120,7 @@ public sealed class PlayerFPSController : MonoBehaviour
 
         AmmoRemaining--;
         nextShotTime = Time.time + shotCooldown;
+        GameSfx.Play(Sfx.Revolver);
 
         Quaternion recoil = cameraShake != null ? cameraShake.ShotRotation : Quaternion.identity;
         Vector3 direction = aimPivot.rotation * recoil * Vector3.forward;
@@ -131,11 +132,13 @@ public sealed class PlayerFPSController : MonoBehaviour
         var resolution = new Target.HitResolution();
         resolution.HostageHit += NotifyMissionFailed;
         var markedTargets = new System.Collections.Generic.HashSet<Target>();
+        bool hitSomething = false;
         foreach (RaycastHit impact in impacts)
         {
             Target target = impact.collider.GetComponentInParent<Target>();
             if (target == null)
             {
+                hitSomething = true;
                 if (impactMarks != null)
                     impactMarks.Place(impact);
                 break;
@@ -143,12 +146,16 @@ public sealed class PlayerFPSController : MonoBehaviour
             if (!target.CanReceiveHit)
                 continue;
 
+            hitSomething = true;
             if (impactMarks != null && markedTargets.Add(target))
                 impactMarks.Place(impact);
             resolution.Enqueue(target, TargetHitSource.Shot, impactPoint: impact.point);
             if (target is not BanditTarget)
                 break;
         }
+
+        if (!hitSomething)
+            GameSfx.Play(Sfx.MissedShot);
 
         PendingShots++;
         ResolveShot(resolution);

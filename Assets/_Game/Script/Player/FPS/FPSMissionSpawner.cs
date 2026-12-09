@@ -113,6 +113,7 @@ public sealed class FPSMissionSpawner : MonoBehaviour
             return;
 
         finished = true;
+        GameSfx.Play(defeat ? Sfx.Defeat : Sfx.Victory);
         player.StopRound();
         if (!defeat)
         {
@@ -153,7 +154,8 @@ public sealed class FPSMissionSpawner : MonoBehaviour
             if (i == 0)
                 firstPosition = position;
 
-            pointsPopupPrefab.Spawn($"+{cumulativePoints - basePoints}", position, transform, banditPointsColor);
+            int points = cumulativePoints - basePoints;
+            pointsPopupPrefab.Spawn($"+{points}", position, transform, banditPointsColor, points);
             basePoints = cumulativePoints;
         }
 
@@ -161,7 +163,7 @@ public sealed class FPSMissionSpawner : MonoBehaviour
         if (bonus > 0)
         {
             Vector3 up = cameraTransform != null ? cameraTransform.up : Vector3.up;
-            pointsPopupPrefab.Spawn($"+{bonus}", firstPosition + up * 0.45f, transform, bonusPointsColor);
+            pointsPopupPrefab.Spawn($"+{bonus}", firstPosition + up * 0.45f, transform, bonusPointsColor, bonus);
         }
     }
 

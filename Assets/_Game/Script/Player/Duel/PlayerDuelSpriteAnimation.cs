@@ -8,6 +8,7 @@ public sealed class PlayerDuelSpriteAnimation : DuelSpriteAnimator
 
     public void PlayDodge(DuelDirection direction)
     {
+        GameSfx.Play(Sfx.DodgeCloth);
         Play(direction switch
         {
             DuelDirection.Up => "dodgeBack",

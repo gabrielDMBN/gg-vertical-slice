@@ -124,6 +124,7 @@ public sealed class ItemInspection : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         panel.SetActive(true);
+        GameSfx.Play(Sfx.ItemCollected);
         closeButton.Select();
         return true;
     }

@@ -19,6 +19,7 @@ public class NpcFleeMovement : MonoBehaviour
 
     private Rigidbody body;
     private SphereCollider sphere;
+    private AudioSource rollingAudio;
     private bool fleeing;
     private PlayerInteraction pursuer;
     private Vector3 previousPosition;
@@ -79,9 +80,17 @@ public class NpcFleeMovement : MonoBehaviour
         sphere = GetComponent<SphereCollider>();
     }
 
+    private void OnEnable() => previousPosition = body.position;
+
     private void FixedUpdate()
     {
         Vector3 position = body.position;
+        bool moved = Horizontal(position - previousPosition).sqrMagnitude > 0.000001f;
+        if (moved && !WorldFlow.IsLoading)
+            GameSfx.StartLoop(ref rollingAudio, this, Sfx.NpcRolling);
+        else
+            GameSfx.StopLoop(rollingAudio);
+
         if (fleeing)
         {
             distanceTravelled += Horizontal(position - previousPosition).magnitude;
@@ -158,6 +167,7 @@ public class NpcFleeMovement : MonoBehaviour
         pursuitTimeLeft = 0f;
         escapeHeading = away.sqrMagnitude > 0.0001f ? away.normalized : Vector3.forward;
         UpdatePursuit(position);
+        GameSfx.Play(Sfx.NpcFlee);
         FleeStarted?.Invoke();
     }
 
@@ -227,6 +237,7 @@ public class NpcFleeMovement : MonoBehaviour
 
     private void OnDisable()
     {
+        GameSfx.StopLoop(rollingAudio);
         fleeing = false;
         pursuer = null;
         if (body != null)

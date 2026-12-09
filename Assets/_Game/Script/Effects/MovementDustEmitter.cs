@@ -8,6 +8,7 @@ public sealed class MovementDustEmitter : MonoBehaviour
     private const int MaxPuffsPerFrame = 4;
 
     [SerializeField] private ParticleSystem dustPrefab;
+    [SerializeField] private bool playSandFootsteps;
     [SerializeField, Min(0.01f), Tooltip("Horizontal distance in world units between puffs.")]
     private float distanceBetweenPuffs = 0.9f;
     [SerializeField, Min(0.01f), Tooltip("Seconds before a spawned puff is removed.")]
@@ -49,6 +50,8 @@ public sealed class MovementDustEmitter : MonoBehaviour
             Vector3 position = Vector3.Lerp(start, end, distanceToNext / distance);
             ParticleSystem puff = Instantiate(dustPrefab, position, transform.rotation);
             puff.Play(withChildren: true);
+            if (playSandFootsteps)
+                GameSfx.Play(Sfx.SandFootstep);
             Destroy(puff.gameObject, puffLifetime);
             distanceToNext += spacing;
         }

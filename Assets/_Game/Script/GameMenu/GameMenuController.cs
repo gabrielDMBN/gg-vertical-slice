@@ -68,6 +68,7 @@ public sealed class GameMenuController : MonoBehaviour
 
         instance = this;
         DontDestroyOnLoad(gameObject);
+        gameObject.AddComponent<GameSfx>().Initialize(effectsGroup);
         view = GetComponent<GameMenuView>();
         view.Hide();
         view.ResumeButton.onClick.AddListener(Resume);

@@ -49,10 +49,13 @@ public sealed class DialogueManager : MonoBehaviour
     [SerializeField, Min(1), Tooltip("Velocidade padrão de revelação do texto das falas.")]
     private float charactersPerSecond = 40f;
     private AudioSource voice;
+    private AudioSource gibberish;
+    private AudioSource typing;
 
     private DialogueStep[] sequence;
     private PlayerMovement player;
     private bool requiresPlayer;
+    private bool typingOnly;
     private int stepIndex;
     private float elapsed;
     private float duration;
@@ -78,15 +81,16 @@ public sealed class DialogueManager : MonoBehaviour
         return TryPlaySequence(steps, target, source);
     }
 
-    public bool TryPlayTutorial(DialogueLine line)
+    public bool TryPlayTutorial(DialogueLine line, bool typingOnly = false)
     {
         if (line == null || line.Mode != DialogueMode.ActiveTutorial)
             return false;
 
-        return TryPlaySequence(new[] { new DialogueStep(line) }, null, null);
+        return TryPlaySequence(new[] { new DialogueStep(line) }, null, null, typingOnly);
     }
 
-    private bool TryPlaySequence(IReadOnlyList<DialogueStep> steps, PlayerMovement target, NpcDialogue source)
+    private bool TryPlaySequence(IReadOnlyList<DialogueStep> steps, PlayerMovement target, NpcDialogue source,
+        bool typingOnly = false)
     {
         if (GameMenuController.BlocksGameplay || !isActiveAndEnabled || IsPlaying || view == null ||
             steps == null || steps.Count == 0)
@@ -103,6 +107,7 @@ public sealed class DialogueManager : MonoBehaviour
         }
 
         sequence = pending;
+        this.typingOnly = typingOnly;
         ActiveNpc = source;
         player = target;
         requiresPlayer = target != null;
@@ -126,6 +131,8 @@ public sealed class DialogueManager : MonoBehaviour
         if (elapsed < duration)
         {
             view.Reveal(elapsed);
+            if (!view.IsTyping)
+                GameSfx.StopLoop(typing);
             return;
         }
 
@@ -148,10 +155,20 @@ public sealed class DialogueManager : MonoBehaviour
         float speed = step.Line.RevealSpeed > 0f ? step.Line.RevealSpeed : Mathf.Max(1f, charactersPerSecond);
         view.Show(step.Line, speed);
 
+        if (view.IsTyping)
+            GameSfx.StartLoop(ref typing, this, Sfx.NpcTyping);
+        else
+            GameSfx.StopLoop(typing);
+
+        if (!typingOnly && step.Line.AudioClip == null)
+            GameSfx.StartLoop(ref gibberish, this, Sfx.NpcGibberish);
+        else
+            GameSfx.StopLoop(gibberish);
+
         if (voice != null)
         {
             voice.Stop();
-            voice.clip = step.Line.AudioClip;
+            voice.clip = typingOnly ? null : step.Line.AudioClip;
             if (voice.clip != null)
                 voice.Play();
         }
@@ -160,6 +177,8 @@ public sealed class DialogueManager : MonoBehaviour
     public void Cancel()
     {
         sequence = null;
+        GameSfx.StopLoop(gibberish);
+        GameSfx.StopLoop(typing);
         ActiveNpc = null;
         if (player != null)
             player.SetDialogueMovementBlocked(false);

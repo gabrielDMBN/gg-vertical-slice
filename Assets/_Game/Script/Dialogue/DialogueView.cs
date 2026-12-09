@@ -12,6 +12,8 @@ public sealed class DialogueView : MonoBehaviour
     private int characterCount;
     private float revealDuration;
 
+    public bool IsTyping => revealDuration > 0f && lineText.maxVisibleCharacters < characterCount;
+
     public void Show(DialogueLine line, float charactersPerSecond)
     {
         DialogueSpeaker speaker = line.Speaker;

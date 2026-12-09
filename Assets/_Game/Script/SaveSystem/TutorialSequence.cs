@@ -206,7 +206,7 @@ public sealed class TutorialSequence : MonoBehaviour
     private void UpdateFleeWarning()
     {
         if (pendingFleeLine != null && !dialogue.IsPlaying && !inspection.IsShowing &&
-            dialogue.TryPlayTutorial(pendingFleeLine))
+            dialogue.TryPlayTutorial(pendingFleeLine, typingOnly: true))
             pendingFleeLine = null;
 
         if (guide.IsAtGuidePoint)

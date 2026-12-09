@@ -42,6 +42,7 @@ public sealed class DuelMinigameManager : MonoBehaviour
     private float remainingTime;
     private float reactionWindow;
     private float shakeTimeRemaining = -1f;
+    private bool shotMissed;
     private DuelSpriteAnimator shotVictim;
     private int pendingPopupPoints;
     private int remainingDodges;
@@ -103,7 +104,10 @@ public sealed class DuelMinigameManager : MonoBehaviour
     {
         if (phase == Phase.Reacting && !pressedDirection.HasValue && !restarting &&
             Application.isFocused && !GameMenuController.BlocksGameplay && !WorldFlow.IsLoading)
+        {
             pressedDirection = (DuelDirection)Array.IndexOf(dodgeActions, context.action);
+            GameSfx.Play(Sfx.Interact);
+        }
     }
 
     private void Update()
@@ -203,6 +207,7 @@ public sealed class DuelMinigameManager : MonoBehaviour
     private void BeginShot(DuelSpriteAnimator shooter, DuelSpriteAnimator victim, int pointsDelta = 0)
     {
         shooter.PlayShoot();
+        shotMissed = victim == null;
         ScheduleShotShake();
         shotVictim = victim;
         pendingPopupPoints = pointsDelta;
@@ -218,14 +223,17 @@ public sealed class DuelMinigameManager : MonoBehaviour
         if (shotVictim == null)
             player.PlayDodge(enemyChoice);
         else
+        {
             shotVictim.PlayDead();
+            GameSfx.Play(Sfx.DuelHitScream);
+        }
 
         int pointsDelta = pendingPopupPoints;
         pendingPopupPoints = 0;
         if (pointsDelta != 0 && pointsPopupPrefab != null && pointsPopupAnchor != null)
         {
             Color color = pointsDelta > 0 ? dodgePointsColor : hitPenaltyColor;
-            pointsPopupPrefab.Spawn(pointsDelta.ToString("+0;-0"), pointsPopupAnchor.position, transform, color);
+            pointsPopupPrefab.Spawn(pointsDelta.ToString("+0;-0"), pointsPopupAnchor.position, transform, color, pointsDelta);
         }
 
         if (shotVictim == enemy.SpriteAnimator)
@@ -242,7 +250,7 @@ public sealed class DuelMinigameManager : MonoBehaviour
         if (shotShakeDelay > 0f)
             shakeTimeRemaining = shotShakeDelay;
         else
-            cameraShake.PlayShot();
+            PlayShotShake();
     }
 
     private void UpdateShotShake()
@@ -254,8 +262,16 @@ public sealed class DuelMinigameManager : MonoBehaviour
         if (shakeTimeRemaining <= 0f)
         {
             shakeTimeRemaining = -1f;
-            cameraShake.PlayShot();
+            PlayShotShake();
         }
+    }
+
+    private void PlayShotShake()
+    {
+        cameraShake.PlayShot();
+        GameSfx.Play(Sfx.Revolver);
+        if (shotMissed)
+            GameSfx.Play(Sfx.MissedShot);
     }
 
     private void EndTurn()
@@ -276,6 +292,7 @@ public sealed class DuelMinigameManager : MonoBehaviour
     private void Finish(bool won)
     {
         phase = Phase.Finished;
+        GameSfx.Play(won ? Sfx.Victory : Sfx.Defeat);
         if (won)
         {
             WorldFlow.ReportTutorialVictory(gameObject.scene);

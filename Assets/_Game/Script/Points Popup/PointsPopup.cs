@@ -8,10 +8,13 @@ public class PointsPopup : MonoBehaviour
     private float elapsed;
     private bool playing;
 
-    public PointsPopup Spawn(string message, Vector3 position, Transform parent = null, Color? color = null)
+    public PointsPopup Spawn(string message, Vector3 position, Transform parent = null, Color? color = null,
+        int pointsDelta = 0)
     {
         PointsPopup popup = Instantiate(this, position, Quaternion.identity, parent);
         popup.Play(message, color);
+        if (pointsDelta != 0)
+            GameSfx.Play(pointsDelta > 0 ? Sfx.PointsGained : Sfx.PointsLost);
         return popup;
     }
 

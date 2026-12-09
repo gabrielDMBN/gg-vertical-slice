@@ -39,6 +39,7 @@ public sealed class LassoController : MonoBehaviour
     private PlayerMovement movement;
     private PlayerSpriteAnimation sprite;
     private InputAction throwAction;
+    private AudioSource spinAudio;
     private InputDevice aimDevice;
     private State state;
     private bool beginRequested;
@@ -153,6 +154,7 @@ public sealed class LassoController : MonoBehaviour
             state = State.Charging;
             elapsed = 0f;
             rope.BeginSpin(direction);
+            GameSfx.StartLoop(ref spinAudio, this, Sfx.LassoSpin);
             Vector3 aimDirection = GetAimDirection(direction);
             UpdateAim(aimDirection);
             if (releaseRequested)
@@ -237,6 +239,7 @@ public sealed class LassoController : MonoBehaviour
 
     private void BeginWindup(Vector3 aimDirection)
     {
+        GameSfx.StopLoop(spinAudio);
         releaseRequested = false;
         indicator.Hide();
         if (!hasAim)
@@ -275,6 +278,8 @@ public sealed class LassoController : MonoBehaviour
         landingCenter = ground.point + ground.normal * rope.GroundClearance;
         state = State.Flying;
         elapsed = 0f;
+        rope.RenderFlight(flightOrigin, landingRotation, landingRadius, 0f);
+        GameSfx.Play(Sfx.LassoThrow);
     }
 
     private bool TryGetGround(Vector3 candidate, out RaycastHit ground)
@@ -391,6 +396,7 @@ public sealed class LassoController : MonoBehaviour
 
     private void ResetThrow()
     {
+        GameSfx.StopLoop(spinAudio);
         if (throwMovementBlocked && sprite != null)
             sprite.CancelThrow();
         ReleaseThrowMovement();

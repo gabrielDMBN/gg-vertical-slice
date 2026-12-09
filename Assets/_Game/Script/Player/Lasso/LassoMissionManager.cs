@@ -149,10 +149,11 @@ public sealed class LassoMissionManager : MonoBehaviour
                 continue;
 
             StopRunner(false);
+            GameSfx.Play(Sfx.LassoCapture);
             horse.gameObject.SetActive(false);
             int points = scoringRules.PointsPerCapture;
             score += points;
-            ShowPointsPopup(landingPosition, $"+{points}", capturePointsColor);
+            ShowPointsPopup(landingPosition, $"+{points}", capturePointsColor, points);
             if (remaining.Count == 0)
                 Finish(true);
             else
@@ -162,19 +163,21 @@ public sealed class LassoMissionManager : MonoBehaviour
 
         int penalty = scoringRules.MissPenalty;
         score -= penalty;
-        ShowPointsPopup(landingPosition, $"-{penalty}", missPointsColor);
+        ShowPointsPopup(landingPosition, $"-{penalty}", missPointsColor, -penalty);
         RefreshHud();
     }
 
-    private void ShowPointsPopup(Vector3? landingPosition, string message, Color color)
+    private void ShowPointsPopup(Vector3? landingPosition, string message, Color color, int points)
     {
         if (pointsPopupPrefab != null && landingPosition is Vector3 position)
-            pointsPopupPrefab.Spawn(message, position + Vector3.up * pointsPopupHeight, transform, color);
+            pointsPopupPrefab.Spawn(message, position + Vector3.up * pointsPopupHeight,
+                transform, color, points);
     }
 
     private void Finish(bool won)
     {
         playing = false;
+        GameSfx.Play(won ? Sfx.Victory : Sfx.Defeat);
         player.SetRoundOpen(false, cancelCurrentThrow: !won);
         StopRunner(false);
         foreach (HorseTarget horse in remaining)

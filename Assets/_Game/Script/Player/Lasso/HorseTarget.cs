@@ -9,7 +9,13 @@ public sealed class HorseTarget : MonoBehaviour
     public void SetMood(bool happy, bool showIndicator, BoxCollider arena)
     {
         if (catchIndicator != null)
-            catchIndicator.SetActive(happy && showIndicator);
+        {
+            bool ready = happy && showIndicator;
+            bool becameReady = ready && !catchIndicator.activeInHierarchy;
+            catchIndicator.SetActive(ready);
+            if (becameReady && catchIndicator.activeInHierarchy)
+                GameSfx.Play(Sfx.HorseReady);
+        }
         if (fearIndicator != null)
             fearIndicator.SetActive(!happy && showIndicator);
         if (running != null)

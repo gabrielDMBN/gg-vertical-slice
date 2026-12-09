@@ -16,6 +16,7 @@ public sealed class TargetVisuals : MonoBehaviour
     [SerializeField] private Material interiorMaterial;
 
     private Animator animator;
+    private bool isWoodenTarget;
 
     public Vector3 PopupAnchor
     {
@@ -35,6 +36,7 @@ public sealed class TargetVisuals : MonoBehaviour
 
     private void Awake()
     {
+        isWoodenTarget = GetComponent<Target>() is BanditTarget or HostageTarget;
         foreach (Animator child in GetComponentsInChildren<Animator>(true))
         {
             if (child.gameObject != gameObject && child.runtimeAnimatorController != null)
@@ -52,16 +54,23 @@ public sealed class TargetVisuals : MonoBehaviour
 
         animator.ResetTrigger(DespawnTrigger);
         animator.SetTrigger(SpawnTrigger);
+        if (isWoodenTarget && animator.isActiveAndEnabled)
+            GameSfx.Play(Sfx.WoodMove);
     }
 
     public void PlayDespawn()
     {
         animator.ResetTrigger(SpawnTrigger);
         animator.SetTrigger(DespawnTrigger);
+        if (isWoodenTarget)
+            GameSfx.Play(Sfx.WoodMove);
     }
 
     public void PlayHit()
     {
+        if (isWoodenTarget)
+            GameSfx.Play(Sfx.WoodBreak);
+
         if (!useFractureTool)
             return;
 

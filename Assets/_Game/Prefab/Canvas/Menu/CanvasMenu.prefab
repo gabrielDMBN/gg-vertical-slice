@@ -86,9 +86,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 760350010040000101}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -1368,9 +1368,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5162949515968494840}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -1838,9 +1838,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6100337732089466182}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -2173,9 +2173,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6776080069090566640}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
@@ -2606,9 +2606,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7724966358073941611}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 8aa40d409d304184b84b7336ebe0b13b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SfxButton
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
