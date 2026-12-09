@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7836519500619005412
 RectTransform:
   m_ObjectHideFlags: 0
@@ -60,7 +60,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cbd7ba4f2b55acb80bd542443a3b59e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DuelHudView
-  playing: {fileID: 0}
+  playing: {fileID: 3938202875531187650}
   victory: {fileID: 1950328901406367124}
   defeat: {fileID: 1602702414315250212}
   lives: {fileID: 1509447869744665648}
@@ -435,6 +435,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &3938202875531187650 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7193146098610815399, guid: 0d63908185e5a434bb427fa9fccb988a, type: 3}
+  m_PrefabInstance: {fileID: 6157686100998100069}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &5169390899138422462 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1353651920921850587, guid: 0d63908185e5a434bb427fa9fccb988a, type: 3}
