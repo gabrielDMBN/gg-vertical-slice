@@ -82349,7 +82349,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8420692589830793426, guid: 2c089846d1bbfe243bc5c00abf97f5e1, type: 3}
       propertyPath: m_Name
-      value: CanvasMenu
+      value: Canvas
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

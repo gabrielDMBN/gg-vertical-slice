@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
-[RequireComponent(typeof(GameMenuView))]
+[RequireComponent(typeof(GameMenuView), typeof(Canvas))]
 public sealed class GameMenuController : MonoBehaviour
 {
     [SerializeField] private AudioMixer mixer;
@@ -14,6 +14,7 @@ public sealed class GameMenuController : MonoBehaviour
     private static int lastResumeFrame = -1;
 
     private GameMenuView view;
+    private Canvas menuCanvas;
     private InputAction pauseAction;
     private InputAction cancelAction;
     private float previousTimeScale;
@@ -37,6 +38,7 @@ public sealed class GameMenuController : MonoBehaviour
             return false;
 
         instance.mainMenuOptionsOwner = owner;
+        instance.ConfigureMenuCanvas(owner.gameObject.scene);
         instance.view.ShowOptions();
         return true;
     }
@@ -70,6 +72,7 @@ public sealed class GameMenuController : MonoBehaviour
         DontDestroyOnLoad(gameObject);
         gameObject.AddComponent<GameSfx>().Initialize(effectsGroup);
         view = GetComponent<GameMenuView>();
+        menuCanvas = GetComponent<Canvas>();
         view.Hide();
         view.ResumeButton.onClick.AddListener(Resume);
         view.OptionsButton.onClick.AddListener(view.ShowOptions);
@@ -144,6 +147,7 @@ public sealed class GameMenuController : MonoBehaviour
         if (WorldFlow.IsLoading || FindFirstObjectByType<DuelMinigameManager>()?.IsShowingReactionPrompt == true)
             return;
 
+        ConfigureMenuCanvas(SceneManager.GetActiveScene());
         previousTimeScale = Time.timeScale;
         previousAudioPause = AudioListener.pause;
         previousCursorLock = Cursor.lockState;
@@ -234,8 +238,26 @@ public sealed class GameMenuController : MonoBehaviour
         previousFpsPlayer = null;
     }
 
+    private void ConfigureMenuCanvas(Scene scene)
+    {
+        bool useSceneCamera = WorldFlow.IsCityScene(scene) || WorldFlow.IsMainMenuScene(scene);
+        Camera camera = useSceneCamera ? Camera.main : null;
+        if (camera != null && camera.gameObject.scene == scene)
+        {
+            menuCanvas.renderMode = RenderMode.ScreenSpaceCamera;
+            menuCanvas.worldCamera = camera;
+            menuCanvas.planeDistance = camera.nearClipPlane + 0.01f;
+        }
+        else
+        {
+            menuCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            menuCanvas.worldCamera = null;
+        }
+    }
+
     private void OnSceneChanged(Scene previous, Scene next)
     {
+        ConfigureMenuCanvas(next);
         if (WorldFlow.IsMainMenuScene(previous))
             ClearMainMenuOptions();
 
