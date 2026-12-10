@@ -12,6 +12,7 @@ public sealed class IndicatorVisual : MonoBehaviour
 
     [SerializeField] private GameObject pcIcon;
     [SerializeField] private GameObject controllerIcon;
+    [SerializeField] private bool faceCamera = true;
 
     private static bool usingController;
 
@@ -39,7 +40,7 @@ public sealed class IndicatorVisual : MonoBehaviour
 
     private void UpdateVisual()
     {
-        if (Camera.main is Camera camera)
+        if (faceCamera && Camera.main is Camera camera)
             transform.rotation = camera.transform.rotation;
 
         bool showController = usingController && Gamepad.all.Count > 0;

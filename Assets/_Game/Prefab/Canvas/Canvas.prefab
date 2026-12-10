@@ -169,6 +169,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DuelHUD
       objectReference: {fileID: 0}
+    - target: {fileID: 5429732297017937294, guid: 89dd2bea8c4fa8c4c831346d5c8d4e7c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7836519500619005412, guid: 89dd2bea8c4fa8c4c831346d5c8d4e7c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
