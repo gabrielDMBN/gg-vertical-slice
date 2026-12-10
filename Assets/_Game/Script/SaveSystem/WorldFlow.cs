@@ -225,6 +225,7 @@ public static class WorldFlow
         TryLoad(scenePath, onLoadStarted);
 
     internal static bool IsTutorialScene(Scene scene) => settings != null && scene.path == settings.tutorialScene;
+    internal static bool IsCityScene(Scene scene) => settings != null && scene.path == settings.cityScene;
 
     private static int MissionPoint(string entranceId) => entranceId switch
     {

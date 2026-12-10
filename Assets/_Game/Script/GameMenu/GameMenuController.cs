@@ -96,6 +96,7 @@ public sealed class GameMenuController : MonoBehaviour
 
         ApplyVolume("MusicVolume", GameMenuSettings.MusicVolume);
         ApplyVolume("EffectsVolume", GameMenuSettings.EffectsVolume);
+        GetComponent<GameMusic>()?.Initialize();
         pauseAction = InputSystem.actions?.FindAction("Global/Pause");
         cancelAction = InputSystem.actions?.FindAction("UI/Cancel");
         if (pauseAction == null || cancelAction == null)

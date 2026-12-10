@@ -85,8 +85,17 @@ public class NpcFleeMovement : MonoBehaviour
     private void FixedUpdate()
     {
         Vector3 position = body.position;
+        if (GameMenuController.BlocksGameplay)
+        {
+            previousPosition = position;
+            SetHorizontalVelocity(Vector3.zero);
+            UpdateLegacyVisual(Vector3.zero);
+            GameSfx.StopLoop(rollingAudio);
+            return;
+        }
+
         bool moved = Horizontal(position - previousPosition).sqrMagnitude > 0.000001f;
-        if (moved && !WorldFlow.IsLoading)
+        if (moved)
             GameSfx.StartLoop(ref rollingAudio, this, Sfx.NpcRolling);
         else
             GameSfx.StopLoop(rollingAudio);

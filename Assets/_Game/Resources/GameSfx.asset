@@ -72,5 +72,5 @@ MonoBehaviour:
   defeat: {fileID: 8300000, guid: 7498f9b446acea24387a503461f1381f, type: 3}
   duelHitScream: {fileID: 8300000, guid: 4e664dd62c54e1e4cb0a3adc907f4f0f, type: 3}
   woodMove: {fileID: 8300000, guid: 7d6163ecb49c6d54fb078108141d2ad1, type: 3}
-  duelZoom: {fileID: 8300000, guid: c37bf3c6e8622964c8c1b30659fdd80e, type: 3}
+  duelZoom: {fileID: 8300000, guid: 0266255edbc1ea8498fde3c8b39cf829, type: 3}
   horseReady: {fileID: 8300000, guid: 8e5ed915c1ac5e14a9949a9fce4b9b96, type: 3}

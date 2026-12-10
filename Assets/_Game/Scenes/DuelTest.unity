@@ -3333,6 +3333,7 @@ MonoBehaviour:
   hitPenaltyColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   requiredDodges: 5
   startingLives: 3
+  startCooldown: 5
   choiceDelay: 1.5
   zoomLeadTime: 0.2
   successfulDodgeDelay: 1.5

@@ -20,6 +20,8 @@ public sealed class DuelMinigameManager : MonoBehaviour
     [SerializeField] private Color hitPenaltyColor = new(1f, 0.35f, 0.35f);
     [SerializeField, Min(1)] private int requiredDodges = 5;
     [SerializeField, Min(1)] private int startingLives = 3;
+    [Tooltip("Segundos de espera antes do primeiro turno do duelo.")]
+    [SerializeField, Min(0f)] private float startCooldown = 3f;
     [SerializeField, Min(0f)] private float choiceDelay = 1.5f;
     [Tooltip("Segundos de antecedência do zoom em relação à seta de desvio.")]
     [SerializeField, Min(0f)] private float zoomLeadTime = 0.2f;
@@ -39,6 +41,7 @@ public sealed class DuelMinigameManager : MonoBehaviour
     private Phase phase;
     private DuelDirection enemyChoice;
     private DuelDirection? pressedDirection;
+    private float remainingStartCooldown;
     private float remainingTime;
     private float reactionWindow;
     private float shakeTimeRemaining = -1f;
@@ -79,6 +82,7 @@ public sealed class DuelMinigameManager : MonoBehaviour
         RefreshHud();
         enemy.HideChoice();
         player.ShowShootIndicator(false);
+        remainingStartCooldown = Mathf.Max(0f, startCooldown);
         BeginTurn();
     }
 
@@ -125,7 +129,12 @@ public sealed class DuelMinigameManager : MonoBehaviour
         switch (phase)
         {
             case Phase.Waiting:
-                remainingTime -= Time.deltaTime;
+                float cooldownStep = Mathf.Min(remainingStartCooldown, Time.deltaTime);
+                remainingStartCooldown -= cooldownStep;
+                if (remainingStartCooldown > 0f)
+                    break;
+
+                remainingTime -= Time.deltaTime - cooldownStep;
                 if (remainingTime <= zoomLeadTime)
                     cameraZoom.SetReactionZoom(true);
                 if (remainingTime <= 0f)

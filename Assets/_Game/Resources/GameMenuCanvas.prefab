@@ -3186,6 +3186,7 @@ GameObject:
   - component: {fileID: 7865231148832663186}
   - component: {fileID: 5478368217520800630}
   - component: {fileID: 1743710688033629315}
+  - component: {fileID: 8639527838410726737}
   m_Layer: 0
   m_Name: GameMenuCanvas
   m_TagString: Untagged
@@ -3316,6 +3317,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameMenuController
   mixer: {fileID: 24100000, guid: 39281393d2d745e4b94946cea5feacab, type: 2}
   effectsGroup: {fileID: 9129454247730964087, guid: 39281393d2d745e4b94946cea5feacab, type: 2}
+--- !u!114 &8639527838410726737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5827538581946896190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86b97bbbe36446e795f4c0a8565948b5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::GameMusic
+  musicGroup: {fileID: 3096887863031261717, guid: 39281393d2d745e4b94946cea5feacab, type: 2}
+  menu: {fileID: 8300000, guid: 9b568c5668b437347bb6cac58920d09b, type: 3}
+  townAndTutorial: {fileID: 8300000, guid: e7a3ff5815311534cb2a2fb04df58aa6, type: 3}
+  lasso: {fileID: 8300000, guid: a8a8e6796fc350d49bf7828876423d47, type: 3}
+  duel: {fileID: 8300000, guid: 46b53c910ac068346b04187066924991, type: 3}
+  fps: {fileID: 8300000, guid: fe6b4b563ac4c074aa71f6e8d59b7aee, type: 3}
 --- !u!1 &5976354034831932994
 GameObject:
   m_ObjectHideFlags: 0
