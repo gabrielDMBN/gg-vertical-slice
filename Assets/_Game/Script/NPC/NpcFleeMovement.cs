@@ -7,7 +7,9 @@ using UnityEngine.Serialization;
 public class NpcFleeMovement : MonoBehaviour
 {
     private static readonly int IsRolling = Animator.StringToHash("IsRolling");
-    private const float PursuitGraceTime = 0.2f;
+    private const float PursuitGraceTime = 0.5f;
+    private const float EscapeRetryDelay = 0.1f;
+    private const float EscapeReplanDistance = 2f;
     private const float NavigationRetryDelay = 0.5f;
     private const float GuideArrivalDistance = 0.2f;
     private static readonly int[] EscapeAngles = { 0, 45, -45, 90, -90 };
@@ -40,6 +42,8 @@ public class NpcFleeMovement : MonoBehaviour
     private NavMeshPath navigationPath;
     private Vector3? guideDestination;
     private float nextPathAttempt;
+    private float nextEscapeAttempt;
+    private bool guideAutoBraking;
 
     internal event System.Action FleeStarted;
 
@@ -78,6 +82,7 @@ public class NpcFleeMovement : MonoBehaviour
         body.useGravity = false;
         body.interpolation = RigidbodyInterpolation.None;
         navigation = agent;
+        guideAutoBraking = agent.autoBraking;
         navigationPath = new NavMeshPath();
         previousPosition = transform.position;
     }
@@ -167,11 +172,11 @@ public class NpcFleeMovement : MonoBehaviour
         {
             distanceTravelled += movement.magnitude;
             UpdatePursuit(position);
-            if (distanceTravelled >= escapeTravelDistance && pursuitTimeLeft <= 0f)
-            {
-                fleeing = false;
-                StopNavigation();
-            }
+            bool hasClearance = pursuer == null ||
+                Horizontal(position - pursuer.transform.position).sqrMagnitude >= fleeDistance * fleeDistance;
+            if (pursuitTimeLeft <= 0f && hasClearance &&
+                (distanceTravelled >= escapeTravelDistance || (navigation != null && !HasEscapePath())))
+                EndEscape();
         }
 
         if (!fleeing && canFlee)
@@ -243,16 +248,19 @@ public class NpcFleeMovement : MonoBehaviour
             return;
 
         Vector3 heading = away.sqrMagnitude > 0.0001f ? away.normalized : Vector3.forward;
-        if (navigation != null && !TryNavigateAway(position, heading, player))
-            return;
-
         fleeing = true;
         returningToGuidePoint = guidePoint != null;
         pursuer = player;
         distanceTravelled = 0f;
-        pursuitTimeLeft = 0f;
+        pursuitTimeLeft = PursuitGraceTime;
         escapeHeading = heading;
         UpdatePursuit(position);
+        if (navigation != null)
+        {
+            StopNavigation();
+            navigation.autoBraking = false;
+            nextEscapeAttempt = 0f;
+        }
         GameSfx.Play(Sfx.NpcFlee);
         FleeStarted?.Invoke();
     }
@@ -261,6 +269,7 @@ public class NpcFleeMovement : MonoBehaviour
     {
         if (pursuer == null || !pursuer.isActiveAndEnabled || !pursuer.Body.enabled)
         {
+            pursuer = null;
             pursuitTimeLeft = 0f;
             return;
         }
@@ -272,7 +281,7 @@ public class NpcFleeMovement : MonoBehaviour
         Vector3 playerVelocity = Horizontal(pursuer.Body.velocity);
         float playerSpeed = playerVelocity.magnitude;
         bool movingTowardNpc = playerSpeed > 0.2f
-            && Vector3.Dot(playerVelocity, escapeHeading) > playerSpeed * 0.5f;
+            && Vector3.Dot(playerVelocity, escapeHeading) > playerSpeed * 0.15f;
         pursuitTimeLeft = movingTowardNpc ? PursuitGraceTime : pursuitTimeLeft - Time.fixedDeltaTime;
     }
 
@@ -289,17 +298,13 @@ public class NpcFleeMovement : MonoBehaviour
 
         if (fleeing)
         {
-            if (HasUsablePath() && !HasReached(navigation.destination, GuideArrivalDistance))
+            if ((HasEscapePath() && navigation.remainingDistance > EscapeReplanDistance) ||
+                Time.time < nextEscapeAttempt)
                 return;
 
-            if (Time.time < nextPathAttempt)
-                return;
-
-            if (pursuer == null || !TryNavigateAway(position, escapeHeading, pursuer))
-            {
-                fleeing = false;
-                StopNavigation();
-            }
+            nextEscapeAttempt = Time.time + EscapeRetryDelay;
+            if (!TryNavigateAway(position, escapeTravelDistance * 2f))
+                TryNavigateAway(position, escapeTravelDistance);
             return;
         }
 
@@ -325,24 +330,50 @@ public class NpcFleeMovement : MonoBehaviour
             guideDestination = destination;
     }
 
-    private bool TryNavigateAway(Vector3 position, Vector3 heading, PlayerInteraction player)
-    {
-        if (!navigation.isOnNavMesh || Time.time < nextPathAttempt)
-            return false;
+    private bool HasEscapePath() => navigation.isOnNavMesh && navigation.hasPath &&
+        !navigation.isPathStale && navigation.pathStatus == NavMeshPathStatus.PathComplete &&
+        !HasReached(navigation.destination, GuideArrivalDistance);
 
-        nextPathAttempt = Time.time + NavigationRetryDelay;
-        float initialDistance = Horizontal(position - player.transform.position).sqrMagnitude;
+    private bool TryNavigateAway(Vector3 position, float travelDistance)
+    {
+        Vector3 playerPosition = pursuer != null ? pursuer.transform.position : position - escapeHeading;
+        float initialDistance = Horizontal(position - playerPosition).sqrMagnitude;
         foreach (int angle in EscapeAngles)
         {
-            Vector3 direction = Quaternion.AngleAxis(angle, Vector3.up) * heading;
-            Vector3 target = position + direction * escapeTravelDistance;
+            Vector3 direction = Quaternion.AngleAxis(angle, Vector3.up) * escapeHeading;
+            Vector3 target = position + direction * travelDistance;
             if (TrySample(navigation, target, out Vector3 destination) &&
-                Horizontal(destination - player.transform.position).sqrMagnitude > initialDistance &&
+                Horizontal(destination - playerPosition).sqrMagnitude > initialDistance &&
                 Horizontal(destination - position).sqrMagnitude >= 1f &&
-                TrySetNavigationPath(destination, fleeSpeed))
+                navigation.CalculatePath(destination, navigationPath) &&
+                navigationPath.status == NavMeshPathStatus.PathComplete &&
+                StartsAwayFromPlayer(position) && navigation.SetPath(navigationPath))
+            {
+                navigation.speed = fleeSpeed;
                 return true;
+            }
         }
         return false;
+    }
+
+    private bool StartsAwayFromPlayer(Vector3 position)
+    {
+        foreach (Vector3 corner in navigationPath.corners)
+        {
+            Vector3 offset = Horizontal(corner - position);
+            if (offset.sqrMagnitude > 0.01f)
+                return Vector3.Dot(offset.normalized, escapeHeading) >= -0.01f;
+        }
+        return false;
+    }
+
+    private void EndEscape()
+    {
+        fleeing = false;
+        pursuer = null;
+        if (navigation != null)
+            navigation.autoBraking = guideAutoBraking;
+        StopNavigation();
     }
 
     private bool TrySetNavigationPath(Vector3 destination, float speed)
@@ -428,9 +459,7 @@ public class NpcFleeMovement : MonoBehaviour
     private void OnDisable()
     {
         GameSfx.StopLoop(rollingAudio);
-        fleeing = false;
-        pursuer = null;
-        StopNavigation();
+        EndEscape();
         if (body != null && navigation == null)
             SetHorizontalVelocity(Vector3.zero);
         UpdateLegacyVisual(Vector3.zero);

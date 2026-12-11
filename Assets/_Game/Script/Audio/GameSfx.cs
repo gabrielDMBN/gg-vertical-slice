@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
@@ -10,6 +11,7 @@ public sealed class GameSfx : MonoBehaviour
     private AudioSource gameplay;
     private AudioSource interfaceAudio;
     private AudioSource ambience;
+    private readonly Dictionary<Sfx, AudioSource> pitchedSources = new();
 
     internal void Initialize(AudioMixerGroup group)
     {
@@ -33,14 +35,17 @@ public sealed class GameSfx : MonoBehaviour
         if (instance == null || instance.gameplay == null)
             return;
 
-        AudioClip clip = instance.catalog.GetClip(effect);
+        var settings = instance.catalog.GetEffect(effect);
+        AudioClip clip = settings?.PickClip(instance.catalog);
         if (clip == null)
             return;
 
         AudioSource output = effect is Sfx.UiHover or Sfx.UiPointerHover or Sfx.UiClick or Sfx.DustTransition
             ? instance.interfaceAudio
             : instance.gameplay;
-        output.PlayOneShot(clip);
+        if (settings.Pitch != 1f)
+            output = instance.GetPitchedSource(effect, output.ignoreListenerPause, settings.Pitch);
+        output.PlayOneShot(clip, settings.Volume);
     }
 
     internal static void StartLoop(ref AudioSource source, Component owner, Sfx effect)
@@ -48,7 +53,8 @@ public sealed class GameSfx : MonoBehaviour
         if (instance == null || instance.gameplay == null)
             return;
 
-        AudioClip clip = instance.catalog.GetClip(effect);
+        var settings = instance.catalog.GetEffect(effect);
+        AudioClip clip = settings?.PickClip(instance.catalog);
         if (clip == null)
             return;
 
@@ -57,6 +63,8 @@ public sealed class GameSfx : MonoBehaviour
             source = instance.CreateSource(owner.gameObject);
             source.loop = true;
         }
+        source.volume = settings.Volume;
+        source.pitch = settings.Pitch;
         if (source.clip == clip)
             return;
 
@@ -79,6 +87,19 @@ public sealed class GameSfx : MonoBehaviour
         source.playOnAwake = false;
         source.spatialBlend = 0f;
         source.outputAudioMixerGroup = effectsGroup;
+        return source;
+    }
+
+    private AudioSource GetPitchedSource(Sfx effect, bool ignoreListenerPause, float pitch)
+    {
+        if (!pitchedSources.TryGetValue(effect, out AudioSource source))
+        {
+            source = CreateSource(gameObject);
+            source.ignoreListenerPause = ignoreListenerPause;
+            pitchedSources.Add(effect, source);
+        }
+
+        source.pitch = pitch;
         return source;
     }
 

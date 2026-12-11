@@ -13,64 +13,169 @@ MonoBehaviour:
   m_Name: GameSfx
   m_EditorClassIdentifier: 
   revolver:
-  - {fileID: 8300000, guid: 5ecf7ac49d0fe0b46b8a00646c8d3efd, type: 3}
-  - {fileID: 8300000, guid: 4669e432ad7c8da43a77f900dab94280, type: 3}
-  - {fileID: 8300000, guid: eaa0cc0534d4a5e499f34c2e90eb8e51, type: 3}
-  - {fileID: 8300000, guid: 4a2f3a1954a10754e9b28031e46bc2ab, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 5ecf7ac49d0fe0b46b8a00646c8d3efd, type: 3}
+    - {fileID: 8300000, guid: 4669e432ad7c8da43a77f900dab94280, type: 3}
+    - {fileID: 8300000, guid: eaa0cc0534d4a5e499f34c2e90eb8e51, type: 3}
+    - {fileID: 8300000, guid: 4a2f3a1954a10754e9b28031e46bc2ab, type: 3}
+    volume: 1
+    pitch: 1
   missedShot:
-  - {fileID: 8300000, guid: 83eebd93573205c418156c5b03f42b12, type: 3}
-  - {fileID: 8300000, guid: 0f2ceff778629314fb1d6c62e24f6b5f, type: 3}
-  - {fileID: 8300000, guid: fda5d7241359d584a8d449c130a9050d, type: 3}
-  - {fileID: 8300000, guid: f1f65e7e204606a4bab3e7c6e40bba17, type: 3}
-  - {fileID: 8300000, guid: 31b30089410cc464686ffba56818fe3e, type: 3}
-  - {fileID: 8300000, guid: 78ff4ed7ed3d0ee4a8e05a991fa3278d, type: 3}
-  - {fileID: 8300000, guid: b3121ec0ba539d74db3d1e8c3749b8f8, type: 3}
-  - {fileID: 8300000, guid: a3677b6bfcca3b6449df4dbc1c7484d5, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 83eebd93573205c418156c5b03f42b12, type: 3}
+    - {fileID: 8300000, guid: 0f2ceff778629314fb1d6c62e24f6b5f, type: 3}
+    - {fileID: 8300000, guid: fda5d7241359d584a8d449c130a9050d, type: 3}
+    - {fileID: 8300000, guid: f1f65e7e204606a4bab3e7c6e40bba17, type: 3}
+    - {fileID: 8300000, guid: 31b30089410cc464686ffba56818fe3e, type: 3}
+    - {fileID: 8300000, guid: 78ff4ed7ed3d0ee4a8e05a991fa3278d, type: 3}
+    - {fileID: 8300000, guid: b3121ec0ba539d74db3d1e8c3749b8f8, type: 3}
+    - {fileID: 8300000, guid: a3677b6bfcca3b6449df4dbc1c7484d5, type: 3}
+    volume: 1
+    pitch: 1
   sandFootstep:
-  - {fileID: 8300000, guid: 258479f7bd231ab438a4eb6564255f86, type: 3}
-  - {fileID: 8300000, guid: 6b6aeecc2049f9b44a26d5bf51513d9c, type: 3}
-  - {fileID: 8300000, guid: 06572fd8437fe8c428eed08b137053bc, type: 3}
-  - {fileID: 8300000, guid: 57be10f98f9892b4db1a1a61ce3ba12d, type: 3}
-  - {fileID: 8300000, guid: aef02eafa5132484ba41935969313ad2, type: 3}
-  - {fileID: 8300000, guid: c1e39339e776e9040a9b37c850c1c14c, type: 3}
-  - {fileID: 8300000, guid: 221228c3111195f4fa8833a22d5cc45c, type: 3}
-  - {fileID: 8300000, guid: 6c4f2cb7160a2f54ebf84d3fe885d8f1, type: 3}
-  - {fileID: 8300000, guid: 5c1efb4761aa5f9479496879df036434, type: 3}
-  - {fileID: 8300000, guid: 789fd52336113a34992652804f2aa313, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 258479f7bd231ab438a4eb6564255f86, type: 3}
+    - {fileID: 8300000, guid: 6b6aeecc2049f9b44a26d5bf51513d9c, type: 3}
+    - {fileID: 8300000, guid: 06572fd8437fe8c428eed08b137053bc, type: 3}
+    - {fileID: 8300000, guid: 57be10f98f9892b4db1a1a61ce3ba12d, type: 3}
+    - {fileID: 8300000, guid: aef02eafa5132484ba41935969313ad2, type: 3}
+    - {fileID: 8300000, guid: c1e39339e776e9040a9b37c850c1c14c, type: 3}
+    - {fileID: 8300000, guid: 221228c3111195f4fa8833a22d5cc45c, type: 3}
+    - {fileID: 8300000, guid: 6c4f2cb7160a2f54ebf84d3fe885d8f1, type: 3}
+    - {fileID: 8300000, guid: 5c1efb4761aa5f9479496879df036434, type: 3}
+    - {fileID: 8300000, guid: 789fd52336113a34992652804f2aa313, type: 3}
+    volume: 1
+    pitch: 1
   woodBreak:
-  - {fileID: 8300000, guid: d829d819311bbed48b4f0374255f004c, type: 3}
-  - {fileID: 8300000, guid: a9b9c63cdc36a0e4aa86c30ffa1b34fa, type: 3}
-  - {fileID: 8300000, guid: 62b753c1086ec214388f0280560a807b, type: 3}
-  - {fileID: 8300000, guid: a7b32ffc10b6bea4692233860289a459, type: 3}
-  - {fileID: 8300000, guid: 76544a100b6a5454eb09ccfc2c8c597f, type: 3}
+    clips:
+    - {fileID: 8300000, guid: d829d819311bbed48b4f0374255f004c, type: 3}
+    - {fileID: 8300000, guid: a9b9c63cdc36a0e4aa86c30ffa1b34fa, type: 3}
+    - {fileID: 8300000, guid: 62b753c1086ec214388f0280560a807b, type: 3}
+    - {fileID: 8300000, guid: a7b32ffc10b6bea4692233860289a459, type: 3}
+    - {fileID: 8300000, guid: 76544a100b6a5454eb09ccfc2c8c597f, type: 3}
+    volume: 1
+    pitch: 1
   explosion:
-  - {fileID: 8300000, guid: 4e8590eea51dc8d49bef7e0fe41ad2c0, type: 3}
-  - {fileID: 8300000, guid: 04feb0d0d89fdef4e94f5d29cbbcbf07, type: 3}
-  - {fileID: 8300000, guid: bb9b0c4e50f35154e89d8968fb021b30, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 4e8590eea51dc8d49bef7e0fe41ad2c0, type: 3}
+    - {fileID: 8300000, guid: 04feb0d0d89fdef4e94f5d29cbbcbf07, type: 3}
+    - {fileID: 8300000, guid: bb9b0c4e50f35154e89d8968fb021b30, type: 3}
+    volume: 1
+    pitch: 1
   dodgeCloth:
-  - {fileID: 8300000, guid: 38ce436ec2926a34ba14a6c9424fd8a8, type: 3}
-  - {fileID: 8300000, guid: df1ae7b713fd1aa4e847aef7d052c26a, type: 3}
-  - {fileID: 8300000, guid: 4d62af6a7e6fa144d8bbf2a563ea54f1, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 38ce436ec2926a34ba14a6c9424fd8a8, type: 3}
+    - {fileID: 8300000, guid: df1ae7b713fd1aa4e847aef7d052c26a, type: 3}
+    - {fileID: 8300000, guid: 4d62af6a7e6fa144d8bbf2a563ea54f1, type: 3}
+    volume: 1
+    pitch: 1
   npcFlee:
-  - {fileID: 8300000, guid: 64bbeb96f6e33254d8908ced7210de01, type: 3}
-  uiHover: {fileID: 8300000, guid: 45c505656d9463a4e873cf119f604b28, type: 3}
-  uiPointerHover: {fileID: 8300000, guid: 1e27416dda00e914d92168d2fb7fb3e8, type: 3}
-  uiClick: {fileID: 8300000, guid: 6f84c6ca662c259469ea86a7e1898159, type: 3}
-  dustTransition: {fileID: 8300000, guid: 0781243d202d7f847a472d34696650b2, type: 3}
-  desertAmbience: {fileID: 8300000, guid: d09da3e86170d65468f566f2f0c2b5e1, type: 3}
-  npcRolling: {fileID: 8300000, guid: 451c9138121ca3e48ae5a0f239b115ed, type: 3}
-  interact: {fileID: 8300000, guid: 6f84c6ca662c259469ea86a7e1898159, type: 3}
-  npcGibberish: {fileID: 8300000, guid: 7476740e0a9f46348bf4c1d43871a2ba, type: 3}
-  npcTyping: {fileID: 8300000, guid: a5f85417f452d7d4299b0105ea98ae06, type: 3}
-  itemCollected: {fileID: 8300000, guid: d6c0b771940004a4f96fb27be0f49ce9, type: 3}
-  lassoSpin: {fileID: 8300000, guid: 1fa430e4601e35b4489097b43ce12788, type: 3}
-  lassoThrow: {fileID: 8300000, guid: cd40f76b6778a014686e9a1de29c7b80, type: 3}
-  lassoCapture: {fileID: 8300000, guid: c6f33745ee2c253478679b58c7da5476, type: 3}
-  pointsLost: {fileID: 8300000, guid: 01985799b8038f9408b450917e1f5d1d, type: 3}
-  pointsGained: {fileID: 8300000, guid: 1a5fdb16f1ab91b499c4c5746eafca8e, type: 3}
-  victory: {fileID: 8300000, guid: 41b1656a388157b46a90e05529490099, type: 3}
-  defeat: {fileID: 8300000, guid: 7498f9b446acea24387a503461f1381f, type: 3}
-  duelHitScream: {fileID: 8300000, guid: 4e664dd62c54e1e4cb0a3adc907f4f0f, type: 3}
-  woodMove: {fileID: 8300000, guid: 7d6163ecb49c6d54fb078108141d2ad1, type: 3}
-  duelZoom: {fileID: 8300000, guid: 0266255edbc1ea8498fde3c8b39cf829, type: 3}
-  horseReady: {fileID: 8300000, guid: 8e5ed915c1ac5e14a9949a9fce4b9b96, type: 3}
+    clips:
+    - {fileID: 8300000, guid: 64bbeb96f6e33254d8908ced7210de01, type: 3}
+    volume: 1
+    pitch: 1
+  uiHover:
+    clips:
+    - {fileID: 8300000, guid: 45c505656d9463a4e873cf119f604b28, type: 3}
+    volume: 1
+    pitch: 1
+  uiPointerHover:
+    clips:
+    - {fileID: 8300000, guid: 1e27416dda00e914d92168d2fb7fb3e8, type: 3}
+    volume: 1
+    pitch: 1
+  uiClick:
+    clips:
+    - {fileID: 8300000, guid: 6f84c6ca662c259469ea86a7e1898159, type: 3}
+    volume: 1
+    pitch: 1
+  dustTransition:
+    clips:
+    - {fileID: 8300000, guid: 0781243d202d7f847a472d34696650b2, type: 3}
+    volume: 1
+    pitch: 1
+  desertAmbience:
+    clips:
+    - {fileID: 8300000, guid: d09da3e86170d65468f566f2f0c2b5e1, type: 3}
+    volume: 1
+    pitch: 1
+  npcRolling:
+    clips:
+    - {fileID: 8300000, guid: 451c9138121ca3e48ae5a0f239b115ed, type: 3}
+    volume: 1
+    pitch: 1
+  interact:
+    clips:
+    - {fileID: 8300000, guid: 6f84c6ca662c259469ea86a7e1898159, type: 3}
+    volume: 1
+    pitch: 1
+  npcGibberish:
+    clips:
+    - {fileID: 8300000, guid: 7476740e0a9f46348bf4c1d43871a2ba, type: 3}
+    volume: 1
+    pitch: 0.5
+  npcTyping:
+    clips:
+    - {fileID: 8300000, guid: a5f85417f452d7d4299b0105ea98ae06, type: 3}
+    volume: 1
+    pitch: 1
+  itemCollected:
+    clips:
+    - {fileID: 8300000, guid: d6c0b771940004a4f96fb27be0f49ce9, type: 3}
+    volume: 1
+    pitch: 1
+  lassoSpin:
+    clips:
+    - {fileID: 8300000, guid: 1fa430e4601e35b4489097b43ce12788, type: 3}
+    volume: 1
+    pitch: 1
+  lassoThrow:
+    clips:
+    - {fileID: 8300000, guid: cd40f76b6778a014686e9a1de29c7b80, type: 3}
+    volume: 1
+    pitch: 1
+  lassoCapture:
+    clips:
+    - {fileID: 8300000, guid: c6f33745ee2c253478679b58c7da5476, type: 3}
+    volume: 1
+    pitch: 1
+  pointsLost:
+    clips:
+    - {fileID: 8300000, guid: 01985799b8038f9408b450917e1f5d1d, type: 3}
+    volume: 1
+    pitch: 1
+  pointsGained:
+    clips:
+    - {fileID: 8300000, guid: 1a5fdb16f1ab91b499c4c5746eafca8e, type: 3}
+    volume: 1
+    pitch: 1
+  victory:
+    clips:
+    - {fileID: 8300000, guid: 41b1656a388157b46a90e05529490099, type: 3}
+    volume: 1
+    pitch: 1
+  defeat:
+    clips:
+    - {fileID: 8300000, guid: 7498f9b446acea24387a503461f1381f, type: 3}
+    volume: 1
+    pitch: 1
+  duelHitScream:
+    clips:
+    - {fileID: 8300000, guid: 4e664dd62c54e1e4cb0a3adc907f4f0f, type: 3}
+    volume: 1
+    pitch: 1
+  woodMove:
+    clips:
+    - {fileID: 8300000, guid: 7d6163ecb49c6d54fb078108141d2ad1, type: 3}
+    volume: 1
+    pitch: 1
+  duelZoom:
+    clips:
+    - {fileID: 8300000, guid: 0266255edbc1ea8498fde3c8b39cf829, type: 3}
+    volume: 1
+    pitch: 1
+  horseReady:
+    clips:
+    - {fileID: 8300000, guid: 8e5ed915c1ac5e14a9949a9fce4b9b96, type: 3}
+    volume: 1
+    pitch: 1

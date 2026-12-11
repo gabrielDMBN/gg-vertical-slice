@@ -34,55 +34,67 @@ internal enum Sfx
 
 public sealed class GameSfxCatalog : ScriptableObject
 {
+    [System.Serializable]
+    internal sealed class Effect
+    {
+        [SerializeField] private AudioClip[] clips;
+        [SerializeField, Range(0f, 1f)] private float volume = 1f;
+        [SerializeField, Range(0.5f, 2f)] private float pitch = 1f;
+
+        internal float Volume => volume;
+        internal float Pitch => pitch;
+        internal AudioClip PickClip(GameSfxCatalog catalog) => catalog.PickClip(clips);
+    }
+
     [Header("Random Variations")]
-    [SerializeField] private AudioClip[] revolver;
-    [SerializeField] private AudioClip[] missedShot;
-    [SerializeField] private AudioClip[] sandFootstep;
-    [SerializeField] private AudioClip[] woodBreak;
-    [SerializeField] private AudioClip[] explosion;
-    [SerializeField] private AudioClip[] dodgeCloth;
-    [SerializeField] private AudioClip[] npcFlee;
+    [SerializeField] private Effect revolver = new();
+    [SerializeField] private Effect missedShot = new();
+    [SerializeField] private Effect sandFootstep = new();
+    [SerializeField] private Effect woodBreak = new();
+    [SerializeField] private Effect explosion = new();
+    [SerializeField] private Effect dodgeCloth = new();
+    [SerializeField] private Effect npcFlee = new();
 
     [Header("Single Clips")]
-    [SerializeField] private AudioClip uiHover;
-    [SerializeField] private AudioClip uiPointerHover;
-    [SerializeField] private AudioClip uiClick;
-    [SerializeField] private AudioClip dustTransition;
-    [SerializeField] private AudioClip desertAmbience;
-    [SerializeField] private AudioClip npcRolling;
-    [SerializeField] private AudioClip interact;
-    [SerializeField] private AudioClip npcGibberish;
-    [SerializeField] private AudioClip npcTyping;
-    [SerializeField] private AudioClip itemCollected;
-    [SerializeField] private AudioClip lassoSpin;
-    [SerializeField] private AudioClip lassoThrow;
-    [SerializeField] private AudioClip lassoCapture;
-    [SerializeField] private AudioClip pointsLost;
-    [SerializeField] private AudioClip pointsGained;
-    [SerializeField] private AudioClip victory;
-    [SerializeField] private AudioClip defeat;
-    [SerializeField] private AudioClip duelHitScream;
-    [SerializeField] private AudioClip woodMove;
-    [SerializeField] private AudioClip duelZoom;
-    [SerializeField] private AudioClip horseReady;
+    [SerializeField] private Effect uiHover = new();
+    [SerializeField] private Effect uiPointerHover = new();
+    [SerializeField] private Effect uiClick = new();
+    [SerializeField] private Effect dustTransition = new();
+    [SerializeField] private Effect desertAmbience = new();
+    [SerializeField] private Effect npcRolling = new();
+    [SerializeField] private Effect interact = new();
+    [SerializeField] private Effect npcGibberish = new();
+    [SerializeField] private Effect npcTyping = new();
+    [SerializeField] private Effect itemCollected = new();
+    [SerializeField] private Effect lassoSpin = new();
+    [SerializeField] private Effect lassoThrow = new();
+    [SerializeField] private Effect lassoCapture = new();
+    [SerializeField] private Effect pointsLost = new();
+    [SerializeField] private Effect pointsGained = new();
+    [SerializeField] private Effect victory = new();
+    [SerializeField] private Effect defeat = new();
+    [SerializeField] private Effect duelHitScream = new();
+    [SerializeField] private Effect woodMove = new();
+    [SerializeField] private Effect duelZoom = new();
+    [SerializeField] private Effect horseReady = new();
 
-    private readonly System.Random random = new();
 
-    internal AudioClip GetClip(Sfx effect) => effect switch
+
+    internal Effect GetEffect(Sfx effect) => effect switch
     {
-        Sfx.Revolver => PickClip(revolver),
-        Sfx.MissedShot => PickClip(missedShot),
-        Sfx.SandFootstep => PickClip(sandFootstep),
-        Sfx.WoodBreak => PickClip(woodBreak),
-        Sfx.Explosion => PickClip(explosion),
-        Sfx.DodgeCloth => PickClip(dodgeCloth),
+        Sfx.Revolver => revolver,
+        Sfx.MissedShot => missedShot,
+        Sfx.SandFootstep => sandFootstep,
+        Sfx.WoodBreak => woodBreak,
+        Sfx.Explosion => explosion,
+        Sfx.DodgeCloth => dodgeCloth,
         Sfx.UiHover => uiHover,
         Sfx.UiPointerHover => uiPointerHover,
         Sfx.UiClick => uiClick,
         Sfx.DustTransition => dustTransition,
         Sfx.DesertAmbience => desertAmbience,
         Sfx.NpcRolling => npcRolling,
-        Sfx.NpcFlee => PickClip(npcFlee),
+        Sfx.NpcFlee => npcFlee,
         Sfx.Interact => interact,
         Sfx.NpcGibberish => npcGibberish,
         Sfx.NpcTyping => npcTyping,
@@ -100,6 +112,8 @@ public sealed class GameSfxCatalog : ScriptableObject
         Sfx.HorseReady => horseReady,
         _ => null
     };
+
+    private readonly System.Random random = new();
 
     private AudioClip PickClip(AudioClip[] clips)
     {
