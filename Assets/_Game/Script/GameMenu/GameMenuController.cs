@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.EventSystems;
@@ -15,6 +16,7 @@ public sealed class GameMenuController : MonoBehaviour
 
     private GameMenuView view;
     private Canvas menuCanvas;
+    private readonly List<Canvas> hiddenOverlayCanvases = new();
     private InputAction pauseAction;
     private InputAction cancelAction;
     private float previousTimeScale;
@@ -97,6 +99,7 @@ public sealed class GameMenuController : MonoBehaviour
         if (instance != this)
             return;
 
+        ConfigureMenuCanvas(SceneManager.GetActiveScene());
         ApplyVolume("MusicVolume", GameMenuSettings.MusicVolume);
         ApplyVolume("EffectsVolume", GameMenuSettings.EffectsVolume);
         GetComponent<GameMusic>()?.Initialize();
@@ -147,7 +150,8 @@ public sealed class GameMenuController : MonoBehaviour
         if (WorldFlow.IsLoading || FindFirstObjectByType<DuelMinigameManager>()?.IsShowingReactionPrompt == true)
             return;
 
-        ConfigureMenuCanvas(SceneManager.GetActiveScene());
+        Scene scene = SceneManager.GetActiveScene();
+        ConfigureMenuCanvas(scene);
         previousTimeScale = Time.timeScale;
         previousAudioPause = AudioListener.pause;
         previousCursorLock = Cursor.lockState;
@@ -160,6 +164,7 @@ public sealed class GameMenuController : MonoBehaviour
         AudioListener.pause = true;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        HideSceneOverlays(scene);
         view.ShowMain(WorldFlow.CanReturnFromMinigame);
     }
 
@@ -216,6 +221,7 @@ public sealed class GameMenuController : MonoBehaviour
         Time.timeScale = previousTimeScale;
         AudioListener.pause = previousAudioPause;
         view.Hide();
+        RestoreSceneOverlays();
         PlayerPrefs.Save();
 
         if (restoreSceneState)
@@ -240,19 +246,47 @@ public sealed class GameMenuController : MonoBehaviour
 
     private void ConfigureMenuCanvas(Scene scene)
     {
-        bool useSceneCamera = WorldFlow.IsCityScene(scene) || WorldFlow.IsMainMenuScene(scene);
-        Camera camera = useSceneCamera ? Camera.main : null;
-        if (camera != null && camera.gameObject.scene == scene)
+        Camera camera = Camera.main;
+        if (camera != null && camera.isActiveAndEnabled && camera.gameObject.scene == scene
+            && camera.farClipPlane > camera.nearClipPlane)
         {
             menuCanvas.renderMode = RenderMode.ScreenSpaceCamera;
             menuCanvas.worldCamera = camera;
-            menuCanvas.planeDistance = camera.nearClipPlane + 0.01f;
+            float clipRange = camera.farClipPlane - camera.nearClipPlane;
+            menuCanvas.planeDistance = camera.nearClipPlane + Mathf.Min(0.1f, clipRange * 0.5f);
         }
         else
         {
             menuCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
             menuCanvas.worldCamera = null;
         }
+    }
+
+    private void HideSceneOverlays(Scene scene)
+    {
+        if (menuCanvas.renderMode != RenderMode.ScreenSpaceCamera)
+            return;
+
+        foreach (GameObject root in scene.GetRootGameObjects())
+        foreach (Canvas canvas in root.GetComponentsInChildren<Canvas>())
+        {
+            if (!canvas.isRootCanvas || !canvas.isActiveAndEnabled
+                || canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+                continue;
+
+            hiddenOverlayCanvases.Add(canvas);
+            canvas.enabled = false;
+        }
+    }
+
+    private void RestoreSceneOverlays()
+    {
+        foreach (Canvas canvas in hiddenOverlayCanvases)
+        {
+            if (canvas != null)
+                canvas.enabled = true;
+        }
+        hiddenOverlayCanvases.Clear();
     }
 
     private void OnSceneChanged(Scene previous, Scene next)

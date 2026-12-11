@@ -6,11 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Game/Scenes/Menu.unity
+    path: Assets/_Game/Scenes/Main/Menu.unity
     guid: 497dd1600b5ad954b98ac516a2cbc804
   - enabled: 1
-    path: Assets/_Game/Scenes/NpcTest.unity
-    guid: 9a065312eda98b34aa1bd60d062ac395
+    path: Assets/_Game/Scenes/Main/TutorialArea.unity
+    guid: b1d5e809190368046acedcdf111abccf
   - enabled: 1
     path: Assets/_Game/Scenes/MapTest2.unity
     guid: 475da1a1e8e1389489dbbb31cafddafa

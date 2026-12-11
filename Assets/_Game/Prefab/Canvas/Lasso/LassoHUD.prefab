@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7140469743833521238
 RectTransform:
   m_ObjectHideFlags: 0
@@ -93,6 +93,10 @@ PrefabInstance:
     - target: {fileID: 6087871164330139959, guid: a3d25e5b815f3144cabac5d8dcf054ac, type: 3}
       propertyPath: m_Name
       value: BonusTempo
+      objectReference: {fileID: 0}
+    - target: {fileID: 7063323890099705102, guid: a3d25e5b815f3144cabac5d8dcf054ac, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 28.793793
       objectReference: {fileID: 0}
     - target: {fileID: 7219493706391385252, guid: a3d25e5b815f3144cabac5d8dcf054ac, type: 3}
       propertyPath: m_Pivot.x

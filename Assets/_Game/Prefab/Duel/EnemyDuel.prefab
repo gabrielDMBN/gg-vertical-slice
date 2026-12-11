@@ -191,6 +191,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dustPrefab: {fileID: 7337642330879153770, guid: 38a19f516d0ba0049b147e6c4d469f0a, type: 3}
+  playSandFootsteps: 0
   distanceBetweenPuffs: 2.2
   puffLifetime: 1.5
 --- !u!1 &4469010676545324157
@@ -456,7 +457,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 634770133, guid: bada036d3c2a2e94295cdefe7117d894, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

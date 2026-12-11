@@ -1,5 +1,7 @@
+using Unity.AI.Navigation;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Stage = WorldFlow.TutorialStage;
 
 public sealed class TutorialSequence : MonoBehaviour
@@ -10,8 +12,10 @@ public sealed class TutorialSequence : MonoBehaviour
     [SerializeField] private PlayerInteraction playerInteraction;
     [SerializeField] private CinemachineCamera tutorialCamera;
     [SerializeField] private Transform hurtWalkPoint;
+    [SerializeField] private GameObject invWalls;
     [SerializeField] private NpcDialogue npc;
     [SerializeField] private NpcFleeMovement guide;
+    [SerializeField] private NavMeshSurface guideNavigation;
     [SerializeField] private Transform[] guidePoints;
     [SerializeField] private MissionInteraction[] missions;
     [SerializeField] private DialogueManager dialogue;
@@ -26,6 +30,8 @@ public sealed class TutorialSequence : MonoBehaviour
     private float wait;
     private DialogueLine pendingFleeLine;
     private bool warnedThisEscape;
+    private InputAction interactAction;
+    private bool welcomeRequested;
 
     internal bool CanTalk => guide.IsAtGuidePoint &&
         (phase == Phase.Welcome || (phase == Phase.Exploring && (NeedsBriefing || NeedsCityFarewell)));
@@ -43,9 +49,15 @@ public sealed class TutorialSequence : MonoBehaviour
 
     private void Start()
     {
+        guide.EnableNavigation(guideNavigation);
         guide.FleeStarted += OnGuideFled;
-        if (WorldFlow.TutorialProgress == Stage.Intro)
+        bool playIntro = WorldFlow.TutorialProgress == Stage.Intro;
+        if (invWalls != null)
+            invWalls.SetActive(!playIntro);
+
+        if (playIntro)
         {
+            interactAction = InputSystem.actions?.FindAction("Player/Interact");
             tutorialCamera.Follow = null;
             player.SetTutorialHurt(true);
             playerInteraction.enabled = false;
@@ -79,6 +91,8 @@ public sealed class TutorialSequence : MonoBehaviour
             case Phase.Walking when !player.IsTutorialWalking:
                 wait = 0.5f;
                 phase = Phase.Waiting;
+                if (invWalls != null)
+                    invWalls.SetActive(true);
                 break;
             case Phase.Waiting:
                 wait -= Time.deltaTime;
@@ -88,9 +102,19 @@ public sealed class TutorialSequence : MonoBehaviour
                     phase = Phase.WelcomeTravel;
                 }
                 break;
-            case Phase.WelcomeTravel when guide.IsAtGuidePoint:
-                phase = Phase.Welcome;
-                playerInteraction.enabled = true;
+            case Phase.WelcomeTravel:
+                welcomeRequested |= interactAction?.WasPressedThisFrame() == true;
+                if (guide.IsAtGuidePoint)
+                {
+                    phase = Phase.Welcome;
+                    npc.SetIndicatorVisible(true);
+                    if (welcomeRequested)
+                        Talk(player);
+                }
+                break;
+            case Phase.Welcome:
+                if (interactAction?.WasPressedThisFrame() == true)
+                    Talk(player);
                 break;
             case Phase.BootsPreview when !inspection.IsShowing:
                 player.SetTutorialHurt(false);
@@ -122,7 +146,11 @@ public sealed class TutorialSequence : MonoBehaviour
             var steps = (DialogueStep[])opening.Clone();
             steps[^1] = steps[^1].WithCompletionListener(() => phase = Phase.BootsPreview);
             if (dialogue.TryPlay(steps, player, npc))
+            {
                 phase = Phase.Opening;
+                npc.SetIndicatorVisible(false);
+                playerInteraction.enabled = true;
+            }
             return;
         }
 
