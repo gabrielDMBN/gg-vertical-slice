@@ -58,13 +58,28 @@ public sealed class GameMusic : MonoBehaviour
         if (WorldFlow.IsTutorialScene(scene) || WorldFlow.IsCityScene(scene))
             return townAndTutorial;
 
-        return scene.path switch
+        if (!scene.IsValid() || !scene.isLoaded)
+            return null;
+
+        GameObject[] roots = scene.GetRootGameObjects();
+        if (HasActiveManager<FPSMissionSpawner>(roots))
+            return fps;
+        if (HasActiveManager<DuelMinigameManager>(roots))
+            return duel;
+        if (HasActiveManager<LassoMissionManager>(roots))
+            return lasso;
+        return null;
+    }
+
+    private static bool HasActiveManager<T>(GameObject[] roots) where T : MonoBehaviour
+    {
+        foreach (GameObject root in roots)
+        foreach (T manager in root.GetComponentsInChildren<T>())
         {
-            "Assets/_Game/Scenes/LassoTest.unity" => lasso,
-            "Assets/_Game/Scenes/DuelTest.unity" => duel,
-            "Assets/_Game/Scenes/FpsTest.unity" => fps,
-            _ => null
-        };
+            if (manager.isActiveAndEnabled)
+                return true;
+        }
+        return false;
     }
 
     private void OnDestroy() => SceneManager.sceneLoaded -= OnSceneLoaded;

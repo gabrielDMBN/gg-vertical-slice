@@ -14,7 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/MapTest2.unity
     guid: 475da1a1e8e1389489dbbb31cafddafa
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Game/Scenes/ShadersTest.unity
     guid: 503c584c6575f514aa7ebbff634f7f39
   - enabled: 1
@@ -26,6 +26,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/DuelTest.unity
     guid: 4c312d71dbca78746b6587dfd77c2f71
+  - enabled: 1
+    path: Assets/_Game/Scenes/Main/Missions/Lasso/LassoTutorial.unity
+    guid: a445daed9ecbd894283ba83f3bf6b732
+  - enabled: 1
+    path: Assets/_Game/Scenes/Main/Missions/FPS/FpsTutorial.unity
+    guid: 81add8d3a59c86c4ab9d975e22023371
+  - enabled: 1
+    path: Assets/_Game/Scenes/Main/Missions/Duel/DuelTutorial.unity
+    guid: d43b47f957405d8408e103358bde5b27
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

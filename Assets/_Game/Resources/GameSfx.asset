@@ -113,7 +113,7 @@ MonoBehaviour:
     clips:
     - {fileID: 8300000, guid: 7476740e0a9f46348bf4c1d43871a2ba, type: 3}
     volume: 1
-    pitch: 0.5
+    pitch: 0.7
   npcTyping:
     clips:
     - {fileID: 8300000, guid: a5f85417f452d7d4299b0105ea98ae06, type: 3}
