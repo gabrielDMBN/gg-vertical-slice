@@ -11,10 +11,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ab9359f76a4346469a38302dce132871, type: 3}
   m_Name: WorldFlowSettings
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   mainMenuScene: Assets/_Game/Scenes/Main/Menu.unity
   tutorialScene: Assets/_Game/Scenes/Main/TutorialArea.unity
-  cityScene: Assets/_Game/Scenes/MapTest2.unity
+  cityScene: Assets/_Game/Scenes/Main/GuavaTown.unity
   missionsWithRecords:
   - {fileID: 11400000, guid: 6141f6464a2c453188b1a232f6ee9870, type: 2}
   - {fileID: 11400000, guid: ae362608a6295281b6032da56697d9bb, type: 2}
