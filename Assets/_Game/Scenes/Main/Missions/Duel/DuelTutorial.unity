@@ -13530,7 +13530,7 @@ MonoBehaviour:
   pointsPopupAnchor: {fileID: 1877191667}
   dodgePointsColor: {r: 0.55, g: 1, b: 0.45, a: 1}
   hitPenaltyColor: {r: 1, g: 0.35, b: 0.35, a: 1}
-  requiredDodges: 5
+  requiredDodges: 4
   startingLives: 3
   startCooldown: 5
   choiceDelay: 1.5
@@ -43451,6 +43451,10 @@ PrefabInstance:
     - target: {fileID: 435977562671596794, guid: c65177ba6bbee984997b84a501043410, type: 3}
       propertyPath: m_Name
       value: EnemyDuel
+      objectReference: {fileID: 0}
+    - target: {fileID: 651420000000001001, guid: c65177ba6bbee984997b84a501043410, type: 3}
+      propertyPath: reactionTime
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 651420000000001002, guid: c65177ba6bbee984997b84a501043410, type: 3}
       propertyPath: facing

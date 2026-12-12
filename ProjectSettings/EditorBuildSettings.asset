@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Main/TutorialArea.unity
     guid: b1d5e809190368046acedcdf111abccf
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Game/Scenes/MapTest2.unity
     guid: 475da1a1e8e1389489dbbb31cafddafa
   - enabled: 0
@@ -38,6 +38,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Main/GuavaTown.unity
     guid: ade69ef9c4ce70d4daf6970af03d17db
+  - enabled: 1
+    path: Assets/_Game/Scenes/Main/Missions/Duel/Duel_1.unity
+    guid: 620d946c80a169b4685c5f58497bce99
+  - enabled: 1
+    path: Assets/_Game/Scenes/Main/Missions/Duel/Duel_2.unity
+    guid: de9bc232bcb855348a728cfec5cd6dc9
+  - enabled: 1
+    path: Assets/_Game/Scenes/Main/Missions/Duel/Duel_3.unity
+    guid: 331899a4600c9a04ba623b3153bac9b8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
