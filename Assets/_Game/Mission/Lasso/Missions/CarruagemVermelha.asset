@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CarruagemVermelha
   m_EditorClassIdentifier: Assembly-CSharp::Mission
   missionName: Carruagem Vermelha
-  image: {fileID: 0}
+  image: {fileID: 21300000, guid: b7048e1065d890a4fb1dca2efe75c5a2, type: 3}
   description: "V\xE1 at\xE9 o local que os cavalos fugiram "
   difficulty: 2
   bestScore: 0

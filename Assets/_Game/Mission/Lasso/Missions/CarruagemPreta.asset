@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CarruagemPreta
   m_EditorClassIdentifier: Assembly-CSharp::Mission
   missionName: Carruagem Preta
-  image: {fileID: 0}
+  image: {fileID: 21300000, guid: 41e6660f888cbab4dac51f8476ed67f9, type: 3}
   description: "V\xE1 at\xE9 o local que os cavalos fugiram "
   difficulty: 3
   bestScore: 0

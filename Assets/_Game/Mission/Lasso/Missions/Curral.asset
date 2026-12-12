@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Curral
   m_EditorClassIdentifier: Assembly-CSharp::Mission
   missionName: Curral
-  image: {fileID: 0}
+  image: {fileID: 21300000, guid: a00121ca7441c3c46aea92c7a685de74, type: 3}
   description: 'curral '
   difficulty: 1
   bestScore: 0
