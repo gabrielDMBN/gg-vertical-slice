@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LassoTest Mission
   m_EditorClassIdentifier: Assembly-CSharp::Mission
   missionName: "La\xE7o Mustang"
-  image: {fileID: 0}
+  image: {fileID: 21300000, guid: 1a5f1d5d090d217429ca80f8776d3891, type: 3}
   description: "Os cavalos fugiram depois da baderna dos bandidos. Segure R2 ou M2
     para aumentar a precis\xE3o do la\xE7o e solte para arremessar. Capture o cavalo
     que estiver correndo com o indicador verde. Devolva todos \xE0 cidade antes do

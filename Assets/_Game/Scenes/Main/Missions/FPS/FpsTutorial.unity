@@ -39495,6 +39495,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2104869417}
     m_Modifications:
+    - target: {fileID: 8400210102, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
+      propertyPath: dialogueImageMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 2dd09fd0b20042dc8382be934617eaa0, type: 2}
+    - target: {fileID: 8400210102, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
+      propertyPath: dialogueLineMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 30ad12d1d0444a0cb6ce25af90d71d2d, type: 2}
+    - target: {fileID: 8400210102, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
+      propertyPath: dialogueSpeakerMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: b6bb43397d9b40e4ac6d53aa6c83f58d, type: 2}
     - target: {fileID: 2062536973938235117, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
       propertyPath: m_Camera
       value: 

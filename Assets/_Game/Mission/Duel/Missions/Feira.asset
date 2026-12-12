@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Feira
   m_EditorClassIdentifier: Assembly-CSharp::Mission
   missionName: Feira
-  image: {fileID: 0}
+  image: {fileID: 21300000, guid: b52cb4e2fe1aaed439be3a527b9037a9, type: 3}
   description: desentendimento na feira
   difficulty: 1
   bestScore: 0

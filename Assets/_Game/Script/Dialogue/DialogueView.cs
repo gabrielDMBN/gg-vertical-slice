@@ -14,6 +14,16 @@ public sealed class DialogueView : MonoBehaviour
 
     public bool IsTyping => revealDuration > 0f && lineText.maxVisibleCharacters < characterCount;
 
+    internal void SetOverlayMaterials(Material imageMaterial, Material lineMaterial, Material speakerMaterial)
+    {
+        foreach (Image image in GetComponentsInChildren<Image>(includeInactive: true))
+            image.material = imageMaterial;
+        if (lineMaterial != null)
+            lineText.fontSharedMaterial = lineMaterial;
+        if (speakerMaterial != null)
+            speakerName.fontSharedMaterial = speakerMaterial;
+    }
+
     public void Show(DialogueLine line, float charactersPerSecond)
     {
         DialogueSpeaker speaker = line.Speaker;

@@ -46,6 +46,9 @@ public sealed class DialogueStep
 public sealed class DialogueManager : MonoBehaviour
 {
     [SerializeField] private DialogueView view;
+    [SerializeField] private Material dialogueImageMaterial;
+    [SerializeField] private Material dialogueLineMaterial;
+    [SerializeField] private Material dialogueSpeakerMaterial;
     [SerializeField, Min(1), Tooltip("Velocidade padrão de revelação do texto das falas.")]
     private float charactersPerSecond = 40f;
     private AudioSource voice;
@@ -70,7 +73,11 @@ public sealed class DialogueManager : MonoBehaviour
         voice.spatialBlend = 0f;
         voice.outputAudioMixerGroup = GameMenuController.EffectsGroup;
         if (view != null)
+        {
+            if (dialogueImageMaterial != null)
+                view.SetOverlayMaterials(dialogueImageMaterial, dialogueLineMaterial, dialogueSpeakerMaterial);
             view.Hide();
+        }
     }
 
     public bool TryPlay(IReadOnlyList<DialogueStep> steps, PlayerMovement target, NpcDialogue source = null)

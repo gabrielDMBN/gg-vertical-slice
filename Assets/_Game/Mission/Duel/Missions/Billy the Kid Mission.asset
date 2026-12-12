@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Billy the Kid Mission
   m_EditorClassIdentifier: Assembly-CSharp::Mission
   missionName: Coldre Billy the Kid
-  image: {fileID: 0}
+  image: {fileID: 21300000, guid: 961ef14ff54307b4cac7ea12c59a1f97, type: 3}
   description: "Aperte os bot\xF5es indicados (setas no controle, wasd no teclado)
     pouco tempo depois do inimigo fazer sua escolha de dire\xE7\xE3o, acertando o
     bot\xE3o ser\xE1 poss\xEDvel desviar do disparo. Quando acabar as muni\xE7\xF5es
