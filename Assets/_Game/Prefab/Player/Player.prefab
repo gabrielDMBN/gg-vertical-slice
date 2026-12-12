@@ -138,7 +138,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dustPrefab: {fileID: 7337642330879153770, guid: 38a19f516d0ba0049b147e6c4d469f0a, type: 3}
   playSandFootsteps: 1
-  distanceBetweenPuffs: 2.2
+  distanceBetweenPuffs: 3
   puffLifetime: 1.5
 --- !u!1 &4616972729245442157
 GameObject:
