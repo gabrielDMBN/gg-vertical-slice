@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FpsTest Mission
   m_EditorClassIdentifier: 
   missionName: Revolver Bullseye
-  image: {fileID: 0}
+  image: {fileID: 21300000, guid: d1f2c3316fc77364f9605ed2ca13a8e3, type: 3}
   description: "Mire com o anal\xF3gico direito/mouse e dispare com o R2/M1. Os alvos
     s\xE3o os bandidos, \xE9 claro. Evite os civis e elimine todos os bandidos com
     as muni\xE7\xF5es dispon\xEDveis. Voc\xEA tem muni\xE7\xF5es contadas, ent\xE3o

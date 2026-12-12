@@ -11,10 +11,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7cb93426b6a14cd290574a3c21374bd7, type: 3}
   m_Name: FPS Scoring Rules
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   maxBanditPoints: 100
   minBanditPoints: 10
   banditScoreDecayDelay: 0.5
   multiHitMultiplier: 1.5
   scoreMultiplier: 1
-  pointsPerRemainingRound: 10
+  pointsPerRemainingRound: 100
