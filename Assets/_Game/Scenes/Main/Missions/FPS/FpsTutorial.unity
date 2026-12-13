@@ -76253,6 +76253,8 @@ MonoBehaviour:
   scoringRules: {fileID: 11400000, guid: a693890502374efabcc9d59479a2d8dc, type: 2}
   hudCanvas: {fileID: 1817169646}
   pointsPopupPrefab: {fileID: 4730583340167851201, guid: 291bcbd8f58a1304f94314e4af4603e1, type: 3}
+  victoryDelay: 0.5
+  defeatDelay: 0.5
   banditPointsColor: {r: 0.55, g: 1, b: 0.45, a: 1}
   bonusPointsColor: {r: 1, g: 0.85, b: 0.25, a: 1}
   explosionColor: {r: 1, g: 0.55, b: 0.25, a: 1}
@@ -76328,14 +76330,14 @@ MonoBehaviour:
     endPoint: {fileID: 549532047}
     movementMode: 0
     speed: 2
-    lifetime: 10
+    lifetime: 7
   - prefab: {fileID: 7421997870705013506, guid: f99c23da2617bc34e9c89f635bb029f5, type: 3}
     spawnTime: 15.2
     startPoint: {fileID: 990381841}
     endPoint: {fileID: 272179235}
     movementMode: 0
     speed: 2
-    lifetime: 10
+    lifetime: 7
 --- !u!4 &1744750409
 Transform:
   m_ObjectHideFlags: 0

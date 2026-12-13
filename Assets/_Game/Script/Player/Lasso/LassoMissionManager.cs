@@ -16,6 +16,10 @@ public sealed class LassoMissionManager : MonoBehaviour
     [SerializeField, Min(0.1f)] private float runDuration = 7f;
     [SerializeField, Min(0f)] private float moodInterval = 0.75f;
 
+    [Header("Result Delay (seconds)")]
+    [SerializeField, Min(0f)] private float victoryDelay = 0.5f;
+    [SerializeField, Min(0f)] private float defeatDelay = 0.5f;
+
     [Header("Points Popup")]
     [SerializeField] private PointsPopup pointsPopupPrefab;
     [SerializeField] private Color capturePointsColor = new(0.55f, 1f, 0.45f);
@@ -178,7 +182,6 @@ public sealed class LassoMissionManager : MonoBehaviour
     private void Finish(bool won, HorseTarget finalHorse = null)
     {
         playing = false;
-        GameSfx.Play(won ? Sfx.Victory : Sfx.Defeat);
         player.SetRoundOpen(false, cancelCurrentThrow: !won);
         StopRunner(false);
         foreach (HorseTarget horse in remaining)
@@ -192,19 +195,23 @@ public sealed class LassoMissionManager : MonoBehaviour
             mission.RecordScore(score);
         }
         RefreshHud();
-        if (finalHorse != null && finalHorse.gameObject.activeInHierarchy)
-            StartCoroutine(ShowVictoryAfterDespawn(finalHorse, bonus));
-        else
-            hud.ShowResult(won, score, bonus, mission.BestScore);
+        StartCoroutine(ShowResultAfterDelay(won, finalHorse, bonus));
     }
 
-    private IEnumerator ShowVictoryAfterDespawn(HorseTarget finalHorse, int bonus)
+    private IEnumerator ShowResultAfterDelay(bool won, HorseTarget finalHorse, int bonus)
     {
-        while (finalHorse != null && finalHorse.gameObject.activeInHierarchy)
+        double showAt = Time.timeAsDouble + (won ? victoryDelay : defeatDelay);
+        while (isActiveAndEnabled && !restarting && !WorldFlow.IsLoading)
+        {
+            bool despawning = finalHorse != null && finalHorse.gameObject.activeInHierarchy;
+            if (!GameMenuController.BlocksGameplay && !despawning && Time.timeAsDouble >= showAt)
+            {
+                GameSfx.Play(won ? Sfx.Victory : Sfx.Defeat);
+                hud.ShowResult(won, score, bonus, mission.BestScore);
+                yield break;
+            }
             yield return null;
-
-        if (isActiveAndEnabled && !restarting && !WorldFlow.IsLoading)
-            hud.ShowResult(true, score, bonus, mission.BestScore);
+        }
     }
 
     private void RefreshHud()

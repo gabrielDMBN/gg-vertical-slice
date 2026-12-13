@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -22,6 +23,10 @@ public sealed class FPSMissionSpawner : MonoBehaviour
     [SerializeField] private FPSScoringRules scoringRules;
     [SerializeField] private Canvas hudCanvas;
     [SerializeField] private PointsPopup pointsPopupPrefab;
+
+    [Header("Result Delay (seconds)")]
+    [SerializeField, Min(0f)] private float victoryDelay = 0.5f;
+    [SerializeField, Min(0f)] private float defeatDelay = 0.5f;
 
     [Header("Popup Colors")]
     [SerializeField] private Color banditPointsColor = new(0.55f, 1f, 0.45f);
@@ -113,7 +118,6 @@ public sealed class FPSMissionSpawner : MonoBehaviour
             return;
 
         finished = true;
-        GameSfx.Play(defeat ? Sfx.Defeat : Sfx.Victory);
         player.StopRound();
         if (!defeat)
         {
@@ -124,8 +128,23 @@ public sealed class FPSMissionSpawner : MonoBehaviour
                 mission.RecordScore(score);
         }
         RefreshHud();
-        if (hud != null)
-            hud.ShowResult(defeat, score, ammoBonus, mission != null ? mission.BestScore : 0);
+        StartCoroutine(ShowResultAfterDelay());
+    }
+
+    private IEnumerator ShowResultAfterDelay()
+    {
+        double showAt = Time.timeAsDouble + (defeat ? defeatDelay : victoryDelay);
+        while (isActiveAndEnabled && !restarting && !WorldFlow.IsLoading)
+        {
+            if (!GameMenuController.BlocksGameplay && Time.timeAsDouble >= showAt)
+            {
+                GameSfx.Play(defeat ? Sfx.Defeat : Sfx.Victory);
+                if (hud != null)
+                    hud.ShowResult(defeat, score, ammoBonus, mission != null ? mission.BestScore : 0);
+                yield break;
+            }
+            yield return null;
+        }
     }
 
     private void OnShotResolved(TargetHitResult result)
@@ -169,7 +188,7 @@ public sealed class FPSMissionSpawner : MonoBehaviour
 
     private void ShowTargetPopup(FPSTargetPopup type, Vector3 anchor)
     {
-        if (pointsPopupPrefab == null)
+        if (finished || pointsPopupPrefab == null)
             return;
 
         (string message, Color color) = type switch
