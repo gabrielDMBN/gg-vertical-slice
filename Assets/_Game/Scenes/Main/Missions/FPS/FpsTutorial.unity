@@ -34916,17 +34916,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 11390202, guid: 897061687bcca6d448c1c17dbf6808d6, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.0000005364418
-      objectReference: {fileID: 0}
-    - target: {fileID: 11390202, guid: 897061687bcca6d448c1c17dbf6808d6, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.45799983
-      objectReference: {fileID: 0}
     - target: {fileID: 11400001, guid: 897061687bcca6d448c1c17dbf6808d6, type: 3}
       propertyPath: initialAmmo
       value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 11400001, guid: 897061687bcca6d448c1c17dbf6808d6, type: 3}
+      propertyPath: aimFovMultiplier
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 182907205421432561, guid: 897061687bcca6d448c1c17dbf6808d6, type: 3}
+      propertyPath: faceCamera
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 232178147280452816, guid: 897061687bcca6d448c1c17dbf6808d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -42587,6 +42587,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 858569112}
+    - target: {fileID: 6042865071297635017, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 27.842018
+      objectReference: {fileID: 0}
     - target: {fileID: 6214160990464611303, guid: 751014c33508cc54f95c5ba46dc42c9f, type: 3}
       propertyPath: m_Pivot.x
       value: 0

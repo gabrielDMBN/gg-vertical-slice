@@ -5,6 +5,8 @@ public sealed class FPSWeaponVisuals : MonoBehaviour
     [SerializeField] private PlayerFPSController player;
     [SerializeField] private Transform aim;
     [SerializeField, Min(0)] private float followSpeed = 16f;
+    [SerializeField, Tooltip("Optional position and rotation for the weapon while aiming. Place the marker under FPS Aim.")]
+    private Transform aimPose;
 
     [Header("Muzzle Effects")]
     [SerializeField] private Transform muzzlePoint;
@@ -31,17 +33,29 @@ public sealed class FPSWeaponVisuals : MonoBehaviour
     {
         positionOffset = aim.InverseTransformPoint(transform.position);
         rotationOffset = Quaternion.Inverse(aim.rotation) * transform.rotation;
-        followPosition = transform.position;
-        followRotation = aim.rotation;
     }
 
-    private void OnEnable() => player.ShotFired += OnShot;
+    private void OnEnable()
+    {
+        followPosition = aim.TransformPoint(positionOffset);
+        followRotation = aim.rotation;
+        player.ShotFired += OnShot;
+    }
     private void OnDisable() => player.ShotFired -= OnShot;
 
     private void LateUpdate()
     {
+        Vector3 targetPosition = aim.TransformPoint(positionOffset);
+        Quaternion targetRotationOffset = rotationOffset;
+        if (aimPose != null && player.AimBlend > 0f)
+        {
+            targetPosition = Vector3.Lerp(targetPosition, aimPose.position, player.AimBlend);
+            Quaternion aimRotationOffset = Quaternion.Inverse(aim.rotation) * aimPose.rotation;
+            targetRotationOffset = Quaternion.Slerp(rotationOffset, aimRotationOffset, player.AimBlend);
+        }
+
         float blend = followSpeed > 0f ? 1f - Mathf.Exp(-followSpeed * Time.deltaTime) : 1f;
-        followPosition = Vector3.Lerp(followPosition, aim.TransformPoint(positionOffset), blend);
+        followPosition = Vector3.Lerp(followPosition, targetPosition, blend);
         followRotation = Quaternion.Slerp(followRotation, aim.rotation, blend);
 
         float recoil = RecoilAmount() * recoilIntensity;
@@ -49,7 +63,7 @@ public sealed class FPSWeaponVisuals : MonoBehaviour
         Quaternion kickRotation = Quaternion.AngleAxis(-recoilPitch * recoil, Vector3.right);
         transform.SetPositionAndRotation(
             followPosition + followRotation * kickOffset,
-            followRotation * kickRotation * rotationOffset);
+            followRotation * kickRotation * targetRotationOffset);
     }
 
     private void OnShot()

@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 11390201}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.633, z: 0.458}
+  m_LocalPosition: {x: -0.0000005364418, y: 1.633, z: 0.45799983}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -170,6 +170,37 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!1 &734001963866109216
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4946740491266089730}
+  m_Layer: 0
+  m_Name: Aim
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4946740491266089730
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 734001963866109216}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.017290816, y: -0.05443983, z: 0.0051082177, w: 0.99835426}
+  m_LocalPosition: {x: 0.16500081, y: -0.129, z: 0.6330007}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5974750370891393236}
+  m_LocalEulerAnglesHint: {x: -1.947, y: -6.254, z: 0.693}
 --- !u!1 &1330698294856762900
 GameObject:
   m_ObjectHideFlags: 0
@@ -200,7 +231,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 1.633, z: 0.458}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4946740491266089730}
   m_Father: {fileID: 232178147280452816}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &11390204
@@ -322,6 +354,8 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 115
+  aimFovMultiplier: 0.5
+  aimTransitionSpeed: 16
 --- !u!114 &11400003
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -386,6 +420,7 @@ MonoBehaviour:
   player: {fileID: 11400001}
   aim: {fileID: 5974750370891393236}
   followSpeed: 16
+  aimPose: {fileID: 4946740491266089730}
   muzzlePoint: {fileID: 4461537459372911750}
   muzzleExplosion: {fileID: 5437256046499182052, guid: 7437591a3e4e8554d8846643c90f2f52, type: 3}
   muzzleSmoke: {fileID: 5365570580547750630, guid: 39d0b332838ebf742807317cf5ddb74b, type: 3}

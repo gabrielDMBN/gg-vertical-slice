@@ -1032,6 +1032,24 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "MouseAim",
+                    "type": "Button",
+                    "id": "aa480c5f-7944-48d9-84f9-fd4ffc3e3e99",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
+                    "name": "GamepadAim",
+                    "type": "Button",
+                    "id": "6aeab303-236c-40f4-83bf-55fdba14f10c",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                },
+                {
                     "name": "Restart",
                     "type": "Button",
                     "id": "cf7771c6-616b-4ec3-b14c-ab911f08c8b1",
@@ -1083,6 +1101,28 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "GamepadFire",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b9310ae9-acbc-4fc1-9913-b336cf243110",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "MouseAim",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b480cd07-dac3-4812-9ec6-7a56a3b8f919",
+                    "path": "<Gamepad>/leftTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Gamepad",
+                    "action": "GamepadAim",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

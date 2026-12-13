@@ -1,4 +1,5 @@
 using System;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,17 +20,26 @@ public sealed class PlayerFPSController : MonoBehaviour
     [SerializeField, Min(0.01f)] private float range = 100f;
     [SerializeField] private LayerMask hitMask = Physics.DefaultRaycastLayers & ~(1 << 3);
 
+    [Header("Aim Zoom")]
+    [SerializeField, Range(0.1f, 1f)] private float aimFovMultiplier = 0.75f;
+    [SerializeField, Min(1f)] private float aimTransitionSpeed = 16f;
+
     private bool discardNextMouseDelta;
     private float yaw;
     private float pitch;
     private float nextShotTime;
+    private CinemachineCamera aimCamera;
+    private float normalFov;
     private FPSCameraShake cameraShake;
     private FPSImpactMarks impactMarks;
     private InputAction mouseLook;
     private InputAction gamepadLook;
     private InputAction mouseFire;
     private InputAction gamepadFire;
+    private InputAction mouseAim;
+    private InputAction gamepadAim;
 
+    public float AimBlend { get; private set; }
     public int AmmoRemaining { get; private set; }
     public int LivesRemaining { get; private set; }
     public int PendingShots { get; private set; }
@@ -53,6 +63,10 @@ public sealed class PlayerFPSController : MonoBehaviour
 
     private void Awake()
     {
+        aimCamera = aimPivot.GetComponent<CinemachineCamera>();
+        if (aimCamera != null)
+            normalFov = aimCamera.Lens.FieldOfView;
+
         cameraShake = aimPivot.GetComponent<FPSCameraShake>();
         impactMarks = GetComponent<FPSImpactMarks>();
         AmmoRemaining = initialAmmo;
@@ -63,7 +77,10 @@ public sealed class PlayerFPSController : MonoBehaviour
         gamepadLook = map?.FindAction("GamepadLook");
         mouseFire = map?.FindAction("MouseFire");
         gamepadFire = map?.FindAction("GamepadFire");
-        if (mouseLook == null || gamepadLook == null || mouseFire == null || gamepadFire == null)
+        mouseAim = map?.FindAction("MouseAim");
+        gamepadAim = map?.FindAction("GamepadAim");
+        if (mouseLook == null || gamepadLook == null || mouseFire == null || gamepadFire == null
+            || mouseAim == null || gamepadAim == null)
         {
             Debug.LogError("PlayerFPSController requires the project-wide FPSMinigame input actions.", this);
             enabled = false;
@@ -78,7 +95,14 @@ public sealed class PlayerFPSController : MonoBehaviour
         if (!GameMenuController.IsPaused)
             LockCursorForLook();
     }
-    private void OnDisable() => SetCursorLocked(false);
+
+    private void OnDisable()
+    {
+        AimBlend = 0f;
+        if (aimCamera != null)
+            aimCamera.Lens.FieldOfView = normalFov;
+        SetCursorLocked(false);
+    }
 
     private void OnApplicationFocus(bool focused)
     {
@@ -89,12 +113,17 @@ public sealed class PlayerFPSController : MonoBehaviour
     private void Update()
     {
         if (!Application.isFocused || !roundOpen || GameMenuController.BlocksGameplay)
+        {
+            UpdateAimZoom(false);
             return;
+        }
 
         bool mouseLocked = Cursor.lockState == CursorLockMode.Locked;
         bool clicked = mouseFire.WasPressedThisFrame();
         if (clicked && !mouseLocked)
             LockCursorForLook();
+
+        UpdateAimZoom(gamepadAim.IsPressed() || (mouseLocked && mouseAim.IsPressed()));
 
         float gamepadSpeed = DefaultGamepadDegreesPerSecond * (GamepadSensitivity / DefaultSensitivity);
         Vector2 look = gamepadLook.ReadValue<Vector2>() * (gamepadSpeed * Time.deltaTime);
@@ -111,6 +140,21 @@ public sealed class PlayerFPSController : MonoBehaviour
 
         if (gamepadFire.WasPressedThisFrame() || (mouseLocked && clicked))
             TryFire();
+    }
+
+    private void UpdateAimZoom(bool aiming)
+    {
+        float target = aiming ? 1f : 0f;
+        if (AimBlend == target || Time.deltaTime <= 0f)
+            return;
+
+        float blend = 1f - Mathf.Exp(-aimTransitionSpeed * Time.deltaTime);
+        AimBlend = Mathf.Lerp(AimBlend, target, blend);
+        if (Mathf.Abs(AimBlend - target) < 0.001f)
+            AimBlend = target;
+
+        if (aimCamera != null)
+            aimCamera.Lens.FieldOfView = Mathf.Lerp(normalFov, Mathf.Max(1f, normalFov * aimFovMultiplier), AimBlend);
     }
 
     public bool TryFire()
