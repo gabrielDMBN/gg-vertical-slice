@@ -17,6 +17,6 @@ MonoBehaviour:
     muni\xE7\xE3o do inimigo. Quando aparecer o sinal de saque, atire com M1 ou RT/R2."
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 10
+  duration: 14
   revealSpeed: 0
   mode: 1

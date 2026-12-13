@@ -11,9 +11,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
   m_Name: RevolverBullseye
-  m_EditorClassIdentifier:
-  text: 'Não vai andar por aí desarmado né? Pegue um Bullseye! O confiável revolver da {Morgan''s Frontier Co.} é referência entre os mais diversos atiradores e caçadores profissionais da região. Mostre quem manda!'
+  m_EditorClassIdentifier: 
+  text: "N\xE3o vai andar por a\xED desarmado n\xE9? Pegue um Bullseye! O confi\xE1vel
+    revolver da {Morgan's Frontier Co.} \xE9 refer\xEAncia entre os mais diversos
+    atiradores e ca\xE7adores profissionais da regi\xE3o. Mostre quem manda!"
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
   duration: 14
+  revealSpeed: 0
   mode: 0

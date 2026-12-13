@@ -16,6 +16,6 @@ MonoBehaviour:
     com M1 ou RT/R2. Acerte os bandidos e evite os ref\xE9ns."
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 18
+  duration: 14
   revealSpeed: 0
   mode: 1

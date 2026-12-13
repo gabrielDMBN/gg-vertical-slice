@@ -69,7 +69,7 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         Select(closest);
-        if (closest != null && interactAction.WasPressedThisFrame())
+        if (closest != null && !DialogueManager.SkippedThisFrame && interactAction.WasPressedThisFrame())
         {
             GameSfx.Play(Sfx.Interact);
             closest.Interact(movement);

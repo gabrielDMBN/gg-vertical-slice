@@ -16,6 +16,6 @@ MonoBehaviour:
     os moradores para fora! Nem mesmo o xerife conseguiu lidar com eles.
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 8
+  duration: 14
   revealSpeed: 0
   mode: 0

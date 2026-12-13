@@ -11,9 +11,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71693d6fe8b6466bac0c361648f1ba20, type: 3}
   m_Name: LacoMustang
-  m_EditorClassIdentifier:
-  text: 'Cowboys de verdade precisam estar prontos para qualquer situação. Esse laço Mustang é versátil e resistente. Quando acertar o alvo é impossível que ele se liberte! Essa durabilidade você só encontra nos Laços Mustang, da {Morgan''s Frontier Co.}, é claro!'
+  m_EditorClassIdentifier: 
+  text: "Cowboys de verdade precisam estar prontos para qualquer situa\xE7\xE3o.
+    Esse la\xE7o Mustang \xE9 vers\xE1til e resistente. Quando acertar o alvo \xE9
+    imposs\xEDvel que ele se liberte! Essa durabilidade voc\xEA s\xF3 encontra nos
+    La\xE7os Mustang, da {Morgan's Frontier Co.}, \xE9 claro!"
   speaker: {fileID: 11400000, guid: d194ab52ce654cd3b1e014703df70002, type: 2}
   audioClip: {fileID: 0}
-  duration: 15
+  duration: 14
+  revealSpeed: 0
   mode: 0

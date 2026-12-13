@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public enum DialogueModeOverride
 {
@@ -54,6 +55,9 @@ public sealed class DialogueManager : MonoBehaviour
     private AudioSource voice;
     private AudioSource gibberish;
     private AudioSource typing;
+    private InputAction interactAction;
+    private int stepStartedFrame;
+    private static int skipFrame = -1;
 
     private DialogueStep[] sequence;
     private PlayerMovement player;
@@ -64,10 +68,12 @@ public sealed class DialogueManager : MonoBehaviour
     private float duration;
 
     public bool IsPlaying => sequence != null;
+    internal static bool SkippedThisFrame => skipFrame == Time.frameCount;
     public NpcDialogue ActiveNpc { get; private set; }
 
     private void Awake()
     {
+        interactAction = InputSystem.actions?.FindAction("Player/Interact");
         voice = gameObject.AddComponent<AudioSource>();
         voice.playOnAwake = false;
         voice.spatialBlend = 0f;
@@ -134,14 +140,19 @@ public sealed class DialogueManager : MonoBehaviour
             return;
         }
 
+        bool skip = Time.frameCount != stepStartedFrame && !SkippedThisFrame
+            && interactAction?.WasPressedThisFrame() == true;
         elapsed += Time.deltaTime;
-        if (elapsed < duration)
+        if (!skip && elapsed < duration)
         {
             view.Reveal(elapsed);
             if (!view.IsTyping)
                 GameSfx.StopLoop(typing);
             return;
         }
+
+        if (skip)
+            skipFrame = Time.frameCount;
 
         DialogueStep completed = sequence[stepIndex++];
         if (stepIndex == sequence.Length)
@@ -154,6 +165,7 @@ public sealed class DialogueManager : MonoBehaviour
 
     private void ShowCurrentStep()
     {
+        stepStartedFrame = Time.frameCount;
         DialogueStep step = sequence[stepIndex];
         if (player != null)
             player.SetDialogueMovementBlocked(step.BlocksMovement);
