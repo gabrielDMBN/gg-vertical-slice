@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -150,12 +151,12 @@ public sealed class LassoMissionManager : MonoBehaviour
 
             StopRunner(false);
             GameSfx.Play(Sfx.LassoCapture);
-            horse.gameObject.SetActive(false);
+            horse.PlayDespawn();
             int points = scoringRules.PointsPerCapture;
             score += points;
             ShowPointsPopup(landingPosition, $"+{points}", capturePointsColor, points);
             if (remaining.Count == 0)
-                Finish(true);
+                Finish(true, horse);
             else
                 RefreshHud();
             return;
@@ -174,7 +175,7 @@ public sealed class LassoMissionManager : MonoBehaviour
                 transform, color, points);
     }
 
-    private void Finish(bool won)
+    private void Finish(bool won, HorseTarget finalHorse = null)
     {
         playing = false;
         GameSfx.Play(won ? Sfx.Victory : Sfx.Defeat);
@@ -191,7 +192,19 @@ public sealed class LassoMissionManager : MonoBehaviour
             mission.RecordScore(score);
         }
         RefreshHud();
-        hud.ShowResult(won, score, bonus, mission.BestScore);
+        if (finalHorse != null && finalHorse.gameObject.activeInHierarchy)
+            StartCoroutine(ShowVictoryAfterDespawn(finalHorse, bonus));
+        else
+            hud.ShowResult(won, score, bonus, mission.BestScore);
+    }
+
+    private IEnumerator ShowVictoryAfterDespawn(HorseTarget finalHorse, int bonus)
+    {
+        while (finalHorse != null && finalHorse.gameObject.activeInHierarchy)
+            yield return null;
+
+        if (isActiveAndEnabled && !restarting && !WorldFlow.IsLoading)
+            hud.ShowResult(true, score, bonus, mission.BestScore);
     }
 
     private void RefreshHud()
