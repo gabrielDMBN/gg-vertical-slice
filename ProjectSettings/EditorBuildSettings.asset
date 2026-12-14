@@ -47,6 +47,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Main/Missions/FPS/Fps_2.unity
     guid: dde7a2c843c21e142968b9d618d9b903
+  - enabled: 1
+    path: Assets/_Game/Scenes/Main/Missions/FPS/Fps_3.unity
+    guid: 82194a2da86e68640a504d4add86fc30
   - enabled: 0
     path: Assets/_Game/Scenes/MapTest2.unity
     guid: 475da1a1e8e1389489dbbb31cafddafa
