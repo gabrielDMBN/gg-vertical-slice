@@ -152,7 +152,10 @@ public sealed class DialogueManager : MonoBehaviour
         }
 
         if (skip)
+        {
             skipFrame = Time.frameCount;
+            GameSfx.Play(Sfx.Interact);
+        }
 
         DialogueStep completed = sequence[stepIndex++];
         if (stepIndex == sequence.Length)

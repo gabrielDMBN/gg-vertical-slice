@@ -6,6 +6,7 @@ public sealed class DialogueView : MonoBehaviour
 {
     [SerializeField] private TMP_Text lineText;
     [SerializeField] private TMP_Text speakerName;
+    [SerializeField] private TMP_Text skipLabel;
     [SerializeField] private Image speakerPortrait;
 
     private const float MaxRevealFraction = 0.8f;
@@ -21,7 +22,11 @@ public sealed class DialogueView : MonoBehaviour
         if (lineMaterial != null)
             lineText.fontSharedMaterial = lineMaterial;
         if (speakerMaterial != null)
+        {
             speakerName.fontSharedMaterial = speakerMaterial;
+            if (skipLabel != null && skipLabel.font == speakerName.font)
+                skipLabel.fontSharedMaterial = speakerMaterial;
+        }
     }
 
     public void Show(DialogueLine line, float charactersPerSecond)

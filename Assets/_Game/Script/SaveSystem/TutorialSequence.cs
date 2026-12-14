@@ -147,6 +147,7 @@ public sealed class TutorialSequence : MonoBehaviour
             steps[^1] = steps[^1].WithCompletionListener(() => phase = Phase.BootsPreview);
             if (dialogue.TryPlay(steps, player, npc))
             {
+                GameSfx.Play(Sfx.Interact);
                 phase = Phase.Opening;
                 npc.SetIndicatorVisible(false);
                 playerInteraction.enabled = true;

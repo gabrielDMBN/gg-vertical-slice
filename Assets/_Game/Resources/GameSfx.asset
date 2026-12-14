@@ -101,7 +101,7 @@ MonoBehaviour:
     pitch: 1
   npcRolling:
     clips:
-    - {fileID: 8300000, guid: 451c9138121ca3e48ae5a0f239b115ed, type: 3}
+    - {fileID: 8300000, guid: b36550d2fea94cbebf994167fe3e011c, type: 3}
     volume: 1
     pitch: 1
   interact:

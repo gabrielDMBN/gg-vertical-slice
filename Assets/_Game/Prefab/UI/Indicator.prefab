@@ -107,6 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pcIcon: {fileID: 2497411237440005757}
   controllerIcon: {fileID: 2261906772352570566}
+  faceCamera: 1
 --- !u!1 &2261906772352570566
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,7 +187,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 210087637, guid: 8af34b84c29546a40becc40d223b14b3, type: 3}
   m_Color: {r: 0.6784314, g: 0.5294118, b: 0.3764706, a: 1}
@@ -277,7 +278,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1649120511, guid: b9a14decd9a09d64abc8d7c547986dea, type: 3}
   m_Color: {r: 0.6784314, g: 0.5294118, b: 0.3764706, a: 1}

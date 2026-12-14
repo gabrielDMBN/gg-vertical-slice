@@ -27,6 +27,7 @@ public class NpcFleeMovement : MonoBehaviour
     private Rigidbody body;
     private SphereCollider sphere;
     private AudioSource rollingAudio;
+    private double rollingUntil;
     private bool fleeing;
     private PlayerInteraction pursuer;
     private Vector3 previousPosition;
@@ -163,10 +164,8 @@ public class NpcFleeMovement : MonoBehaviour
         }
 
         bool moved = movement.sqrMagnitude > 0.000001f;
-        if (moved)
-            GameSfx.StartLoop(ref rollingAudio, this, Sfx.NpcRolling);
-        else
-            GameSfx.StopLoop(rollingAudio);
+        if (navigation == null)
+            UpdateRollingAudio(moved);
 
         if (fleeing)
         {
@@ -287,8 +286,31 @@ public class NpcFleeMovement : MonoBehaviour
 
     private void Update()
     {
-        if (navigation != null && navigation.isOnNavMesh)
+        if (navigation == null)
+            return;
+
+        bool onMesh = navigation.isOnNavMesh;
+        if (onMesh)
             navigation.isStopped = GameMenuController.BlocksGameplay;
+
+        // NavMesh velocity updates per frame, independently of the physics ticks.
+        if (!onMesh || GameMenuController.BlocksGameplay)
+            GameSfx.StopLoop(rollingAudio);
+        else
+            UpdateRollingAudio(Horizontal(navigation.velocity).sqrMagnitude > 0.0025f);
+    }
+
+    private void UpdateRollingAudio(bool moving)
+    {
+        if (moving)
+        {
+            // Keep the loop continuous through brief stops while replanning.
+            rollingUntil = Time.timeAsDouble + 0.08;
+            if (rollingAudio == null || rollingAudio.clip == null)
+                GameSfx.StartLoop(ref rollingAudio, this, Sfx.NpcRolling);
+        }
+        else if (Time.timeAsDouble >= rollingUntil)
+            GameSfx.StopLoop(rollingAudio);
     }
 
     private void UpdateNavigation(Vector3 position)
