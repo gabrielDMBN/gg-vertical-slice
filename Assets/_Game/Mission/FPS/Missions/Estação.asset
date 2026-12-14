@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65ba1e6fd02b404fa09110c6e1100001, type: 3}
   m_Name: "Esta\xE7\xE3o"
   m_EditorClassIdentifier: 
-  missionName: "Esta\xE7\xE3o de Trem"
+  missionName: "Retomada da Esta\xE7\xE3o"
   image: {fileID: 21300000, guid: fcb85ea2199804c41a8dd10a9b6ad33f, type: 3}
-  description: "Pare os bandidos na esta\xE7\xE3o\n\n"
+  description: "Os fora da lei tomaram a esta\xE7\xE3o de Guava Town e saquearam
+    os vag\xF5es de carga. Enquanto o bando estiver por l\xE1, nenhum trem entra
+    ou sai da cidade."
   difficulty: 2
   bestScore: 0
   recordId: estacao-shooting

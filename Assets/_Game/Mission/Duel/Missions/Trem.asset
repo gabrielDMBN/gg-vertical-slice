@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65ba1e6fd02b404fa09110c6e1100001, type: 3}
   m_Name: Trem
   m_EditorClassIdentifier: Assembly-CSharp::Mission
-  missionName: Trem
+  missionName: "O \xDAltimo Trem do Dia"
   image: {fileID: 21300000, guid: 372a681e8e9e9f643a86cbcc461435b0, type: 3}
-  description: 'desentendimento no trem
-
-'
+  description: "Uma discuss\xE3o no vag\xE3o levou voc\xEA e o pistoleiro mais temido
+    do Oeste ao teto de um trem. Mesmo com o trem parado, parece que o seu cora\xE7\xE3o
+    est\xE1 acelerado..."
   difficulty: 3
   bestScore: 0
   recordId: trem-duel

@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65ba1e6fd02b404fa09110c6e1100001, type: 3}
   m_Name: Igreja
   m_EditorClassIdentifier: Assembly-CSharp::Mission
-  missionName: Igreja
+  missionName: Duelo Perante Deus
   image: {fileID: 21300000, guid: 341ca4d28d96d6a4b883db1f26a02113, type: 3}
-  description: 'desentendimento no trem
-
-'
+  description: "Os sinos da igreja anunciam o duelo entre dois pistoleiros. Hoje,
+    apenas um deles ter\xE1 a oportunidade de conhecer o Criador de perto. "
   difficulty: 2
   bestScore: 0
   recordId: igreja-duel

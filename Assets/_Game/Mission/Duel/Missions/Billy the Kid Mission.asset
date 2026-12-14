@@ -17,7 +17,7 @@ MonoBehaviour:
   description: "Aperte os bot\xF5es indicados (setas no controle, wasd no teclado)
     pouco tempo depois do inimigo fazer sua escolha de dire\xE7\xE3o, acertando o
     bot\xE3o ser\xE1 poss\xEDvel desviar do disparo. Quando acabar as muni\xE7\xF5es
-    do inimigo \xE9 hora de sacar! \r\n"
+    do inimigo \xE9 hora de sacar!\r\n"
   difficulty: 1
   bestScore: 0
   recordId: tutorial-duel

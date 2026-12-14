@@ -12,12 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65ba1e6fd02b404fa09110c6e1100001, type: 3}
   m_Name: Banco
   m_EditorClassIdentifier: 
-  missionName: Banco
+  missionName: Assalto ao Banco
   image: {fileID: 21300000, guid: 7a28aa4993fbd2a4eb5dcd3cdd316723, type: 3}
-  description: 'Pare os bandidos no banco
-
-
-'
+  description: "O bando invadiu o banco de Guava Town e fez os clientes ref\xE9ns.
+    A fortuna e reputa\xE7\xE3o da cidade dependem de voc\xEA!"
   difficulty: 1
   bestScore: 0
   recordId: banco-shooting

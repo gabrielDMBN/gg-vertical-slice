@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65ba1e6fd02b404fa09110c6e1100001, type: 3}
   m_Name: CarruagemPreta
   m_EditorClassIdentifier: Assembly-CSharp::Mission
-  missionName: Carruagem Preta
+  missionName: Nos Confins do Oeste
   image: {fileID: 21300000, guid: 41e6660f888cbab4dac51f8476ed67f9, type: 3}
-  description: "V\xE1 at\xE9 o local que os cavalos fugiram "
+  description: "Alguns dos cavalos que fugiram de Guava Town foram avistados nos
+    confins do Oeste. Dizem que s\xF3 o cocheiro da Carruagem Preta tem coragem de
+    passar pelos campos rochosos de la."
   difficulty: 3
   bestScore: 0
   recordId: preta-lasso

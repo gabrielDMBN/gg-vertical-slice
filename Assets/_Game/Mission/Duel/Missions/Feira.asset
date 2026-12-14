@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65ba1e6fd02b404fa09110c6e1100001, type: 3}
   m_Name: Feira
   m_EditorClassIdentifier: Assembly-CSharp::Mission
-  missionName: Feira
+  missionName: Desentendimento na Feira
   image: {fileID: 21300000, guid: b52cb4e2fe1aaed439be3a527b9037a9, type: 3}
-  description: desentendimento na feira
+  description: "Ao ouvir o pre\xE7o de meia d\xFAzia de goiabas, voc\xEA perguntou
+    se a carro\xE7a vinha junto. O feirante n\xE3o parece ter achado gra\xE7a."
   difficulty: 1
   bestScore: 0
   recordId: feira-duel
