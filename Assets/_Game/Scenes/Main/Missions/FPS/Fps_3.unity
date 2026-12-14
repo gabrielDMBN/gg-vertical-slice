@@ -37014,7 +37014,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 11400001, guid: 897061687bcca6d448c1c17dbf6808d6, type: 3}
       propertyPath: initialLives
-      value: 99
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 232178147280452816, guid: 897061687bcca6d448c1c17dbf6808d6, type: 3}
       propertyPath: m_LocalPosition.x
