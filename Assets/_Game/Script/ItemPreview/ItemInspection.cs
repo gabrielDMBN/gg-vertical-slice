@@ -21,6 +21,9 @@ public sealed class ItemInspection : MonoBehaviour
 
     private static readonly Vector3 StageOrigin = new(0f, -10000f, 0f);
     private readonly HashSet<Mesh> previewMeshes = new();
+#if UNITY_WEBGL
+    private readonly Dictionary<Material, Material> previewMaterials = new();
+#endif
     private PlayerMovement player;
     private GameObject stage;
     private Transform pivot;
@@ -195,6 +198,11 @@ public sealed class ItemInspection : MonoBehaviour
         foreach (Mesh mesh in previewMeshes)
             Destroy(mesh);
         previewMeshes.Clear();
+#if UNITY_WEBGL
+        foreach (Material material in previewMaterials.Values)
+            Destroy(material);
+        previewMaterials.Clear();
+#endif
 
         if (previousCursor is { } cursor && !GameMenuController.IsPaused)
         {
@@ -236,7 +244,25 @@ public sealed class ItemInspection : MonoBehaviour
         light.cullingMask = 1 << layer;
     }
 
-    private static Transform CopyVisuals(Transform source, Transform parent, int layer,
+#if UNITY_WEBGL
+    // The 3D-as-2D shader's outline pass can obscure the texture in URP Forward.
+    private Material WebPreviewMaterial(Material source)
+    {
+        if (!source || source.shader.name != "Toon/Toon 3D as 2D (URP)")
+            return source;
+        if (previewMaterials.TryGetValue(source, out var copy))
+            return copy;
+
+        copy = new Material(Resources.Load<Shader>("WebItemPreview"));
+        copy.SetTexture("_MainTex", source.GetTexture("_MainTex"));
+        copy.SetTextureScale("_MainTex", source.GetTextureScale("_MainTex"));
+        copy.SetTextureOffset("_MainTex", source.GetTextureOffset("_MainTex"));
+        previewMaterials.Add(source, copy);
+        return copy;
+    }
+#endif
+
+    private Transform CopyVisuals(Transform source, Transform parent, int layer,
         List<(Outline source, GameObject destination)> outlines)
     {
         GameObject copy = CreateChild(source.name, parent, layer);
@@ -249,7 +275,12 @@ public sealed class ItemInspection : MonoBehaviour
         {
             copy.AddComponent<MeshFilter>().sharedMesh = filter.sharedMesh;
             MeshRenderer visibleMesh = copy.AddComponent<MeshRenderer>();
-            visibleMesh.sharedMaterials = renderer.sharedMaterials;
+            Material[] materials = renderer.sharedMaterials;
+#if UNITY_WEBGL
+            for (int i = 0; i < materials.Length; i++)
+                materials[i] = WebPreviewMaterial(materials[i]);
+#endif
+            visibleMesh.sharedMaterials = materials;
             visibleMesh.shadowCastingMode = ShadowCastingMode.Off;
             visibleMesh.receiveShadows = false;
         }
